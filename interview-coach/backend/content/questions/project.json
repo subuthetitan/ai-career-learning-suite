@@ -1,0 +1,1102 @@
+[
+ {
+  "id": "proj-001",
+  "types": [
+   "project"
+  ],
+  "topic": "Project overview",
+  "skill_ids": [
+   "projects"
+  ],
+  "difficulty": 1,
+  "question": "Walk me through your best project: what problem it solves, who uses it and what you built.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "your own contribution",
+    "weight": 3,
+    "keywords": [
+     "i built",
+     "i implemented",
+     "i designed",
+     "i wrote",
+     "my part",
+     "my role",
+     "i was responsible",
+     "i developed"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "problem and users",
+    "weight": 2,
+    "keywords": [
+     "problem",
+     "users",
+     "goal",
+     "motivation",
+     "needed",
+     "purpose",
+     "requirements"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "alternatives considered",
+    "weight": 2,
+    "keywords": [
+     "alternative",
+     "instead of",
+     "considered",
+     "compared",
+     "chose",
+     "trade-off",
+     "versus"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "testing and validation",
+    "weight": 2,
+    "keywords": [
+     "test",
+     "unit test",
+     "validated",
+     "benchmark",
+     "manual testing",
+     "verified",
+     "edge case",
+     "bug"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "limitations and next steps",
+    "weight": 2,
+    "keywords": [
+     "limitation",
+     "future work",
+     "improve",
+     "scale",
+     "next step",
+     "would add",
+     "drawback",
+     "known issue"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "State the problem and target users in one or two sentences.",
+   "Describe the architecture and tech stack at a high level.",
+   "Be explicit about your own contribution versus the team's.",
+   "Mention how you validated it and how it performs.",
+   "Close with limitations and what you'd do next."
+  ],
+  "followups": [
+   {
+    "if_missing": "your own contribution",
+    "question": "Which parts did you personally implement?"
+   },
+   {
+    "if_missing": "alternatives considered",
+    "question": "What alternatives did you consider before choosing this approach?"
+   }
+  ],
+  "edge_prompt": "If you had one more month, what would you build?"
+ },
+ {
+  "id": "proj-002",
+  "types": [
+   "project"
+  ],
+  "topic": "Technology choices",
+  "skill_ids": [
+   "projects"
+  ],
+  "difficulty": 2,
+  "question": "Why did you choose that tech stack for your project, and what alternatives did you reject?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "your own contribution",
+    "weight": 3,
+    "keywords": [
+     "i built",
+     "i implemented",
+     "i designed",
+     "i wrote",
+     "my part",
+     "my role",
+     "i was responsible",
+     "i developed"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "justification of technology",
+    "weight": 3,
+    "keywords": [
+     "because",
+     "fit",
+     "familiar",
+     "ecosystem",
+     "performance",
+     "community",
+     "cost",
+     "scalab",
+     "library"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "alternatives considered",
+    "weight": 2,
+    "keywords": [
+     "alternative",
+     "instead of",
+     "considered",
+     "compared",
+     "chose",
+     "trade-off",
+     "versus"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "testing and validation",
+    "weight": 2,
+    "keywords": [
+     "test",
+     "unit test",
+     "validated",
+     "benchmark",
+     "manual testing",
+     "verified",
+     "edge case",
+     "bug"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "limitations and next steps",
+    "weight": 2,
+    "keywords": [
+     "limitation",
+     "future work",
+     "improve",
+     "scale",
+     "next step",
+     "would add",
+     "drawback",
+     "known issue"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Tie each technology choice to a requirement.",
+   "Name the alternatives and why they lost (cost, learning curve, performance).",
+   "Acknowledge trade-offs, e.g. lock-in or scaling limits.",
+   "Explain how you validated the choice with a prototype or benchmark.",
+   "State when you'd choose differently."
+  ],
+  "followups": [
+   {
+    "if_missing": "alternatives considered",
+    "question": "Which alternative came closest and why did it lose?"
+   },
+   {
+    "if_missing": "testing and validation",
+    "question": "How did you check the choice was sound?"
+   }
+  ],
+  "edge_prompt": "Would you pick the same stack if the project had 100x the users?"
+ },
+ {
+  "id": "proj-003",
+  "types": [
+   "project"
+  ],
+  "topic": "Hardest bug",
+  "skill_ids": [
+   "projects"
+  ],
+  "difficulty": 2,
+  "question": "Describe the hardest bug or technical problem you hit in a project and how you solved it.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "your own contribution",
+    "weight": 3,
+    "keywords": [
+     "i built",
+     "i implemented",
+     "i designed",
+     "i wrote",
+     "my part",
+     "my role",
+     "i was responsible",
+     "i developed"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "debugging method",
+    "weight": 3,
+    "keywords": [
+     "reproduce",
+     "logs",
+     "debugger",
+     "hypothesis",
+     "isolated",
+     "bisect",
+     "root cause",
+     "print",
+     "breakpoint",
+     "narrowed"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "alternatives considered",
+    "weight": 2,
+    "keywords": [
+     "alternative",
+     "instead of",
+     "considered",
+     "compared",
+     "chose",
+     "trade-off",
+     "versus"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "testing and validation",
+    "weight": 2,
+    "keywords": [
+     "test",
+     "unit test",
+     "validated",
+     "benchmark",
+     "manual testing",
+     "verified",
+     "edge case",
+     "bug"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "limitations and next steps",
+    "weight": 2,
+    "keywords": [
+     "limitation",
+     "future work",
+     "improve",
+     "scale",
+     "next step",
+     "would add",
+     "drawback",
+     "known issue"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Describe the symptom and why it was hard to find.",
+   "Explain your method: reproduce, narrow down, form and test hypotheses.",
+   "State the root cause and the fix.",
+   "Describe the test or guard you added so it doesn't recur.",
+   "Share what the bug taught you about the system."
+  ],
+  "followups": [
+   {
+    "if_missing": "debugging method",
+    "question": "How did you narrow down where the bug was?"
+   },
+   {
+    "if_missing": "testing and validation",
+    "question": "How did you make sure it stayed fixed?"
+   }
+  ],
+  "edge_prompt": "What would you do differently to catch it earlier?"
+ },
+ {
+  "id": "proj-004",
+  "types": [
+   "project",
+   "role-specific"
+  ],
+  "topic": "Database and data design",
+  "skill_ids": [
+   "projects"
+  ],
+  "difficulty": 2,
+  "question": "Explain the data model of your project. Why did you structure it that way?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "your own contribution",
+    "weight": 3,
+    "keywords": [
+     "i built",
+     "i implemented",
+     "i designed",
+     "i wrote",
+     "my part",
+     "my role",
+     "i was responsible",
+     "i developed"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "schema and relationships",
+    "weight": 3,
+    "keywords": [
+     "table",
+     "schema",
+     "relationship",
+     "foreign key",
+     "collection",
+     "index",
+     "normaliz",
+     "entity",
+     "document"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "alternatives considered",
+    "weight": 2,
+    "keywords": [
+     "alternative",
+     "instead of",
+     "considered",
+     "compared",
+     "chose",
+     "trade-off",
+     "versus"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "testing and validation",
+    "weight": 2,
+    "keywords": [
+     "test",
+     "unit test",
+     "validated",
+     "benchmark",
+     "manual testing",
+     "verified",
+     "edge case",
+     "bug"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "limitations and next steps",
+    "weight": 2,
+    "keywords": [
+     "limitation",
+     "future work",
+     "improve",
+     "scale",
+     "next step",
+     "would add",
+     "drawback",
+     "known issue"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Describe the main entities and relationships.",
+   "Explain key choices: relational vs document, normalization, indexes.",
+   "Mention access patterns that drove the design.",
+   "Describe how you handled validation and migrations.",
+   "Note known weaknesses and scale limits."
+  ],
+  "followups": [
+   {
+    "if_missing": "alternatives considered",
+    "question": "What alternative schema did you consider?"
+   },
+   {
+    "if_missing": "testing and validation",
+    "question": "How did you test queries or migrations?"
+   }
+  ],
+  "edge_prompt": "How would the design change if the data grew a thousand times?"
+ },
+ {
+  "id": "proj-005",
+  "types": [
+   "project"
+  ],
+  "topic": "Testing approach",
+  "skill_ids": [
+   "projects"
+  ],
+  "difficulty": 2,
+  "question": "How did you test your project, and how confident are you in its correctness?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "your own contribution",
+    "weight": 3,
+    "keywords": [
+     "i built",
+     "i implemented",
+     "i designed",
+     "i wrote",
+     "my part",
+     "my role",
+     "i was responsible",
+     "i developed"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "test strategy",
+    "weight": 3,
+    "keywords": [
+     "unit test",
+     "integration test",
+     "end-to-end",
+     "test cases",
+     "coverage",
+     "manual",
+     "ci",
+     "mock",
+     "edge case",
+     "regression"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "alternatives considered",
+    "weight": 2,
+    "keywords": [
+     "alternative",
+     "instead of",
+     "considered",
+     "compared",
+     "chose",
+     "trade-off",
+     "versus"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "testing and validation",
+    "weight": 2,
+    "keywords": [
+     "test",
+     "unit test",
+     "validated",
+     "benchmark",
+     "manual testing",
+     "verified",
+     "edge case",
+     "bug"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "limitations and next steps",
+    "weight": 2,
+    "keywords": [
+     "limitation",
+     "future work",
+     "improve",
+     "scale",
+     "next step",
+     "would add",
+     "drawback",
+     "known issue"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Describe the layers of tests: unit, integration, manual/UX.",
+   "Explain how you chose edge cases and test data.",
+   "Mention automation (CI) and coverage.",
+   "Be honest about gaps and untested risks.",
+   "Describe a bug your tests caught."
+  ],
+  "followups": [
+   {
+    "if_missing": "testing and validation",
+    "question": "What was the weakest area of your testing?"
+   },
+   {
+    "if_missing": "your own contribution",
+    "question": "Which tests did you personally write?"
+   }
+  ],
+  "edge_prompt": "How would you test the non-deterministic or external parts of your system?"
+ },
+ {
+  "id": "proj-006",
+  "types": [
+   "project",
+   "role-specific"
+  ],
+  "topic": "Scaling and performance",
+  "skill_ids": [
+   "projects"
+  ],
+  "difficulty": 3,
+  "question": "If your project had 100x more users, what would break first and how would you fix it?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "your own contribution",
+    "weight": 3,
+    "keywords": [
+     "i built",
+     "i implemented",
+     "i designed",
+     "i wrote",
+     "my part",
+     "my role",
+     "i was responsible",
+     "i developed"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "bottleneck analysis",
+    "weight": 3,
+    "keywords": [
+     "bottleneck",
+     "database",
+     "cpu",
+     "memory",
+     "latency",
+     "profile",
+     "cache",
+     "queue",
+     "connection pool",
+     "single server"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "alternatives considered",
+    "weight": 2,
+    "keywords": [
+     "alternative",
+     "instead of",
+     "considered",
+     "compared",
+     "chose",
+     "trade-off",
+     "versus"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "testing and validation",
+    "weight": 2,
+    "keywords": [
+     "test",
+     "unit test",
+     "validated",
+     "benchmark",
+     "manual testing",
+     "verified",
+     "edge case",
+     "bug"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "limitations and next steps",
+    "weight": 2,
+    "keywords": [
+     "limitation",
+     "future work",
+     "improve",
+     "scale",
+     "next step",
+     "would add",
+     "drawback",
+     "known issue"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Identify likely bottlenecks with reasoning, ideally from measurements.",
+   "Propose fixes: caching, indexing, async processing, horizontal scaling.",
+   "Discuss trade-offs and costs.",
+   "Say how you'd measure and load-test.",
+   "Acknowledge what your current design can't handle."
+  ],
+  "followups": [
+   {
+    "if_missing": "alternatives considered",
+    "question": "What alternative scaling approach did you consider?"
+   },
+   {
+    "if_missing": "testing and validation",
+    "question": "How would you load test it?"
+   }
+  ],
+  "edge_prompt": "Which fix gives the best return for the least effort?"
+ },
+ {
+  "id": "proj-007",
+  "types": [
+   "project"
+  ],
+  "topic": "Security in your project",
+  "skill_ids": [
+   "projects"
+  ],
+  "difficulty": 3,
+  "question": "What security considerations did you address in your project? What risks remain?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "your own contribution",
+    "weight": 3,
+    "keywords": [
+     "i built",
+     "i implemented",
+     "i designed",
+     "i wrote",
+     "my part",
+     "my role",
+     "i was responsible",
+     "i developed"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "security measures",
+    "weight": 3,
+    "keywords": [
+     "authentication",
+     "authorization",
+     "hash",
+     "password",
+     "input validation",
+     "sql injection",
+     "xss",
+     "https",
+     "secrets",
+     "token",
+     "environment variable"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "alternatives considered",
+    "weight": 2,
+    "keywords": [
+     "alternative",
+     "instead of",
+     "considered",
+     "compared",
+     "chose",
+     "trade-off",
+     "versus"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "testing and validation",
+    "weight": 2,
+    "keywords": [
+     "test",
+     "unit test",
+     "validated",
+     "benchmark",
+     "manual testing",
+     "verified",
+     "edge case",
+     "bug"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "limitations and next steps",
+    "weight": 2,
+    "keywords": [
+     "limitation",
+     "future work",
+     "improve",
+     "scale",
+     "next step",
+     "would add",
+     "drawback",
+     "known issue"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "List the threats relevant to your app (auth, injection, XSS, data exposure).",
+   "Explain what you implemented: hashing, validation, parameterized queries, HTTPS.",
+   "Describe how secrets and keys are managed.",
+   "Be honest about remaining risks and what you'd add.",
+   "Mention how you tested these protections."
+  ],
+  "followups": [
+   {
+    "if_missing": "security measures",
+    "question": "How did you store passwords or tokens?"
+   },
+   {
+    "if_missing": "limitations and next steps",
+    "question": "What remaining risk worries you most?"
+   }
+  ],
+  "edge_prompt": "How would you handle a leaked API key in production?"
+ },
+ {
+  "id": "proj-008",
+  "types": [
+   "project"
+  ],
+  "topic": "Teamwork in the project",
+  "skill_ids": [
+   "projects"
+  ],
+  "difficulty": 1,
+  "question": "How was work divided in your project team, and how did you collaborate?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "your own contribution",
+    "weight": 3,
+    "keywords": [
+     "i built",
+     "i implemented",
+     "i designed",
+     "i wrote",
+     "my part",
+     "my role",
+     "i was responsible",
+     "i developed"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "collaboration process",
+    "weight": 3,
+    "keywords": [
+     "git",
+     "branch",
+     "pull request",
+     "code review",
+     "meeting",
+     "standup",
+     "trello",
+     "jira",
+     "task board",
+     "divided",
+     "roles"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "alternatives considered",
+    "weight": 2,
+    "keywords": [
+     "alternative",
+     "instead of",
+     "considered",
+     "compared",
+     "chose",
+     "trade-off",
+     "versus"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "testing and validation",
+    "weight": 2,
+    "keywords": [
+     "test",
+     "unit test",
+     "validated",
+     "benchmark",
+     "manual testing",
+     "verified",
+     "edge case",
+     "bug"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "limitations and next steps",
+    "weight": 2,
+    "keywords": [
+     "limitation",
+     "future work",
+     "improve",
+     "scale",
+     "next step",
+     "would add",
+     "drawback",
+     "known issue"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Explain roles and how work was split.",
+   "Describe tools: version control, branching, reviews, task boards.",
+   "Show how you handled conflicts and merge issues.",
+   "Be specific about your own deliverables.",
+   "Mention what you would improve in the process."
+  ],
+  "followups": [
+   {
+    "if_missing": "your own contribution",
+    "question": "What part of the codebase did you own?"
+   },
+   {
+    "if_missing": "testing and validation",
+    "question": "How did you validate each other's code?"
+   }
+  ],
+  "edge_prompt": "What went wrong in the collaboration and how did you fix it?"
+ },
+ {
+  "id": "proj-009",
+  "types": [
+   "project",
+   "role-specific"
+  ],
+  "topic": "Design trade-offs",
+  "skill_ids": [
+   "projects"
+  ],
+  "difficulty": 3,
+  "question": "What was the most important design decision in your project, and what trade-offs did it involve?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "your own contribution",
+    "weight": 3,
+    "keywords": [
+     "i built",
+     "i implemented",
+     "i designed",
+     "i wrote",
+     "my part",
+     "my role",
+     "i was responsible",
+     "i developed"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "decision and rationale",
+    "weight": 3,
+    "keywords": [
+     "decision",
+     "trade-off",
+     "because",
+     "pros and cons",
+     "simplicity",
+     "performance",
+     "maintain",
+     "cost",
+     "complexity",
+     "time constraint"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "alternatives considered",
+    "weight": 2,
+    "keywords": [
+     "alternative",
+     "instead of",
+     "considered",
+     "compared",
+     "chose",
+     "trade-off",
+     "versus"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "testing and validation",
+    "weight": 2,
+    "keywords": [
+     "test",
+     "unit test",
+     "validated",
+     "benchmark",
+     "manual testing",
+     "verified",
+     "edge case",
+     "bug"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "limitations and next steps",
+    "weight": 2,
+    "keywords": [
+     "limitation",
+     "future work",
+     "improve",
+     "scale",
+     "next step",
+     "would add",
+     "drawback",
+     "known issue"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Describe the decision point and constraints (time, skills, performance).",
+   "List options with pros and cons.",
+   "Explain why you chose the winner and what you gave up.",
+   "Show how you validated it later.",
+   "Reflect on whether you'd decide the same today."
+  ],
+  "followups": [
+   {
+    "if_missing": "alternatives considered",
+    "question": "What was the strongest argument for the option you rejected?"
+   },
+   {
+    "if_missing": "testing and validation",
+    "question": "How did you know the decision worked?"
+   }
+  ],
+  "edge_prompt": "How would you reverse this decision if it proved wrong?"
+ },
+ {
+  "id": "proj-010",
+  "types": [
+   "project"
+  ],
+  "topic": "Project improvements and impact",
+  "skill_ids": [
+   "projects"
+  ],
+  "difficulty": 1,
+  "question": "What would you improve in your project, and what measurable impact has it had so far?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "your own contribution",
+    "weight": 3,
+    "keywords": [
+     "i built",
+     "i implemented",
+     "i designed",
+     "i wrote",
+     "my part",
+     "my role",
+     "i was responsible",
+     "i developed"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "impact and metrics",
+    "weight": 3,
+    "keywords": [
+     "users",
+     "metric",
+     "performance",
+     "time saved",
+     "accuracy",
+     "downloads",
+     "feedback",
+     "reduced",
+     "improved",
+     "adoption"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "alternatives considered",
+    "weight": 2,
+    "keywords": [
+     "alternative",
+     "instead of",
+     "considered",
+     "compared",
+     "chose",
+     "trade-off",
+     "versus"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "testing and validation",
+    "weight": 2,
+    "keywords": [
+     "test",
+     "unit test",
+     "validated",
+     "benchmark",
+     "manual testing",
+     "verified",
+     "edge case",
+     "bug"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "limitations and next steps",
+    "weight": 2,
+    "keywords": [
+     "limitation",
+     "future work",
+     "improve",
+     "scale",
+     "next step",
+     "would add",
+     "drawback",
+     "known issue"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "State concrete impact: users, accuracy, time saved or performance numbers.",
+   "Explain how you measured it.",
+   "List specific improvements, prioritized by value.",
+   "Admit known limitations honestly.",
+   "Link improvements to what you learned."
+  ],
+  "followups": [
+   {
+    "if_missing": "impact and metrics",
+    "question": "Which number are you proudest of and how was it measured?"
+   },
+   {
+    "if_missing": "limitations and next steps",
+    "question": "Which improvement would you do first and why?"
+   }
+  ],
+  "edge_prompt": "How did you decide when the project was good enough to ship?"
+ }
+]

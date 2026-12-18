@@ -1,0 +1,26 @@
+# secrets
+.env
+*.env
+!.env.example
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+# node / build
+node_modules/
+dist/
+# runtime state and private data
+.run/
+.cache/
+data/
+*.db
+*.db-wal
+*.db-shm
+uploads/
+.chroma/
+*.log
+# test output
+tests/e2e_output/
+tests/e2e/screenshots*/

@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+  letter-spacing: -0.003em;
+}
+h1, h2, h3, .font-display { font-family: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif; letter-spacing: -0.02em; }
+.tnum { font-variant-numeric: tabular-nums; }
+* { scrollbar-width: thin; scrollbar-color: #2D3A52 transparent; }
+::selection { background: rgba(79,141,255,0.35); }
+:focus-visible { outline: 2px solid #8DB8FF; outline-offset: 2px; border-radius: 6px; }
+
+/* ---- Ambient backdrop (fixed, behind app) ---- */
+.ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(900px 520px at 78% -8%, rgba(79,141,255,0.16), transparent 62%),
+    radial-gradient(700px 480px at 4% 18%, rgba(47,216,160,0.08), transparent 60%),
+    radial-gradient(800px 600px at 60% 110%, rgba(155,140,255,0.08), transparent 60%),
+    #05070D; }
+.ambient::before { content: ''; position: absolute; left: -20%; right: -20%; bottom: -10%; height: 70%;
+  background-image: linear-gradient(rgba(120,160,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(120,160,255,0.07) 1px, transparent 1px);
+  background-size: 56px 56px; transform: perspective(500px) rotateX(62deg); transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 85%); mask-image: linear-gradient(to top, #000 0%, transparent 85%); }
+.ambient::after { content: ''; position: absolute; inset: 0; opacity: .035; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---- Glass surfaces ---- */
+.glass { position: relative; border-radius: 1.25rem; background: linear-gradient(180deg, rgba(20,27,44,0.78) 0%, rgba(11,16,28,0.78) 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 24px 56px -28px rgba(0,0,0,0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(160deg, rgba(160,190,255,0.28), rgba(255,255,255,0.05) 35%, rgba(255,255,255,0.03) 65%, rgba(47,216,160,0.18));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.glass-hero { background: linear-gradient(180deg, rgba(24,34,58,0.85) 0%, rgba(10,15,27,0.85) 100%); }
+.glass-hero::before { background: linear-gradient(160deg, rgba(120,170,255,0.55), rgba(255,255,255,0.06) 40%, rgba(47,216,160,0.4)); }
+.glass-flat { background: rgba(255,255,255,0.025); border-radius: 0.9rem; box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset; border: 1px solid rgba(255,255,255,0.06); }
+
+.text-grad { background: linear-gradient(120deg, #BBD3FF 0%, #6FA4FF 40%, #2FD8A0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8491A8; font-weight: 600; }
+.shimmer { background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.03) 75%); background-size: 200% 100%; animation: shimmer 1.8s linear infinite; }
+.tilt { transform-style: preserve-3d; transition: transform .25s ease-out, box-shadow .25s; will-change: transform; }
+.hairline { height: 1px; background: linear-gradient(90deg, transparent, rgba(160,190,255,0.25), transparent); }
+
+/* ---- Prose ---- */
+.prose-forge h1, .prose-forge h2, .prose-forge h3 { @apply font-semibold text-ink mt-6 mb-2; }
+.prose-forge h1 { font-size: 1.6rem; } .prose-forge h2 { font-size: 1.25rem; } .prose-forge h3 { font-size: 1.05rem; }
+.prose-forge p, .prose-forge li { @apply text-ink-soft leading-relaxed; }
+.prose-forge p { margin: 0.7em 0; }
+.prose-forge a { color: #8DB8FF; text-decoration: underline; text-underline-offset: 3px; }
+.prose-forge blockquote { border-left: 3px solid #2D3A52; padding-left: 1rem; color: #B3BDD0; }
+.prose-forge ul { @apply list-disc pl-5; } .prose-forge ol { @apply list-decimal pl-5; }
+.prose-forge code { @apply font-mono text-[0.85em] bg-surface-3 px-1 rounded; }
+.prose-forge pre { @apply bg-surface-0 border border-line rounded-xl p-3 overflow-x-auto; }
+.prose-forge pre code { background: transparent; padding: 0; }
+.prose-forge table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.prose-forge th, .prose-forge td { border: 1px solid #1E2738; padding: 0.4rem 0.6rem; text-align: left; }
+.prose-forge th { background: #121826; }
+
+.recharts-tooltip-cursor { fill: rgba(79,141,255,0.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .tilt { transform: none !important; }
+}

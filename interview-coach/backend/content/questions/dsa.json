@@ -1,0 +1,2094 @@
+[
+ {
+  "id": "dsa-001",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Hash map vs sorting",
+  "skill_ids": [
+   "ds-hashing",
+   "complexity"
+  ],
+  "difficulty": 1,
+  "question": "When is a hash map a better choice than sorting, for example in finding duplicates or two-sum?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "hash gives O(1) average lookup",
+    "weight": 3,
+    "keywords": [
+     "o(1)",
+     "constant time",
+     "average",
+     "lookup"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "single pass O(n)",
+    "weight": 2,
+    "keywords": [
+     "o(n)",
+     "single pass",
+     "one pass",
+     "linear"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "sorting O(n log n) but no extra space",
+    "weight": 2,
+    "keywords": [
+     "n log n",
+     "o(n log n)",
+     "sort",
+     "in place",
+     "less memory"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "trade-off space and ordering",
+    "weight": 2,
+    "keywords": [
+     "extra space",
+     "memory",
+     "ordering",
+     "order",
+     "collision",
+     "worst case"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Hash set/map gives expected O(1) membership, so duplicate detection or two-sum is O(n) time with O(n) extra space.",
+   "Sorting costs O(n log n) but may use O(1) extra space and yields ordered data.",
+   "Choose hashing when time matters and memory is available.",
+   "Choose sorting if you need order, range queries, or memory is tight.",
+   "Hash worst case is O(n) with many collisions."
+  ],
+  "followups": [
+   {
+    "if_missing": "sorting O(n log n) but no extra space",
+    "question": "What does sorting give you that hashing does not?"
+   },
+   {
+    "if_missing": "hash gives O(1) average lookup",
+    "question": "Why is hashing O(1) only on average?"
+   }
+  ],
+  "edge_prompt": "How would your answer change for 10 billion records that don't fit in memory?"
+ },
+ {
+  "id": "dsa-002",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Amortized dynamic array append",
+  "skill_ids": [
+   "ds-arrays",
+   "complexity"
+  ],
+  "difficulty": 2,
+  "question": "Explain why appending to a dynamic array is amortized O(1) even though a resize costs O(n).",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "resize by growth factor",
+    "weight": 3,
+    "keywords": [
+     "double",
+     "doubling",
+     "growth factor",
+     "1.5",
+     "geometric",
+     "capacity"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "copy cost O(n) occasionally",
+    "weight": 2,
+    "keywords": [
+     "copy",
+     "o(n)",
+     "reallocate",
+     "resize"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "amortized total cost",
+    "weight": 3,
+    "keywords": [
+     "amortized",
+     "total cost",
+     "sum",
+     "2n",
+     "n appends",
+     "average per operation"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "why constant growth fails",
+    "weight": 2,
+    "keywords": [
+     "constant increment",
+     "fixed increment",
+     "o(n^2)",
+     "quadratic"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "The array doubles capacity when full, copying all elements.",
+   "Resizes happen at sizes 1,2,4,..., so total copy work for n appends is about 1+2+4+...+n < 2n.",
+   "Total cost O(n) over n appends gives O(1) amortized per append.",
+   "Individual appends can still be O(n) in the worst case.",
+   "Growing by a fixed amount instead makes total cost quadratic."
+  ],
+  "followups": [
+   {
+    "if_missing": "amortized total cost",
+    "question": "Show that n appends cost O(n) total."
+   },
+   {
+    "if_missing": "why constant growth fails",
+    "question": "What if the array grew by a fixed 10 slots?"
+   }
+  ],
+  "edge_prompt": "Does amortized O(1) help in a real-time system with latency limits?"
+ },
+ {
+  "id": "dsa-003",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "BFS vs DFS",
+  "skill_ids": [
+   "ds-graphs"
+  ],
+  "difficulty": 1,
+  "question": "Compare BFS and DFS. When would you use each?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "BFS queue level order",
+    "weight": 2,
+    "keywords": [
+     "queue",
+     "level",
+     "layer",
+     "breadth"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "DFS stack or recursion",
+    "weight": 2,
+    "keywords": [
+     "stack",
+     "recursion",
+     "depth",
+     "backtrack"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "BFS shortest path unweighted",
+    "weight": 3,
+    "keywords": [
+     "shortest path",
+     "unweighted",
+     "fewest edges",
+     "minimum steps"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "DFS uses",
+    "weight": 2,
+    "keywords": [
+     "cycle",
+     "topological",
+     "connected components",
+     "all paths",
+     "backtracking"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "complexity",
+    "weight": 1,
+    "keywords": [
+     "o(v+e)",
+     "v + e",
+     "vertices and edges"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "BFS explores level by level using a queue and finds shortest paths in unweighted graphs.",
+   "DFS goes deep first using recursion or a stack; good for cycle detection, topological sort, components and exhaustive search.",
+   "Both are O(V+E) time.",
+   "BFS memory can be wide (O(width)); DFS memory is O(depth).",
+   "Pick by the question: nearest/fewest steps -> BFS; explore everything or structure -> DFS."
+  ],
+  "followups": [
+   {
+    "if_missing": "BFS shortest path unweighted",
+    "question": "Why does BFS find shortest paths in unweighted graphs?"
+   },
+   {
+    "if_missing": "DFS uses",
+    "question": "Name two problems where DFS is the natural fit."
+   }
+  ],
+  "edge_prompt": "What if edges have different weights?"
+ },
+ {
+  "id": "dsa-004",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "DP vs greedy",
+  "skill_ids": [
+   "algo-dp",
+   "algo-greedy"
+  ],
+  "difficulty": 3,
+  "question": "How do you decide between dynamic programming and a greedy approach? Give an example where greedy fails.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "greedy choice property",
+    "weight": 3,
+    "keywords": [
+     "greedy choice",
+     "locally optimal",
+     "exchange argument",
+     "safe choice"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "optimal substructure",
+    "weight": 2,
+    "keywords": [
+     "optimal substructure",
+     "subproblem"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "overlapping subproblems for DP",
+    "weight": 3,
+    "keywords": [
+     "overlapping",
+     "memoization",
+     "tabulation",
+     "reuse"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "counter-example",
+    "weight": 3,
+    "keywords": [
+     "coin change",
+     "0/1 knapsack",
+     "counterexample",
+     "fails",
+     "denominations"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Both need optimal substructure.",
+   "Greedy additionally needs the greedy-choice property: a locally best choice leads to a global optimum, proven by exchange argument.",
+   "DP applies when subproblems overlap and you must consider multiple choices, storing results.",
+   "Counter-example: coin change with coins {1,3,4} and amount 6; greedy picks 4+1+1 (3 coins) but 3+3 uses 2.",
+   "Interval scheduling is a classic greedy success."
+  ],
+  "followups": [
+   {
+    "if_missing": "greedy choice property",
+    "question": "How would you prove a greedy choice is safe?"
+   },
+   {
+    "if_missing": "counter-example",
+    "question": "Walk through the coin change counter-example."
+   }
+  ],
+  "edge_prompt": "What is the time and space complexity of the DP solution to that problem?"
+ },
+ {
+  "id": "dsa-005",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Binary search invariants",
+  "skill_ids": [
+   "algo-binary-search"
+  ],
+  "difficulty": 2,
+  "question": "What invariant do you maintain when writing binary search, and what are the common off-by-one pitfalls?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "sorted or monotonic precondition",
+    "weight": 3,
+    "keywords": [
+     "sorted",
+     "monotonic",
+     "monotone",
+     "predicate"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "invariant on bounds",
+    "weight": 3,
+    "keywords": [
+     "invariant",
+     "lo",
+     "hi",
+     "left",
+     "right",
+     "answer lies in"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "mid calculation overflow",
+    "weight": 1,
+    "keywords": [
+     "overflow",
+     "lo + (hi - lo) / 2",
+     "(hi-lo)/2"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "termination and boundary choice",
+    "weight": 2,
+    "keywords": [
+     "terminate",
+     "<=",
+     "<",
+     "infinite loop",
+     "mid + 1",
+     "mid - 1",
+     "inclusive",
+     "half-open"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "complexity",
+    "weight": 1,
+    "keywords": [
+     "o(log n)",
+     "log n"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Requires a sorted array or a monotonic predicate.",
+   "State an invariant, e.g. the target, if present, lies in [lo, hi].",
+   "Update lo=mid+1 or hi=mid-1 consistently with the loop condition to guarantee progress; mixing conventions causes infinite loops.",
+   "Compute mid as lo + (hi-lo)/2 to avoid overflow.",
+   "Runs in O(log n); the same pattern finds first/last occurrence or answers 'minimum x such that f(x)'."
+  ],
+  "followups": [
+   {
+    "if_missing": "invariant on bounds",
+    "question": "State the loop invariant in your preferred template."
+   },
+   {
+    "if_missing": "termination and boundary choice",
+    "question": "Why can lo = mid cause an infinite loop?"
+   }
+  ],
+  "edge_prompt": "How would you find the first occurrence of a duplicate value?"
+ },
+ {
+  "id": "dsa-006",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Two pointers",
+  "skill_ids": [
+   "algo-two-pointers"
+  ],
+  "difficulty": 1,
+  "question": "When can you use the two-pointer technique, and what precondition does it usually need?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "sorted or structured input",
+    "weight": 3,
+    "keywords": [
+     "sorted",
+     "ordered",
+     "monotonic"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "pointers move based on comparison",
+    "weight": 2,
+    "keywords": [
+     "move left",
+     "move right",
+     "opposite ends",
+     "converge",
+     "compare sum"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "O(n) instead of O(n^2)",
+    "weight": 2,
+    "keywords": [
+     "o(n)",
+     "linear",
+     "instead of nested",
+     "avoids nested"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "example problems",
+    "weight": 2,
+    "keywords": [
+     "two sum",
+     "palindrome",
+     "container with most water",
+     "remove duplicates",
+     "merge",
+     "partition"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Two pointers works when moving a pointer provably discards candidates, which usually needs sorted data or a monotone relationship.",
+   "Opposite-end pointers converge based on comparing a sum or condition to the target.",
+   "Same-direction (fast/slow) pointers handle partitioning, dedupe, cycle detection.",
+   "It reduces O(n^2) pair checks to O(n) after an O(n log n) sort at most.",
+   "Examples: sorted two-sum, palindrome check, container with most water."
+  ],
+  "followups": [
+   {
+    "if_missing": "sorted or structured input",
+    "question": "Why does sorted-two-sum let you discard elements?"
+   },
+   {
+    "if_missing": "example problems",
+    "question": "Which problems use fast and slow pointers?"
+   }
+  ],
+  "edge_prompt": "What if the input is unsorted and you can't modify it?"
+ },
+ {
+  "id": "dsa-007",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Sliding window",
+  "skill_ids": [
+   "algo-sliding-window",
+   "ds-strings"
+  ],
+  "difficulty": 2,
+  "question": "When is a sliding window valid? Describe fixed and variable windows.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "contiguous subarray or substring",
+    "weight": 3,
+    "keywords": [
+     "contiguous",
+     "subarray",
+     "substring",
+     "consecutive"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "fixed size maintain running value",
+    "weight": 2,
+    "keywords": [
+     "fixed",
+     "size k",
+     "running sum",
+     "add and remove"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "variable shrink while invalid",
+    "weight": 3,
+    "keywords": [
+     "expand",
+     "shrink",
+     "while condition",
+     "variable",
+     "two pointers",
+     "valid window"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "monotonic validity / non-negative",
+    "weight": 2,
+    "keywords": [
+     "non-negative",
+     "monotonic",
+     "negative numbers",
+     "only valid"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "complexity",
+    "weight": 1,
+    "keywords": [
+     "o(n)",
+     "each element enters and leaves once"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Use it for contiguous ranges where you can update a summary as elements enter and leave.",
+   "Fixed window: slide by adding the new element and removing the oldest.",
+   "Variable window: expand the right end, and shrink the left while the window violates the constraint.",
+   "Variable shrinking relies on monotonic validity; with negative numbers sum constraints break it.",
+   "Each element is added and removed at most once, so O(n)."
+  ],
+  "followups": [
+   {
+    "if_missing": "monotonic validity / non-negative",
+    "question": "Why does the shrinking logic fail for subarray sum with negative numbers?"
+   },
+   {
+    "if_missing": "complexity",
+    "question": "Why is the variable window still O(n) though it has an inner loop?"
+   }
+  ],
+  "edge_prompt": "How would you find the longest substring without repeating characters?"
+ },
+ {
+  "id": "dsa-008",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Tree traversals",
+  "skill_ids": [
+   "ds-trees"
+  ],
+  "difficulty": 1,
+  "question": "Describe preorder, inorder, postorder and level-order traversal. When is each useful?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "order definitions",
+    "weight": 3,
+    "keywords": [
+     "root left right",
+     "left root right",
+     "left right root",
+     "preorder",
+     "inorder",
+     "postorder"
+    ],
+    "min_match": 3
+   },
+   {
+    "name": "inorder BST sorted",
+    "weight": 3,
+    "keywords": [
+     "sorted",
+     "bst",
+     "ascending"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "level order queue",
+    "weight": 2,
+    "keywords": [
+     "queue",
+     "bfs",
+     "level"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "uses preorder postorder",
+    "weight": 2,
+    "keywords": [
+     "copy tree",
+     "serialize",
+     "delete",
+     "expression",
+     "evaluate",
+     "children first"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Preorder: root, left, right; useful for copying or serializing a tree.",
+   "Inorder: left, root, right; on a BST it yields sorted order.",
+   "Postorder: left, right, root; children before parents, e.g. deleting a tree or evaluating expressions.",
+   "Level-order uses a queue (BFS).",
+   "Recursive depth traversals are O(n) time with O(height) stack."
+  ],
+  "followups": [
+   {
+    "if_missing": "inorder BST sorted",
+    "question": "What does an inorder traversal of a BST produce, and why?"
+   },
+   {
+    "if_missing": "level order queue",
+    "question": "How does level-order work with a queue?"
+   }
+  ],
+  "edge_prompt": "How can you do an inorder traversal iteratively?"
+ },
+ {
+  "id": "dsa-009",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Heap operations",
+  "skill_ids": [
+   "ds-trees",
+   "complexity"
+  ],
+  "difficulty": 2,
+  "question": "How does a binary heap work? Give the complexity of insert, extract-min and building a heap.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "complete binary tree in array",
+    "weight": 2,
+    "keywords": [
+     "complete binary tree",
+     "array",
+     "index",
+     "2i+1",
+     "parent"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "heap property",
+    "weight": 2,
+    "keywords": [
+     "heap property",
+     "parent smaller",
+     "min-heap",
+     "max-heap"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "sift up/down O(log n)",
+    "weight": 3,
+    "keywords": [
+     "sift",
+     "bubble up",
+     "heapify",
+     "percolate",
+     "o(log n)"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "build heap O(n)",
+    "weight": 3,
+    "keywords": [
+     "o(n)",
+     "build heap",
+     "bottom-up",
+     "linear"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "use cases",
+    "weight": 1,
+    "keywords": [
+     "priority queue",
+     "top k",
+     "dijkstra",
+     "median",
+     "heap sort"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A heap is a complete binary tree stored in an array, where each parent is <= its children (min-heap).",
+   "Insert appends and sifts up in O(log n); extract-min swaps the last into the root and sifts down in O(log n).",
+   "Bottom-up heapify builds a heap in O(n), since most nodes are near the leaves.",
+   "Peek is O(1); search is O(n).",
+   "Used for priority queues, top-k, Dijkstra, heapsort."
+  ],
+  "followups": [
+   {
+    "if_missing": "build heap O(n)",
+    "question": "Why is building a heap O(n) and not O(n log n)?"
+   },
+   {
+    "if_missing": "use cases",
+    "question": "How would you find the k largest elements in a stream?"
+   }
+  ],
+  "edge_prompt": "How would you support decrease-key efficiently?"
+ },
+ {
+  "id": "dsa-010",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Graph cycle detection",
+  "skill_ids": [
+   "ds-graphs"
+  ],
+  "difficulty": 3,
+  "question": "How do you detect a cycle in a directed graph versus an undirected graph?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "undirected DFS parent or union-find",
+    "weight": 3,
+    "keywords": [
+     "parent",
+     "union-find",
+     "disjoint set",
+     "visited"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "directed needs recursion stack / colors",
+    "weight": 3,
+    "keywords": [
+     "recursion stack",
+     "white gray black",
+     "colors",
+     "back edge",
+     "in stack"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "topological sort alternative",
+    "weight": 2,
+    "keywords": [
+     "kahn",
+     "topological",
+     "indegree",
+     "in-degree"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "complexity",
+    "weight": 1,
+    "keywords": [
+     "o(v+e)",
+     "v + e"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Undirected: a cycle exists if DFS finds a visited neighbor that is not the parent, or if union-find sees an edge between nodes already connected.",
+   "Directed: visiting a node already on the current recursion stack (a back edge, gray node) means a cycle.",
+   "A visited-only check is wrong for directed graphs because of cross/forward edges.",
+   "Kahn's algorithm: if topological sort cannot process all nodes, a cycle exists.",
+   "All are O(V+E)."
+  ],
+  "followups": [
+   {
+    "if_missing": "directed needs recursion stack / colors",
+    "question": "Why isn't a plain visited set enough for directed graphs?"
+   },
+   {
+    "if_missing": "topological sort alternative",
+    "question": "How does Kahn's algorithm reveal a cycle?"
+   }
+  ],
+  "edge_prompt": "How would you return the cycle itself, not just a boolean?"
+ },
+ {
+  "id": "dsa-011",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Stack vs queue",
+  "skill_ids": [
+   "ds-stacks-queues"
+  ],
+  "difficulty": 1,
+  "question": "What are the differences between a stack and a queue? Give real uses of each.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "LIFO",
+    "weight": 2,
+    "keywords": [
+     "lifo",
+     "last in first out",
+     "push",
+     "pop"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "FIFO",
+    "weight": 2,
+    "keywords": [
+     "fifo",
+     "first in first out",
+     "enqueue",
+     "dequeue"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "stack uses",
+    "weight": 2,
+    "keywords": [
+     "undo",
+     "call stack",
+     "parentheses",
+     "dfs",
+     "expression",
+     "backtrack"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "queue uses",
+    "weight": 2,
+    "keywords": [
+     "bfs",
+     "scheduling",
+     "buffer",
+     "task queue",
+     "print queue"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "implementation",
+    "weight": 1,
+    "keywords": [
+     "array",
+     "linked list",
+     "deque",
+     "circular"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A stack is LIFO: push and pop at one end. A queue is FIFO: enqueue at the back, dequeue from the front.",
+   "Stacks power the call stack, undo, bracket matching, DFS and expression evaluation.",
+   "Queues power BFS, scheduling, buffering and message processing.",
+   "Both can be built on arrays or linked lists in O(1) per operation (circular buffer for queues).",
+   "Deques generalize both."
+  ],
+  "followups": [
+   {
+    "if_missing": "stack uses",
+    "question": "How would you check balanced parentheses with a stack?"
+   },
+   {
+    "if_missing": "implementation",
+    "question": "Why does a naive array queue need a circular buffer?"
+   }
+  ],
+  "edge_prompt": "Can you implement a queue using two stacks? What's the complexity?"
+ },
+ {
+  "id": "dsa-012",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Linked list vs array",
+  "skill_ids": [
+   "ds-linked-lists",
+   "ds-arrays"
+  ],
+  "difficulty": 1,
+  "question": "Compare arrays and linked lists in terms of access, insertion, deletion and memory.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "array random access O(1)",
+    "weight": 2,
+    "keywords": [
+     "random access",
+     "o(1) access",
+     "index"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "linked list O(1) insert given node",
+    "weight": 2,
+    "keywords": [
+     "insertion",
+     "given node",
+     "o(1) insert",
+     "pointer update"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "access O(n) for list",
+    "weight": 2,
+    "keywords": [
+     "o(n)",
+     "traverse",
+     "sequential"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "memory and cache",
+    "weight": 3,
+    "keywords": [
+     "cache",
+     "contiguous",
+     "pointer overhead",
+     "locality",
+     "extra memory"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Arrays offer O(1) indexing and great cache locality but O(n) middle insert/delete.",
+   "Linked lists give O(1) insert/delete when you hold the node, but O(n) search and indexing.",
+   "Lists cost extra pointer memory and have poor cache locality.",
+   "In practice arrays or vectors usually win, even for moderate insert-heavy workloads.",
+   "Use lists for stable iterators, splicing or LRU-style structures."
+  ],
+  "followups": [
+   {
+    "if_missing": "memory and cache",
+    "question": "Why are arrays often faster in practice despite theoretical insert costs?"
+   },
+   {
+    "if_missing": "linked list O(1) insert given node",
+    "question": "Is insertion in a linked list always O(1)?"
+   }
+  ],
+  "edge_prompt": "How would you reverse a singly linked list iteratively?"
+ },
+ {
+  "id": "dsa-013",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Linked list cycle detection",
+  "skill_ids": [
+   "ds-linked-lists",
+   "algo-two-pointers"
+  ],
+  "difficulty": 2,
+  "question": "How do you detect a cycle in a singly linked list and find where it starts?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "Floyd slow and fast pointers",
+    "weight": 3,
+    "keywords": [
+     "floyd",
+     "tortoise",
+     "hare",
+     "slow and fast",
+     "fast pointer",
+     "slow pointer"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "meeting implies cycle",
+    "weight": 2,
+    "keywords": [
+     "meet",
+     "cycle exists",
+     "equal"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "find start by resetting a pointer",
+    "weight": 3,
+    "keywords": [
+     "reset",
+     "head",
+     "same speed",
+     "start of cycle",
+     "entry"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "O(1) space vs hash set",
+    "weight": 2,
+    "keywords": [
+     "o(1) space",
+     "hash set",
+     "visited",
+     "o(n) space"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Move one pointer by 1 and another by 2; if they meet there's a cycle, if fast hits null there's none.",
+   "To find the entry, reset one pointer to the head and advance both one step at a time; they meet at the cycle start.",
+   "This works because of the distance relationship between the head, the entry and the meeting point.",
+   "Uses O(1) space, versus O(n) for a visited hash set.",
+   "Time is O(n)."
+  ],
+  "followups": [
+   {
+    "if_missing": "find start by resetting a pointer",
+    "question": "Why do the two pointers meet at the cycle entry after reset?"
+   },
+   {
+    "if_missing": "O(1) space vs hash set",
+    "question": "How does this compare with using a hash set?"
+   }
+  ],
+  "edge_prompt": "What happens if the list has a node pointing to itself?"
+ },
+ {
+  "id": "dsa-014",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Recursion and base cases",
+  "skill_ids": [
+   "algo-recursion-backtracking"
+  ],
+  "difficulty": 1,
+  "question": "What makes a recursive solution correct? Discuss base cases, stack depth and when to convert to iteration.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "base case",
+    "weight": 3,
+    "keywords": [
+     "base case",
+     "termination",
+     "stop condition"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "progress toward base",
+    "weight": 2,
+    "keywords": [
+     "smaller",
+     "progress",
+     "reduce",
+     "converge"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "call stack depth",
+    "weight": 2,
+    "keywords": [
+     "call stack",
+     "stack overflow",
+     "depth",
+     "o(n) space"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "memoization or tail",
+    "weight": 2,
+    "keywords": [
+     "memoiz",
+     "tail recursion",
+     "iterative",
+     "explicit stack",
+     "overlapping"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Every recursive function needs a base case and each call must move toward it.",
+   "Each call uses a stack frame, so depth affects space and can overflow.",
+   "Convert to iteration or an explicit stack for very deep recursion.",
+   "Memoization avoids recomputing overlapping subproblems, e.g. Fibonacci.",
+   "Reason with induction: assume the smaller call is correct."
+  ],
+  "followups": [
+   {
+    "if_missing": "base case",
+    "question": "What happens if the base case is missing or unreachable?"
+   },
+   {
+    "if_missing": "memoization or tail",
+    "question": "Why is naive recursive Fibonacci exponential?"
+   }
+  ],
+  "edge_prompt": "Which languages guarantee tail-call optimization?"
+ },
+ {
+  "id": "dsa-015",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Backtracking",
+  "skill_ids": [
+   "algo-recursion-backtracking"
+  ],
+  "difficulty": 2,
+  "question": "Explain backtracking using subsets or N-Queens. How do you prune the search?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "choose explore unchoose",
+    "weight": 3,
+    "keywords": [
+     "choose",
+     "explore",
+     "undo",
+     "unchoose",
+     "backtrack"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "decision tree",
+    "weight": 2,
+    "keywords": [
+     "decision tree",
+     "state space",
+     "candidates",
+     "partial solution"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "pruning",
+    "weight": 3,
+    "keywords": [
+     "prune",
+     "constraint",
+     "invalid early",
+     "cut off",
+     "skip"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "complexity exponential",
+    "weight": 2,
+    "keywords": [
+     "exponential",
+     "2^n",
+     "n!",
+     "worst case"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Backtracking builds a solution incrementally: choose an option, recurse, then undo the choice.",
+   "It explores a decision tree of partial solutions.",
+   "Pruning abandons a branch as soon as a constraint is violated, e.g. attacked squares in N-Queens.",
+   "Worst case is exponential (2^n subsets, n! permutations), but pruning shrinks it greatly.",
+   "State must be restored correctly after each recursive call."
+  ],
+  "followups": [
+   {
+    "if_missing": "pruning",
+    "question": "How would you prune in N-Queens?"
+   },
+   {
+    "if_missing": "choose explore unchoose",
+    "question": "What bug appears if you forget to undo a choice?"
+   }
+  ],
+  "edge_prompt": "How does backtracking differ from plain brute force?"
+ },
+ {
+  "id": "dsa-016",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Sorting algorithms",
+  "skill_ids": [
+   "algo-sorting"
+  ],
+  "difficulty": 2,
+  "question": "Compare quicksort, mergesort and heapsort. Which is stable, and what are worst cases?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "quicksort average n log n worst n^2",
+    "weight": 3,
+    "keywords": [
+     "quicksort",
+     "pivot",
+     "n^2",
+     "worst case",
+     "o(n^2)"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "mergesort stable extra space",
+    "weight": 3,
+    "keywords": [
+     "mergesort",
+     "stable",
+     "o(n) extra",
+     "extra space",
+     "merge"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "heapsort in place not stable",
+    "weight": 2,
+    "keywords": [
+     "heapsort",
+     "in place",
+     "not stable",
+     "o(1) extra"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "practical choice",
+    "weight": 2,
+    "keywords": [
+     "cache",
+     "random pivot",
+     "introsort",
+     "timsort",
+     "small arrays",
+     "insertion sort"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Quicksort averages O(n log n), is in place and cache friendly, but worst case O(n^2) with bad pivots (mitigate with random or median-of-three).",
+   "Mergesort is O(n log n) always and stable but uses O(n) extra space; good for linked lists and external sort.",
+   "Heapsort is O(n log n) worst case, in place, but not stable and less cache friendly.",
+   "Library sorts hybridize: introsort (C++), Timsort (Python/Java objects).",
+   "Comparison sorts can't beat O(n log n)."
+  ],
+  "followups": [
+   {
+    "if_missing": "quicksort average n log n worst n^2",
+    "question": "What input makes naive quicksort quadratic?"
+   },
+   {
+    "if_missing": "mergesort stable extra space",
+    "question": "Why does stability matter?"
+   }
+  ],
+  "edge_prompt": "When would you use counting sort instead?"
+ },
+ {
+  "id": "dsa-017",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Big-O analysis",
+  "skill_ids": [
+   "complexity"
+  ],
+  "difficulty": 1,
+  "question": "What does Big-O notation describe? Analyze the complexity of a nested loop where the inner loop runs from i to n.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "upper bound growth rate",
+    "weight": 3,
+    "keywords": [
+     "upper bound",
+     "growth rate",
+     "asymptotic",
+     "worst case",
+     "scales"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "drop constants",
+    "weight": 1,
+    "keywords": [
+     "constants",
+     "lower order",
+     "dominant term"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "nested loop sum",
+    "weight": 3,
+    "keywords": [
+     "n(n-1)/2",
+     "n^2",
+     "quadratic",
+     "triangular",
+     "sum"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "space complexity",
+    "weight": 1,
+    "keywords": [
+     "space",
+     "memory",
+     "auxiliary"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Big-O describes how time or space grows with input size, ignoring constants and lower-order terms.",
+   "The inner loop runs n-i times, so total iterations are n + (n-1) + ... + 1 = n(n+1)/2.",
+   "That is O(n^2) despite the half constant.",
+   "Distinguish best, average and worst case.",
+   "Also account for auxiliary space."
+  ],
+  "followups": [
+   {
+    "if_missing": "nested loop sum",
+    "question": "How many iterations does that loop pair execute in total?"
+   },
+   {
+    "if_missing": "upper bound growth rate",
+    "question": "Is O(n) always faster than O(n^2) for small n?"
+   }
+  ],
+  "edge_prompt": "How would you analyze a loop where i doubles each iteration?"
+ },
+ {
+  "id": "dsa-018",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Trie vs hash set",
+  "skill_ids": [
+   "ds-strings",
+   "ds-trees",
+   "ds-hashing"
+  ],
+  "difficulty": 3,
+  "question": "When would you use a trie rather than a hash set for storing strings?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "prefix queries",
+    "weight": 3,
+    "keywords": [
+     "prefix",
+     "autocomplete",
+     "starts with",
+     "prefix search"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "lookup cost per key length",
+    "weight": 2,
+    "keywords": [
+     "length of the word",
+     "o(m)",
+     "key length",
+     "character by character"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "memory cost",
+    "weight": 2,
+    "keywords": [
+     "memory",
+     "pointers",
+     "children",
+     "sparse",
+     "space heavy"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "ordered iteration",
+    "weight": 1,
+    "keywords": [
+     "lexicographic",
+     "sorted",
+     "ordered"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A trie stores strings by character path, supporting prefix queries and autocomplete naturally.",
+   "Lookup is O(m) in key length, independent of the number of keys, with no hash collisions.",
+   "Hash sets give O(m) average lookup (hashing the key) but no prefix search.",
+   "Tries can use a lot of memory; compress with radix trees or use arrays/maps for children wisely.",
+   "Tries also give lexicographic iteration."
+  ],
+  "followups": [
+   {
+    "if_missing": "prefix queries",
+    "question": "Which operations does a hash set not support efficiently?"
+   },
+   {
+    "if_missing": "memory cost",
+    "question": "How can you reduce a trie's memory?"
+   }
+  ],
+  "edge_prompt": "How would you build an autocomplete returning the top 5 completions?"
+ },
+ {
+  "id": "dsa-019",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Hash collisions",
+  "skill_ids": [
+   "ds-hashing"
+  ],
+  "difficulty": 2,
+  "question": "How do hash tables handle collisions, and what is the load factor?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "chaining",
+    "weight": 2,
+    "keywords": [
+     "chaining",
+     "linked list",
+     "bucket"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "open addressing",
+    "weight": 2,
+    "keywords": [
+     "open addressing",
+     "linear probing",
+     "quadratic",
+     "double hashing",
+     "probing"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "load factor and resize",
+    "weight": 3,
+    "keywords": [
+     "load factor",
+     "resize",
+     "rehash",
+     "threshold",
+     "0.75"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "good hash function",
+    "weight": 1,
+    "keywords": [
+     "uniform",
+     "distribution",
+     "good hash"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "worst case",
+    "weight": 1,
+    "keywords": [
+     "worst case",
+     "o(n)",
+     "treeify",
+     "adversarial"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Chaining stores colliding keys in a per-bucket list (or tree).",
+   "Open addressing probes for another free slot (linear, quadratic, double hashing).",
+   "Load factor = items / buckets; when it passes a threshold the table resizes and rehashes.",
+   "A uniform hash function keeps buckets short; a bad one or adversarial input degrades to O(n).",
+   "Resizing is amortized O(1)."
+  ],
+  "followups": [
+   {
+    "if_missing": "load factor and resize",
+    "question": "Why must you rehash all keys on resize?"
+   },
+   {
+    "if_missing": "open addressing",
+    "question": "What problem does linear probing have with clustering?"
+   }
+  ],
+  "edge_prompt": "How does deleting from an open-addressed table work?"
+ },
+ {
+  "id": "dsa-020",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Dynamic programming approach",
+  "skill_ids": [
+   "algo-dp"
+  ],
+  "difficulty": 2,
+  "question": "Walk me through how you'd solve a problem like climbing stairs or longest common subsequence with dynamic programming.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "define state",
+    "weight": 3,
+    "keywords": [
+     "state",
+     "dp[i]",
+     "define",
+     "subproblem"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "recurrence",
+    "weight": 3,
+    "keywords": [
+     "recurrence",
+     "transition",
+     "relation",
+     "dp[i-1]"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "base cases",
+    "weight": 2,
+    "keywords": [
+     "base case",
+     "initial",
+     "dp[0]"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "memoization vs tabulation",
+    "weight": 2,
+    "keywords": [
+     "memoization",
+     "top-down",
+     "bottom-up",
+     "tabulation"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "space optimization",
+    "weight": 1,
+    "keywords": [
+     "rolling",
+     "only previous",
+     "o(1) space",
+     "two variables"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Define what dp[i] (or dp[i][j]) means precisely.",
+   "Write the recurrence, e.g. ways(i) = ways(i-1) + ways(i-2) or the LCS match/skip relation.",
+   "Set base cases and the evaluation order.",
+   "Implement top-down with memoization or bottom-up with a table; complexity is states times transition cost.",
+   "Optimize space when only the previous row or two values are needed."
+  ],
+  "followups": [
+   {
+    "if_missing": "define state",
+    "question": "How do you decide what the DP state should be?"
+   },
+   {
+    "if_missing": "space optimization",
+    "question": "How would you reduce the LCS table's memory?"
+   }
+  ],
+  "edge_prompt": "How do you reconstruct the actual sequence, not just its length?"
+ },
+ {
+  "id": "dsa-021",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Graph representations",
+  "skill_ids": [
+   "ds-graphs"
+  ],
+  "difficulty": 1,
+  "question": "Compare adjacency list and adjacency matrix. Which would you choose and why?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "adjacency list O(V+E) space",
+    "weight": 3,
+    "keywords": [
+     "adjacency list",
+     "o(v+e)",
+     "sparse"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "matrix O(V^2) space",
+    "weight": 2,
+    "keywords": [
+     "adjacency matrix",
+     "v^2",
+     "dense"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "edge lookup",
+    "weight": 2,
+    "keywords": [
+     "edge lookup",
+     "o(1)",
+     "check edge",
+     "constant"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "iteration over neighbors",
+    "weight": 2,
+    "keywords": [
+     "neighbors",
+     "iterate",
+     "degree"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Adjacency list uses O(V+E) space and iterates neighbors quickly, ideal for sparse graphs.",
+   "Adjacency matrix uses O(V^2) space but gives O(1) edge checks, good for dense graphs or small V.",
+   "Traversals are O(V+E) with lists but O(V^2) with a matrix.",
+   "Weighted and directed graphs fit either representation.",
+   "Most real graphs are sparse, so lists are the default."
+  ],
+  "followups": [
+   {
+    "if_missing": "matrix O(V^2) space",
+    "question": "When does a matrix beat a list?"
+   },
+   {
+    "if_missing": "iteration over neighbors",
+    "question": "What is the traversal cost with each?"
+   }
+  ],
+  "edge_prompt": "How would you store a graph with millions of vertices?"
+ },
+ {
+  "id": "dsa-022",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Shortest path algorithms",
+  "skill_ids": [
+   "ds-graphs",
+   "algo-greedy"
+  ],
+  "difficulty": 3,
+  "question": "Compare BFS, Dijkstra and Bellman-Ford. When does each apply?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "BFS unweighted",
+    "weight": 2,
+    "keywords": [
+     "bfs",
+     "unweighted"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "Dijkstra non-negative with priority queue",
+    "weight": 3,
+    "keywords": [
+     "dijkstra",
+     "non-negative",
+     "priority queue",
+     "greedy"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "Bellman-Ford negative edges",
+    "weight": 3,
+    "keywords": [
+     "bellman-ford",
+     "negative edge",
+     "negative cycle",
+     "relax"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "complexities",
+    "weight": 2,
+    "keywords": [
+     "o(e log v)",
+     "o(ve)",
+     "v*e",
+     "e log v"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "BFS handles unweighted graphs in O(V+E).",
+   "Dijkstra uses a min-priority queue and requires non-negative weights, O((V+E) log V).",
+   "Bellman-Ford relaxes all edges V-1 times, tolerates negative edges, detects negative cycles, O(VE).",
+   "Dijkstra fails with negative edges because settled nodes may later improve.",
+   "Pick by weight constraints and graph size."
+  ],
+  "followups": [
+   {
+    "if_missing": "Dijkstra non-negative with priority queue",
+    "question": "Why does Dijkstra require non-negative weights?"
+   },
+   {
+    "if_missing": "Bellman-Ford negative edges",
+    "question": "How does Bellman-Ford detect a negative cycle?"
+   }
+  ],
+  "edge_prompt": "How would A* improve on Dijkstra?"
+ },
+ {
+  "id": "dsa-023",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Greedy interval scheduling",
+  "skill_ids": [
+   "algo-greedy",
+   "algo-sorting"
+  ],
+  "difficulty": 2,
+  "question": "How would you schedule the maximum number of non-overlapping meetings? Why does the greedy approach work?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "sort by end time",
+    "weight": 3,
+    "keywords": [
+     "earliest end",
+     "finish time",
+     "sort by end",
+     "end time"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "pick compatible interval",
+    "weight": 2,
+    "keywords": [
+     "non-overlapping",
+     "compatible",
+     "start after",
+     "last end"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "exchange argument",
+    "weight": 3,
+    "keywords": [
+     "exchange argument",
+     "proof",
+     "leaves most room",
+     "optimal"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "wrong greedy alternatives",
+    "weight": 2,
+    "keywords": [
+     "earliest start",
+     "shortest",
+     "fails",
+     "counterexample"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "complexity",
+    "weight": 1,
+    "keywords": [
+     "n log n",
+     "sorting"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Sort meetings by end time.",
+   "Iterate, taking a meeting if its start is at or after the last chosen end.",
+   "Earliest finish leaves the most room, and an exchange argument shows any optimal schedule can be transformed to include it.",
+   "Sorting by start time or shortest duration has counterexamples.",
+   "Total time is O(n log n) for sorting."
+  ],
+  "followups": [
+   {
+    "if_missing": "exchange argument",
+    "question": "Argue why choosing the earliest finishing meeting is safe."
+   },
+   {
+    "if_missing": "wrong greedy alternatives",
+    "question": "Give a counterexample for earliest-start-first."
+   }
+  ],
+  "edge_prompt": "How would you solve the weighted version where each meeting has a value?"
+ },
+ {
+  "id": "dsa-024",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "Array in-place operations",
+  "skill_ids": [
+   "ds-arrays",
+   "algo-two-pointers"
+  ],
+  "difficulty": 1,
+  "question": "How would you remove duplicates from a sorted array in place? Discuss the approach and complexity.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "two pointers read write",
+    "weight": 3,
+    "keywords": [
+     "two pointers",
+     "read pointer",
+     "write pointer",
+     "slow",
+     "fast"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "compare with previous",
+    "weight": 2,
+    "keywords": [
+     "compare",
+     "previous",
+     "different",
+     "skip"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "O(n) time O(1) space",
+    "weight": 3,
+    "keywords": [
+     "o(n)",
+     "o(1)",
+     "in place",
+     "no extra"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "return new length",
+    "weight": 1,
+    "keywords": [
+     "length",
+     "count",
+     "k"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Keep a write index; scan with a read index.",
+   "Copy an element to the write position only when it differs from the previous kept element.",
+   "This is O(n) time and O(1) extra space.",
+   "Return the new logical length; trailing elements are ignored.",
+   "Relies on duplicates being adjacent, i.e. the array sorted."
+  ],
+  "followups": [
+   {
+    "if_missing": "two pointers read write",
+    "question": "What do the two indices represent?"
+   },
+   {
+    "if_missing": "return new length",
+    "question": "What would you change for an unsorted array?"
+   }
+  ],
+  "edge_prompt": "How do you modify this to allow each value at most twice?"
+ },
+ {
+  "id": "dsa-025",
+  "types": [
+   "dsa",
+   "technical"
+  ],
+  "topic": "String manipulation: anagrams",
+  "skill_ids": [
+   "ds-strings",
+   "ds-hashing"
+  ],
+  "difficulty": 1,
+  "question": "How would you check whether two strings are anagrams? Compare approaches.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "sort both",
+    "weight": 2,
+    "keywords": [
+     "sort",
+     "sorted",
+     "n log n"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "frequency count",
+    "weight": 3,
+    "keywords": [
+     "frequency",
+     "count",
+     "hash map",
+     "array of 26",
+     "counter"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "early length check",
+    "weight": 1,
+    "keywords": [
+     "length",
+     "different length"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "complexity and character set",
+    "weight": 2,
+    "keywords": [
+     "o(n)",
+     "unicode",
+     "ascii",
+     "alphabet",
+     "case"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Different lengths mean not anagrams.",
+   "Sort both and compare: O(n log n).",
+   "Count character frequencies in a map or fixed array and compare: O(n) time, O(k) space.",
+   "Increment for one string and decrement for the other, then verify all counts zero.",
+   "Consider case, whitespace and Unicode normalization."
+  ],
+  "followups": [
+   {
+    "if_missing": "frequency count",
+    "question": "How do you do this with one counter array?"
+   },
+   {
+    "if_missing": "complexity and character set",
+    "question": "How does Unicode change your solution?"
+   }
+  ],
+  "edge_prompt": "How would you group a list of words into anagram groups?"
+ }
+]

@@ -1,0 +1,1249 @@
+[
+ {
+  "id": "os-001",
+  "types": [
+   "technical"
+  ],
+  "topic": "Process vs thread",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 1,
+  "question": "What is the difference between a process and a thread, and what do threads of the same process share?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "separate address space",
+    "weight": 2,
+    "keywords": [
+     "address space",
+     "own memory",
+     "isolated",
+     "separate memory"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "threads share heap/code/files",
+    "weight": 2,
+    "keywords": [
+     "share heap",
+     "shared memory",
+     "same address space",
+     "share code",
+     "open files",
+     "share data"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "per-thread state",
+    "weight": 2,
+    "keywords": [
+     "own stack",
+     "registers",
+     "program counter",
+     "thread id"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "cost and trade-off",
+    "weight": 1,
+    "keywords": [
+     "lighter",
+     "context switch",
+     "faster to create",
+     "overhead",
+     "synchronization",
+     "race condition"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [
+   {
+    "keywords": [
+     "thread",
+     "own heap"
+    ],
+    "text": "Threads of one process share the heap; only the stack and registers are private."
+   }
+  ],
+  "model_outline": [
+   "A process is an executing program with its own virtual address space, file descriptors and resources.",
+   "Threads are schedulable units inside a process sharing code, heap, globals and open files.",
+   "Each thread has its own stack, registers and program counter.",
+   "Threads are cheaper to create and switch, but shared state needs synchronization.",
+   "A crash in one thread can take down the whole process; processes isolate faults."
+  ],
+  "followups": [
+   {
+    "if_missing": "threads share heap/code/files",
+    "question": "What resources would two threads in the same process share, and which would they not?"
+   },
+   {
+    "if_missing": "cost and trade-off",
+    "question": "What problems arise from sharing memory between threads?"
+   }
+  ],
+  "edge_prompt": "When would you prefer multiple processes over multiple threads?"
+ },
+ {
+  "id": "os-002",
+  "types": [
+   "technical",
+   "role-specific"
+  ],
+  "topic": "Deadlocks",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 2,
+  "question": "What conditions must hold for a deadlock to occur, and how can an operating system deal with deadlocks?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "four Coffman conditions",
+    "weight": 3,
+    "keywords": [
+     "mutual exclusion",
+     "hold and wait",
+     "no preemption",
+     "circular wait"
+    ],
+    "min_match": 3
+   },
+   {
+    "name": "prevention by breaking a condition",
+    "weight": 2,
+    "keywords": [
+     "prevention",
+     "lock ordering",
+     "acquire all",
+     "break one",
+     "resource ordering",
+     "total order"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "avoidance",
+    "weight": 1,
+    "keywords": [
+     "banker",
+     "safe state",
+     "avoidance"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "detection and recovery",
+    "weight": 1,
+    "keywords": [
+     "detection",
+     "wait-for graph",
+     "resource allocation graph",
+     "kill process",
+     "rollback",
+     "terminate"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "ignore (ostrich)",
+    "weight": 1,
+    "keywords": [
+     "ostrich",
+     "ignore",
+     "reboot"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [
+   {
+    "keywords": [
+     "deadlock",
+     "same as starvation"
+    ],
+    "text": "Deadlock is a circular, permanent wait; starvation is indefinite postponement of one process while others progress."
+   }
+  ],
+  "model_outline": [
+   "Deadlock needs mutual exclusion, hold-and-wait, no preemption and circular wait simultaneously.",
+   "Prevention removes one condition, e.g. a global lock ordering removes circular wait.",
+   "Avoidance (Banker's algorithm) only grants requests that keep the system in a safe state.",
+   "Detection builds a wait-for graph, then recovers by killing or rolling back processes.",
+   "Many general-purpose OSes just ignore it and leave it to application design."
+  ],
+  "followups": [
+   {
+    "if_missing": "four Coffman conditions",
+    "question": "Name each of the four conditions and say which one a lock ordering breaks."
+   },
+   {
+    "if_missing": "avoidance",
+    "question": "How does the Banker's algorithm decide whether a state is safe?"
+   }
+  ],
+  "edge_prompt": "Why is deadlock prevention by breaking mutual exclusion usually impractical?"
+ },
+ {
+  "id": "os-003",
+  "types": [
+   "technical"
+  ],
+  "topic": "Mutex vs semaphore",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 2,
+  "question": "Explain the difference between a mutex and a semaphore. When would you use each?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "mutex ownership and mutual exclusion",
+    "weight": 2,
+    "keywords": [
+     "ownership",
+     "owner",
+     "only the thread that locked",
+     "mutual exclusion",
+     "lock and unlock"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "semaphore counter",
+    "weight": 2,
+    "keywords": [
+     "counter",
+     "counting",
+     "count of resources",
+     "wait and signal",
+     "p and v",
+     "permits"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "binary semaphore difference",
+    "weight": 1,
+    "keywords": [
+     "binary semaphore",
+     "no ownership",
+     "signal from another thread"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "use cases",
+    "weight": 2,
+    "keywords": [
+     "producer consumer",
+     "resource pool",
+     "critical section",
+     "signaling",
+     "bounded buffer",
+     "connection pool"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A mutex guards a critical section and is released by the thread that acquired it.",
+   "A semaphore holds a counter; wait decrements, signal increments, and it blocks at zero.",
+   "A counting semaphore limits access to N identical resources, such as a connection pool.",
+   "A binary semaphore can be signalled by a different thread, so it works for signaling but lacks ownership.",
+   "Semaphores are used for producer-consumer synchronization."
+  ],
+  "followups": [
+   {
+    "if_missing": "mutex ownership and mutual exclusion",
+    "question": "Who is allowed to unlock a mutex, and why does that matter?"
+   },
+   {
+    "if_missing": "use cases",
+    "question": "How would you implement a bounded buffer with semaphores?"
+   }
+  ],
+  "edge_prompt": "What can go wrong if a thread forgets to release a mutex on an error path?"
+ },
+ {
+  "id": "os-004",
+  "types": [
+   "technical"
+  ],
+  "topic": "Scheduling algorithms",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 2,
+  "question": "Compare FCFS, Shortest Job First and Round Robin CPU scheduling. What are the trade-offs?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "FCFS convoy effect",
+    "weight": 2,
+    "keywords": [
+     "convoy",
+     "first come",
+     "fcfs",
+     "non-preemptive"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "SJF optimal waiting time but starvation",
+    "weight": 3,
+    "keywords": [
+     "shortest job",
+     "sjf",
+     "minimum average waiting",
+     "starvation",
+     "burst time estimate"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "round robin time quantum",
+    "weight": 3,
+    "keywords": [
+     "time quantum",
+     "time slice",
+     "round robin",
+     "preempt",
+     "fair"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "metrics",
+    "weight": 1,
+    "keywords": [
+     "turnaround",
+     "waiting time",
+     "response time",
+     "throughput"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "FCFS is simple but short jobs wait behind long ones (convoy effect).",
+   "SJF minimizes average waiting time but needs burst estimates and can starve long jobs.",
+   "Round Robin gives each process a time slice, so response time is good and it is fair.",
+   "Too small a quantum wastes time on context switches, too large degenerates to FCFS.",
+   "Compare using turnaround, waiting and response time."
+  ],
+  "followups": [
+   {
+    "if_missing": "SJF optimal waiting time but starvation",
+    "question": "Why can SJF starve a process, and how would you mitigate it?"
+   },
+   {
+    "if_missing": "round robin time quantum",
+    "question": "How does the time quantum affect performance?"
+   }
+  ],
+  "edge_prompt": "Which algorithm suits an interactive desktop system and why?"
+ },
+ {
+  "id": "os-005",
+  "types": [
+   "technical"
+  ],
+  "topic": "Virtual memory and paging",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 2,
+  "question": "What is virtual memory, and how does paging make it work?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "virtual address translation",
+    "weight": 2,
+    "keywords": [
+     "virtual address",
+     "physical address",
+     "translation",
+     "mmu",
+     "page table"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "fixed-size pages and frames",
+    "weight": 2,
+    "keywords": [
+     "page",
+     "frame",
+     "fixed size",
+     "fixed-size"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "demand paging and page fault",
+    "weight": 3,
+    "keywords": [
+     "page fault",
+     "demand paging",
+     "disk",
+     "swap",
+     "load on access"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "benefits",
+    "weight": 1,
+    "keywords": [
+     "isolation",
+     "larger than ram",
+     "protection",
+     "process isolation",
+     "sharing"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Each process sees a private virtual address space that the MMU maps to physical frames via page tables.",
+   "Memory is split into fixed-size pages and frames, avoiding external fragmentation.",
+   "With demand paging pages load lazily; touching an absent page triggers a page fault handled by the OS.",
+   "Benefits: isolation, protection, running programs bigger than RAM, shared pages.",
+   "Cost: translation overhead and potential thrashing."
+  ],
+  "followups": [
+   {
+    "if_missing": "demand paging and page fault",
+    "question": "Walk me through what happens on a page fault."
+   },
+   {
+    "if_missing": "virtual address translation",
+    "question": "Where does the MMU find the mapping for a virtual address?"
+   }
+  ],
+  "edge_prompt": "What is thrashing and how would you detect it?"
+ },
+ {
+  "id": "os-006",
+  "types": [
+   "technical"
+  ],
+  "topic": "TLB",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 3,
+  "question": "What is a TLB and why does it matter for paging performance? What happens on a context switch?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "TLB caches translations",
+    "weight": 3,
+    "keywords": [
+     "cache",
+     "translation lookaside",
+     "recent translations",
+     "tlb"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "avoids extra memory access",
+    "weight": 2,
+    "keywords": [
+     "extra memory access",
+     "page table walk",
+     "two memory accesses",
+     "hit",
+     "miss"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "effective access time",
+    "weight": 1,
+    "keywords": [
+     "effective access time",
+     "hit ratio",
+     "hit rate"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "flush or ASID on context switch",
+    "weight": 3,
+    "keywords": [
+     "flush",
+     "asid",
+     "tag",
+     "address space id",
+     "invalidate"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Without a TLB each access needs a page table lookup in memory plus the real access.",
+   "The TLB caches recent virtual-to-physical mappings in hardware, so hits avoid the page table walk.",
+   "Effective access time depends on the hit ratio.",
+   "On context switch the entries belong to another address space, so flush them or tag with ASIDs.",
+   "Locality is why small TLBs work well."
+  ],
+  "followups": [
+   {
+    "if_missing": "flush or ASID on context switch",
+    "question": "Why can stale TLB entries be dangerous after a context switch?"
+   },
+   {
+    "if_missing": "effective access time",
+    "question": "How would you compute effective access time with a 98% hit rate?"
+   }
+  ],
+  "edge_prompt": "What impact do huge pages have on TLB reach?"
+ },
+ {
+  "id": "os-007",
+  "types": [
+   "technical"
+  ],
+  "topic": "Page replacement",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 2,
+  "question": "Describe common page replacement algorithms and explain Belady's anomaly.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "FIFO",
+    "weight": 1,
+    "keywords": [
+     "fifo",
+     "oldest page"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "LRU",
+    "weight": 2,
+    "keywords": [
+     "lru",
+     "least recently used"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "optimal as benchmark",
+    "weight": 1,
+    "keywords": [
+     "optimal",
+     "future",
+     "belady's optimal",
+     "farthest"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "Belady's anomaly",
+    "weight": 3,
+    "keywords": [
+     "belady",
+     "more frames",
+     "more page faults",
+     "anomaly"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "approximations like clock",
+    "weight": 2,
+    "keywords": [
+     "clock",
+     "second chance",
+     "reference bit",
+     "approximate"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "FIFO evicts the oldest page and is simple but ignores usage.",
+   "LRU evicts the page unused longest, exploiting locality, but exact tracking is costly.",
+   "Optimal evicts the page used farthest in the future; it is a theoretical benchmark.",
+   "Belady's anomaly: FIFO can produce more faults with more frames; LRU and optimal are stack algorithms and avoid it.",
+   "Real systems use clock / second-chance with reference bits."
+  ],
+  "followups": [
+   {
+    "if_missing": "Belady's anomaly",
+    "question": "Which algorithms suffer from Belady's anomaly and why not LRU?"
+   },
+   {
+    "if_missing": "approximations like clock",
+    "question": "How does the clock algorithm approximate LRU?"
+   }
+  ],
+  "edge_prompt": "How does an LRU implementation behave on a sequential scan larger than memory?"
+ },
+ {
+  "id": "os-008",
+  "types": [
+   "technical"
+  ],
+  "topic": "Context switch",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 1,
+  "question": "What happens during a context switch and why is it considered overhead?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "save and restore state",
+    "weight": 3,
+    "keywords": [
+     "save",
+     "restore",
+     "registers",
+     "pcb",
+     "process control block",
+     "program counter"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "scheduler picks next",
+    "weight": 1,
+    "keywords": [
+     "scheduler",
+     "dispatcher",
+     "next process"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "overhead causes",
+    "weight": 2,
+    "keywords": [
+     "cache",
+     "tlb",
+     "no useful work",
+     "pipeline",
+     "overhead"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "trigger",
+    "weight": 1,
+    "keywords": [
+     "interrupt",
+     "time slice",
+     "blocking",
+     "system call",
+     "preempt"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "The OS saves the running task's registers and program counter in its PCB.",
+   "The scheduler picks the next task and the dispatcher loads its saved state.",
+   "Triggers include timer interrupts, blocking I/O and preemption.",
+   "No user work happens during the switch, and caches and TLB become cold.",
+   "Thread switches within a process are cheaper as the address space stays."
+  ],
+  "followups": [
+   {
+    "if_missing": "save and restore state",
+    "question": "What exactly is stored in a PCB?"
+   },
+   {
+    "if_missing": "overhead causes",
+    "question": "Why is a thread switch cheaper than a process switch?"
+   }
+  ],
+  "edge_prompt": "How would you measure context-switch cost on a real machine?"
+ },
+ {
+  "id": "os-009",
+  "types": [
+   "technical"
+  ],
+  "topic": "Race conditions",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 2,
+  "question": "What is a race condition? Give an example and explain how to prevent it.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "definition: outcome depends on interleaving",
+    "weight": 3,
+    "keywords": [
+     "interleaving",
+     "timing",
+     "unsynchronized",
+     "shared data",
+     "non-deterministic",
+     "depends on order"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "example",
+    "weight": 2,
+    "keywords": [
+     "counter",
+     "increment",
+     "read-modify-write",
+     "check-then-act",
+     "bank balance",
+     "i++"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "critical section and locks",
+    "weight": 2,
+    "keywords": [
+     "critical section",
+     "lock",
+     "mutex",
+     "synchronization"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "atomic operations",
+    "weight": 2,
+    "keywords": [
+     "atomic",
+     "compare-and-swap",
+     "cas",
+     "immutable",
+     "thread-local",
+     "lock-free"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A race occurs when two threads access shared data and at least one writes, without ordering guarantees.",
+   "Example: two threads doing counter++ lose updates because it is a read-modify-write.",
+   "Fix with mutual exclusion around the critical section.",
+   "Alternatives: atomic instructions, immutable data, or avoiding sharing.",
+   "Keep critical sections small to limit contention."
+  ],
+  "followups": [
+   {
+    "if_missing": "example",
+    "question": "Show how two threads incrementing a counter can lose an update."
+   },
+   {
+    "if_missing": "atomic operations",
+    "question": "When is an atomic better than a mutex?"
+   }
+  ],
+  "edge_prompt": "Can a program with no locks still be correct under concurrency?"
+ },
+ {
+  "id": "os-010",
+  "types": [
+   "technical"
+  ],
+  "topic": "Interrupts and system calls",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 1,
+  "question": "What is the difference between an interrupt and a system call, and what is user mode vs kernel mode?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "user vs kernel mode",
+    "weight": 3,
+    "keywords": [
+     "user mode",
+     "kernel mode",
+     "privileged",
+     "protection ring",
+     "mode bit"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "system call is synchronous request",
+    "weight": 2,
+    "keywords": [
+     "system call",
+     "syscall",
+     "trap",
+     "software interrupt",
+     "request kernel"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "interrupt is asynchronous hardware event",
+    "weight": 2,
+    "keywords": [
+     "asynchronous",
+     "hardware",
+     "device",
+     "timer",
+     "interrupt handler",
+     "isr"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "why separation",
+    "weight": 1,
+    "keywords": [
+     "protection",
+     "isolation",
+     "security",
+     "stability"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "User code runs unprivileged; privileged instructions and device access need kernel mode.",
+   "A system call is a deliberate trap by the program to request a kernel service.",
+   "An interrupt is an asynchronous signal from hardware handled by an interrupt service routine.",
+   "Both switch to kernel mode and later return to the interrupted context.",
+   "The split protects the kernel from buggy or malicious programs."
+  ],
+  "followups": [
+   {
+    "if_missing": "user vs kernel mode",
+    "question": "Why can't user programs execute privileged instructions directly?"
+   },
+   {
+    "if_missing": "interrupt is asynchronous hardware event",
+    "question": "What does the CPU do when an interrupt arrives mid-instruction stream?"
+   }
+  ],
+  "edge_prompt": "How is a page fault different from an ordinary interrupt?"
+ },
+ {
+  "id": "os-011",
+  "types": [
+   "technical",
+   "role-specific"
+  ],
+  "topic": "Producer-consumer",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 3,
+  "question": "Design a producer-consumer solution with a bounded buffer. What synchronization do you need?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "mutual exclusion on buffer",
+    "weight": 2,
+    "keywords": [
+     "mutex",
+     "lock",
+     "critical section"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "empty and full counting",
+    "weight": 3,
+    "keywords": [
+     "empty",
+     "full",
+     "semaphore",
+     "condition variable",
+     "not full",
+     "not empty"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "blocking when full or empty",
+    "weight": 2,
+    "keywords": [
+     "block",
+     "wait",
+     "sleep",
+     "notify",
+     "signal"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "avoid deadlock by ordering",
+    "weight": 2,
+    "keywords": [
+     "order",
+     "deadlock",
+     "acquire semaphore before mutex",
+     "lost wakeup",
+     "while loop",
+     "spurious"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Shared circular buffer of fixed size with indices.",
+   "Use a mutex for buffer access plus two semaphores (empty slots, filled slots) or two condition variables.",
+   "Producer waits when full, consumer waits when empty, and each signals the other.",
+   "Wait on the counting semaphore before taking the mutex, or you can deadlock.",
+   "With condition variables, re-check the predicate in a while loop."
+  ],
+  "followups": [
+   {
+    "if_missing": "blocking when full or empty",
+    "question": "What happens to a producer when the buffer is full?"
+   },
+   {
+    "if_missing": "avoid deadlock by ordering",
+    "question": "What deadlock occurs if you lock the mutex before waiting on empty?"
+   }
+  ],
+  "edge_prompt": "How does this change with multiple producers and multiple consumers?"
+ },
+ {
+  "id": "os-012",
+  "types": [
+   "technical"
+  ],
+  "topic": "Memory fragmentation",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 1,
+  "question": "Explain internal and external fragmentation and how paging and segmentation relate to them.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "internal fragmentation",
+    "weight": 2,
+    "keywords": [
+     "internal fragmentation",
+     "unused space inside",
+     "allocated block",
+     "last page"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "external fragmentation",
+    "weight": 2,
+    "keywords": [
+     "external fragmentation",
+     "free holes",
+     "scattered",
+     "contiguous"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "paging avoids external",
+    "weight": 2,
+    "keywords": [
+     "paging",
+     "fixed size",
+     "no external",
+     "frames"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "compaction",
+    "weight": 1,
+    "keywords": [
+     "compaction",
+     "defragment",
+     "coalesce",
+     "buddy"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Internal fragmentation is wasted space inside an allocated block, such as the tail of the last page.",
+   "External fragmentation is free memory split into holes too small for a request.",
+   "Paging removes external fragmentation but has some internal waste.",
+   "Segmentation or contiguous allocation can fragment externally, mitigated by compaction.",
+   "Allocators like buddy systems trade between both kinds."
+  ],
+  "followups": [
+   {
+    "if_missing": "external fragmentation",
+    "question": "Give a scenario where there is enough total free memory but an allocation fails."
+   },
+   {
+    "if_missing": "paging avoids external",
+    "question": "What is the average internal waste with 4 KB pages?"
+   }
+  ],
+  "edge_prompt": "What page size would you choose and what are the trade-offs?"
+ },
+ {
+  "id": "os-013",
+  "types": [
+   "technical"
+  ],
+  "topic": "Starvation and priority inversion",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 3,
+  "question": "What is priority inversion, how can it cause problems, and how is it solved?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "low priority holds lock needed by high",
+    "weight": 3,
+    "keywords": [
+     "low priority",
+     "holds a lock",
+     "high priority",
+     "blocked",
+     "lock held"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "medium priority preempts",
+    "weight": 2,
+    "keywords": [
+     "medium priority",
+     "preempt",
+     "runs instead",
+     "unbounded"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "priority inheritance",
+    "weight": 3,
+    "keywords": [
+     "priority inheritance",
+     "inherit",
+     "boost",
+     "priority ceiling"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "real example",
+    "weight": 1,
+    "keywords": [
+     "mars pathfinder",
+     "pathfinder",
+     "real-time"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A high-priority task blocks on a lock held by a low-priority task.",
+   "A medium-priority task preempts the low one, so the high one waits unboundedly.",
+   "Priority inheritance temporarily raises the lock holder to the waiter's priority.",
+   "Priority ceiling protocols are another solution.",
+   "The Mars Pathfinder resets are the famous case."
+  ],
+  "followups": [
+   {
+    "if_missing": "priority inheritance",
+    "question": "How does priority inheritance remove the unbounded wait?"
+   },
+   {
+    "if_missing": "medium priority preempts",
+    "question": "Why does the medium-priority task make this worse?"
+   }
+  ],
+  "edge_prompt": "How is priority inversion different from starvation?"
+ },
+ {
+  "id": "os-014",
+  "types": [
+   "technical"
+  ],
+  "topic": "File systems",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 2,
+  "question": "How does a file system store files on disk? Explain inodes and the difference between hard and soft links.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "inode metadata and block pointers",
+    "weight": 3,
+    "keywords": [
+     "inode",
+     "metadata",
+     "block pointer",
+     "direct",
+     "indirect"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "directory maps names to inodes",
+    "weight": 2,
+    "keywords": [
+     "directory",
+     "name to inode",
+     "directory entry"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "hard link",
+    "weight": 2,
+    "keywords": [
+     "hard link",
+     "same inode",
+     "link count",
+     "reference count"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "soft link",
+    "weight": 2,
+    "keywords": [
+     "symbolic",
+     "soft link",
+     "symlink",
+     "path",
+     "dangling"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "An inode holds ownership, size, timestamps and pointers to data blocks, but not the name.",
+   "Directories map names to inode numbers.",
+   "A hard link is another name for the same inode; data is freed when the link count reaches zero.",
+   "A symbolic link is a small file containing a path and may dangle.",
+   "Hard links can't cross file systems or (usually) point to directories."
+  ],
+  "followups": [
+   {
+    "if_missing": "inode metadata and block pointers",
+    "question": "Why are indirect blocks needed in an inode?"
+   },
+   {
+    "if_missing": "hard link",
+    "question": "What happens to the data when you delete one of two hard links?"
+   }
+  ],
+  "edge_prompt": "How does journaling help after a crash?"
+ },
+ {
+  "id": "os-015",
+  "types": [
+   "technical"
+  ],
+  "topic": "IPC mechanisms",
+  "skill_ids": [
+   "os"
+  ],
+  "difficulty": 2,
+  "question": "What are the main ways processes communicate with each other, and when would you pick each?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "pipes",
+    "weight": 1,
+    "keywords": [
+     "pipe",
+     "fifo",
+     "named pipe"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "shared memory",
+    "weight": 2,
+    "keywords": [
+     "shared memory",
+     "mmap",
+     "fastest"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "message passing / sockets",
+    "weight": 2,
+    "keywords": [
+     "message queue",
+     "message passing",
+     "socket",
+     "rpc"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "synchronization need for shared memory",
+    "weight": 2,
+    "keywords": [
+     "synchronize",
+     "semaphore",
+     "mutex",
+     "race"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "signals",
+    "weight": 1,
+    "keywords": [
+     "signal",
+     "sigterm"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Pipes give a simple one-directional byte stream, typically parent-child.",
+   "Shared memory is fastest because no copying through the kernel, but needs explicit synchronization.",
+   "Message queues and sockets give structured or networked communication with kernel mediation.",
+   "Signals deliver simple asynchronous notifications.",
+   "Choose based on data volume, locality and need for isolation."
+  ],
+  "followups": [
+   {
+    "if_missing": "synchronization need for shared memory",
+    "question": "What synchronization would you add around shared memory?"
+   },
+   {
+    "if_missing": "message passing / sockets",
+    "question": "Why might sockets be preferred over shared memory?"
+   }
+  ],
+  "edge_prompt": "Which mechanism works across machines?"
+ }
+]

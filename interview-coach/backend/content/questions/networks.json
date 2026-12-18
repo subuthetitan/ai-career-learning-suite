@@ -1,0 +1,1336 @@
+[
+ {
+  "id": "net-001",
+  "types": [
+   "technical"
+  ],
+  "topic": "OSI vs TCP/IP",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 1,
+  "question": "Explain the layers of the TCP/IP or OSI model and give one protocol for each layer.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "layer list",
+    "weight": 2,
+    "keywords": [
+     "application",
+     "transport",
+     "network",
+     "link",
+     "physical",
+     "session",
+     "presentation",
+     "data link"
+    ],
+    "min_match": 4
+   },
+   {
+    "name": "protocol examples",
+    "weight": 2,
+    "keywords": [
+     "http",
+     "tcp",
+     "udp",
+     "ip",
+     "ethernet",
+     "dns",
+     "arp"
+    ],
+    "min_match": 3
+   },
+   {
+    "name": "encapsulation",
+    "weight": 2,
+    "keywords": [
+     "encapsulation",
+     "header",
+     "payload",
+     "segment",
+     "packet",
+     "frame"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "purpose of layering",
+    "weight": 1,
+    "keywords": [
+     "abstraction",
+     "independent",
+     "modular",
+     "separation"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Application (HTTP, DNS), transport (TCP/UDP), network (IP), link (Ethernet, Wi-Fi), physical.",
+   "OSI adds session and presentation layers.",
+   "Each layer wraps data with its own header: segment, packet, frame.",
+   "Layering allows independent evolution of each layer.",
+   "Routers work at the network layer, switches at the link layer."
+  ],
+  "followups": [
+   {
+    "if_missing": "encapsulation",
+    "question": "What does a packet look like as it goes down the stack?"
+   },
+   {
+    "if_missing": "purpose of layering",
+    "question": "Why is layering useful for protocol design?"
+   }
+  ],
+  "edge_prompt": "At which layer do a switch and a router operate?"
+ },
+ {
+  "id": "net-002",
+  "types": [
+   "technical"
+  ],
+  "topic": "TCP vs UDP",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 1,
+  "question": "Compare TCP and UDP. When would you choose UDP?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "TCP reliable ordered",
+    "weight": 2,
+    "keywords": [
+     "reliable",
+     "ordered",
+     "retransmission",
+     "acknowledg",
+     "in-order"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "connection oriented handshake",
+    "weight": 1,
+    "keywords": [
+     "connection-oriented",
+     "handshake",
+     "connection"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "UDP connectionless low overhead",
+    "weight": 2,
+    "keywords": [
+     "connectionless",
+     "low latency",
+     "no handshake",
+     "lightweight",
+     "datagram"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "flow and congestion control",
+    "weight": 2,
+    "keywords": [
+     "flow control",
+     "congestion control",
+     "window"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "UDP use cases",
+    "weight": 2,
+    "keywords": [
+     "video",
+     "voice",
+     "gaming",
+     "dns",
+     "streaming",
+     "real-time",
+     "quic"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [
+   {
+    "keywords": [
+     "udp",
+     "unreliable",
+     "useless"
+    ],
+    "text": "UDP is unreliable by design but widely used when applications handle loss or tolerate it."
+   }
+  ],
+  "model_outline": [
+   "TCP provides reliable, ordered byte-stream delivery with acknowledgments and retransmission.",
+   "TCP does flow and congestion control; UDP does neither.",
+   "UDP is connectionless with small headers and no delivery guarantee.",
+   "Pick UDP for latency-sensitive traffic where late data is worthless: voice, games, DNS.",
+   "Applications can build their own reliability over UDP, as QUIC does."
+  ],
+  "followups": [
+   {
+    "if_missing": "flow and congestion control",
+    "question": "How does TCP avoid overwhelming a slow receiver?"
+   },
+   {
+    "if_missing": "UDP use cases",
+    "question": "Why is UDP preferred for live video calls?"
+   }
+  ],
+  "edge_prompt": "Can you get reliability on top of UDP? How?"
+ },
+ {
+  "id": "net-003",
+  "types": [
+   "technical"
+  ],
+  "topic": "TCP handshake and teardown",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 2,
+  "question": "Describe the TCP three-way handshake and connection termination. Why three steps?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "SYN, SYN-ACK, ACK",
+    "weight": 3,
+    "keywords": [
+     "syn",
+     "syn-ack",
+     "ack"
+    ],
+    "min_match": 3
+   },
+   {
+    "name": "sequence number sync",
+    "weight": 2,
+    "keywords": [
+     "sequence number",
+     "initial sequence",
+     "synchronize"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "both sides confirm capability",
+    "weight": 1,
+    "keywords": [
+     "both directions",
+     "confirm",
+     "reachability",
+     "old duplicate"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "FIN four-way close",
+    "weight": 2,
+    "keywords": [
+     "fin",
+     "four-way",
+     "time_wait",
+     "time wait",
+     "half-close"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Client sends SYN with its initial sequence number, server replies SYN-ACK, client sends ACK.",
+   "Three steps because each side must announce and have acknowledged its own sequence number.",
+   "This also avoids old duplicate connection requests creating phantom connections.",
+   "Closing uses FIN/ACK in each direction, so it can be a half-close.",
+   "The side that closes first sits in TIME_WAIT for a while."
+  ],
+  "followups": [
+   {
+    "if_missing": "sequence number sync",
+    "question": "What do the sequence numbers get used for after the handshake?"
+   },
+   {
+    "if_missing": "FIN four-way close",
+    "question": "Why does TIME_WAIT exist?"
+   }
+  ],
+  "edge_prompt": "What is a SYN flood and how is it mitigated?"
+ },
+ {
+  "id": "net-004",
+  "types": [
+   "technical"
+  ],
+  "topic": "DNS resolution",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 1,
+  "question": "What happens when you type a domain name in the browser? Focus on DNS resolution.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "cache checks",
+    "weight": 2,
+    "keywords": [
+     "cache",
+     "browser cache",
+     "os cache",
+     "hosts file"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "recursive resolver",
+    "weight": 2,
+    "keywords": [
+     "recursive",
+     "resolver",
+     "isp",
+     "stub"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "root, TLD, authoritative",
+    "weight": 3,
+    "keywords": [
+     "root",
+     "tld",
+     "authoritative",
+     "name server"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "record types and ttl",
+    "weight": 2,
+    "keywords": [
+     "a record",
+     "aaaa",
+     "cname",
+     "ttl",
+     "mx"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "UDP port 53",
+    "weight": 1,
+    "keywords": [
+     "udp",
+     "port 53"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Browser and OS caches are checked first.",
+   "A recursive resolver queries the root, then TLD, then authoritative servers.",
+   "The answer (A/AAAA record) is cached for its TTL.",
+   "DNS normally uses UDP port 53, falling back to TCP for large replies.",
+   "Then the browser opens a TCP/TLS connection to the IP."
+  ],
+  "followups": [
+   {
+    "if_missing": "root, TLD, authoritative",
+    "question": "Which servers does a recursive resolver contact, and in what order?"
+   },
+   {
+    "if_missing": "record types and ttl",
+    "question": "What is a CNAME and what does TTL control?"
+   }
+  ],
+  "edge_prompt": "How can DNS be used for load balancing, and what are the limits?"
+ },
+ {
+  "id": "net-005",
+  "types": [
+   "technical"
+  ],
+  "topic": "HTTP and HTTPS",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 2,
+  "question": "How do HTTP and HTTPS differ, and how does TLS establish a secure connection?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "HTTP plaintext",
+    "weight": 1,
+    "keywords": [
+     "plaintext",
+     "unencrypted",
+     "clear text"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "TLS encryption integrity authentication",
+    "weight": 2,
+    "keywords": [
+     "encryption",
+     "integrity",
+     "authentication",
+     "confidential"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "certificate verification",
+    "weight": 3,
+    "keywords": [
+     "certificate",
+     "certificate authority",
+     "ca",
+     "chain of trust",
+     "public key"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "handshake with key exchange",
+    "weight": 3,
+    "keywords": [
+     "handshake",
+     "session key",
+     "symmetric",
+     "key exchange",
+     "diffie",
+     "asymmetric"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "HTTP sends data in clear text; HTTPS runs HTTP over TLS.",
+   "Server presents a certificate signed by a trusted CA; client validates chain, domain and expiry.",
+   "Handshake negotiates ciphers and derives a shared symmetric session key via key exchange.",
+   "Asymmetric crypto authenticates and exchanges keys; symmetric crypto encrypts bulk data for speed.",
+   "This gives confidentiality, integrity and server authentication."
+  ],
+  "followups": [
+   {
+    "if_missing": "certificate verification",
+    "question": "How does the browser decide to trust a server's certificate?"
+   },
+   {
+    "if_missing": "handshake with key exchange",
+    "question": "Why not encrypt everything with the server's public key?"
+   }
+  ],
+  "edge_prompt": "What does a man-in-the-middle attacker need to defeat HTTPS?"
+ },
+ {
+  "id": "net-006",
+  "types": [
+   "technical"
+  ],
+  "topic": "HTTP methods and status codes",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 1,
+  "question": "Explain GET vs POST and what common HTTP status code families mean. What does idempotent mean?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "GET safe retrieval vs POST create",
+    "weight": 2,
+    "keywords": [
+     "get",
+     "post",
+     "retrieve",
+     "create",
+     "submit",
+     "body"
+    ],
+    "min_match": 3
+   },
+   {
+    "name": "idempotency",
+    "weight": 3,
+    "keywords": [
+     "idempotent",
+     "same result",
+     "repeat",
+     "put",
+     "delete"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "status families",
+    "weight": 2,
+    "keywords": [
+     "2xx",
+     "3xx",
+     "4xx",
+     "5xx",
+     "200",
+     "404",
+     "500",
+     "301"
+    ],
+    "min_match": 3
+   },
+   {
+    "name": "caching and url",
+    "weight": 1,
+    "keywords": [
+     "cache",
+     "query string",
+     "url"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "GET retrieves and should be safe; POST submits data and may create state.",
+   "Idempotent means repeating the request has the same effect as once: GET, PUT, DELETE are; POST is not.",
+   "2xx success, 3xx redirect, 4xx client error, 5xx server error.",
+   "GET parameters appear in the URL and responses can be cached.",
+   "Idempotency matters for safe retries."
+  ],
+  "followups": [
+   {
+    "if_missing": "idempotency",
+    "question": "Why does idempotency matter when a client retries after a timeout?"
+   },
+   {
+    "if_missing": "status families",
+    "question": "What is the difference between 401 and 403?"
+   }
+  ],
+  "edge_prompt": "Is it ever acceptable to change state with a GET? Why not?"
+ },
+ {
+  "id": "net-007",
+  "types": [
+   "technical"
+  ],
+  "topic": "IP addressing and subnetting",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 2,
+  "question": "What is subnetting? Given 192.168.10.0/24, how many hosts are available and how would you split it into 4 subnets?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "CIDR and mask",
+    "weight": 2,
+    "keywords": [
+     "cidr",
+     "subnet mask",
+     "prefix",
+     "255.255.255.0"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "host count formula",
+    "weight": 3,
+    "keywords": [
+     "254",
+     "2^8",
+     "minus 2",
+     "network and broadcast",
+     "2^n - 2"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "splitting borrow bits",
+    "weight": 3,
+    "keywords": [
+     "/26",
+     "borrow",
+     "62",
+     "64 addresses",
+     "two bits"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "why subnet",
+    "weight": 1,
+    "keywords": [
+     "broadcast domain",
+     "efficiency",
+     "security",
+     "routing",
+     "isolate"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "/24 leaves 8 host bits: 2^8 - 2 = 254 usable hosts (network and broadcast reserved).",
+   "Four subnets need 2 borrowed bits: /26 each with 64 addresses, 62 usable.",
+   "Ranges: .0, .64, .128, .192.",
+   "Subnetting limits broadcast domains and organizes routing and security.",
+   "A router forwards between subnets."
+  ],
+  "followups": [
+   {
+    "if_missing": "host count formula",
+    "question": "Why do we subtract two from the host count?"
+   },
+   {
+    "if_missing": "splitting borrow bits",
+    "question": "List the network address of each /26 subnet."
+   }
+  ],
+  "edge_prompt": "How does IPv6 change the need for subnetting and NAT?"
+ },
+ {
+  "id": "net-008",
+  "types": [
+   "technical"
+  ],
+  "topic": "NAT",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 2,
+  "question": "What is NAT and why is it used? What problems does it introduce?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "maps private to public",
+    "weight": 3,
+    "keywords": [
+     "private",
+     "public",
+     "translate",
+     "rewrite",
+     "port"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "conserves ipv4",
+    "weight": 2,
+    "keywords": [
+     "ipv4",
+     "address exhaustion",
+     "conserve",
+     "shortage"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "port translation table",
+    "weight": 2,
+    "keywords": [
+     "port translation",
+     "pat",
+     "state table",
+     "mapping table",
+     "connection tracking"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "drawbacks",
+    "weight": 2,
+    "keywords": [
+     "end-to-end",
+     "inbound",
+     "port forwarding",
+     "breaks",
+     "p2p",
+     "hide"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [
+   {
+    "keywords": [
+     "nat",
+     "firewall"
+    ],
+    "text": "NAT is not a firewall; blocking inbound traffic is a side effect of state tables, not a security guarantee."
+   }
+  ],
+  "model_outline": [
+   "NAT lets many private hosts share a public IP by rewriting addresses and ports.",
+   "The router keeps a mapping table so replies return to the right internal host.",
+   "It conserves IPv4 addresses and incidentally hides internal topology.",
+   "It breaks end-to-end connectivity; inbound connections need port forwarding.",
+   "IPv6 largely removes the need."
+  ],
+  "followups": [
+   {
+    "if_missing": "port translation table",
+    "question": "How does the router know which internal host a reply belongs to?"
+   },
+   {
+    "if_missing": "drawbacks",
+    "question": "Why is NAT hard for peer-to-peer apps?"
+   }
+  ],
+  "edge_prompt": "Is NAT a security feature?"
+ },
+ {
+  "id": "net-009",
+  "types": [
+   "technical"
+  ],
+  "topic": "Routing vs switching",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 2,
+  "question": "What is the difference between a switch, a router and a hub? How does a switch learn where to send frames?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "hub broadcasts",
+    "weight": 1,
+    "keywords": [
+     "hub",
+     "broadcast",
+     "repeat"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "switch uses MAC table",
+    "weight": 3,
+    "keywords": [
+     "mac address",
+     "mac table",
+     "learn",
+     "cam table",
+     "source address"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "router uses IP and connects networks",
+    "weight": 2,
+    "keywords": [
+     "router",
+     "ip address",
+     "routing table",
+     "different networks",
+     "next hop"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "flooding unknown",
+    "weight": 2,
+    "keywords": [
+     "flood",
+     "unknown",
+     "vlan"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A hub repeats every bit to all ports; one collision domain.",
+   "A switch learns source MACs per port and forwards frames only to the right port, flooding unknown destinations.",
+   "A router connects different IP networks and forwards by longest prefix match in its routing table.",
+   "Switches work at layer 2, routers at layer 3.",
+   "VLANs split switch domains."
+  ],
+  "followups": [
+   {
+    "if_missing": "switch uses MAC table",
+    "question": "What does a switch do when it has not seen a destination MAC?"
+   },
+   {
+    "if_missing": "router uses IP and connects networks",
+    "question": "How does a router pick among overlapping routes?"
+   }
+  ],
+  "edge_prompt": "What is ARP and where does it fit in?"
+ },
+ {
+  "id": "net-010",
+  "types": [
+   "technical"
+  ],
+  "topic": "Congestion and flow control",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 3,
+  "question": "Distinguish TCP flow control from congestion control, and describe how congestion control works.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "flow control receiver window",
+    "weight": 3,
+    "keywords": [
+     "receiver window",
+     "rwnd",
+     "receiver buffer",
+     "advertised window"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "congestion control network capacity",
+    "weight": 2,
+    "keywords": [
+     "congestion window",
+     "cwnd",
+     "network",
+     "router queue"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "slow start and AIMD",
+    "weight": 3,
+    "keywords": [
+     "slow start",
+     "aimd",
+     "additive increase",
+     "multiplicative decrease",
+     "exponential"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "loss signal",
+    "weight": 2,
+    "keywords": [
+     "packet loss",
+     "timeout",
+     "duplicate ack",
+     "fast retransmit",
+     "ssthresh"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Flow control protects the receiver using the advertised window.",
+   "Congestion control protects the network using a sender-computed congestion window.",
+   "Slow start doubles cwnd per RTT until a threshold, then additive increase per RTT.",
+   "Loss (timeout or duplicate ACKs) triggers multiplicative decrease.",
+   "Sending rate is bounded by the minimum of both windows."
+  ],
+  "followups": [
+   {
+    "if_missing": "flow control receiver window",
+    "question": "Who sets the receiver window and why?"
+   },
+   {
+    "if_missing": "slow start and AIMD",
+    "question": "What happens to cwnd after a timeout?"
+   }
+  ],
+  "edge_prompt": "How do loss-based and delay-based algorithms like BBR differ?"
+ },
+ {
+  "id": "net-011",
+  "types": [
+   "technical"
+  ],
+  "topic": "Load balancing and proxies",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 2,
+  "question": "What is the difference between a forward proxy, a reverse proxy and a load balancer?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "forward proxy for clients",
+    "weight": 2,
+    "keywords": [
+     "forward proxy",
+     "on behalf of client",
+     "client side",
+     "anonymity"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "reverse proxy for servers",
+    "weight": 2,
+    "keywords": [
+     "reverse proxy",
+     "on behalf of server",
+     "in front of servers",
+     "ssl termination",
+     "caching"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "load balancer distribution",
+    "weight": 3,
+    "keywords": [
+     "round robin",
+     "least connections",
+     "distribute",
+     "health check",
+     "layer 4",
+     "layer 7"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "benefits",
+    "weight": 1,
+    "keywords": [
+     "availability",
+     "scalability",
+     "single point of failure"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A forward proxy sits in front of clients and fetches on their behalf (filtering, anonymity).",
+   "A reverse proxy sits in front of servers: TLS termination, caching, routing.",
+   "A load balancer spreads requests across backends using round robin, least connections or hashing, with health checks.",
+   "L4 balances by IP/port; L7 can route by URL or headers.",
+   "The balancer itself must be made redundant."
+  ],
+  "followups": [
+   {
+    "if_missing": "load balancer distribution",
+    "question": "How does a load balancer know a backend is down?"
+   },
+   {
+    "if_missing": "reverse proxy for servers",
+    "question": "What is TLS termination at a reverse proxy?"
+   }
+  ],
+  "edge_prompt": "What is the difference between L4 and L7 load balancing for sticky sessions?"
+ },
+ {
+  "id": "net-012",
+  "types": [
+   "technical"
+  ],
+  "topic": "Common ports and sockets",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 1,
+  "question": "Name common application protocols and their default ports, and explain what a socket is.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "port examples",
+    "weight": 2,
+    "keywords": [
+     "80",
+     "443",
+     "22",
+     "53",
+     "25",
+     "3306"
+    ],
+    "min_match": 3
+   },
+   {
+    "name": "socket as ip plus port",
+    "weight": 3,
+    "keywords": [
+     "socket",
+     "ip address and port",
+     "endpoint",
+     "five-tuple",
+     "ip:port"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "port purpose multiplexing",
+    "weight": 2,
+    "keywords": [
+     "multiplex",
+     "identify application",
+     "process",
+     "demultiplex"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "protocol mapping",
+    "weight": 1,
+    "keywords": [
+     "http",
+     "https",
+     "ssh",
+     "dns",
+     "smtp",
+     "mysql"
+    ],
+    "min_match": 3
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "HTTP 80, HTTPS 443, SSH 22, DNS 53, SMTP 25, MySQL 3306.",
+   "A port identifies a process or service on a host.",
+   "A socket is an endpoint defined by IP and port, and a TCP connection by the 5-tuple.",
+   "Ports let one IP serve many services.",
+   "Servers listen on well-known ports; clients use ephemeral ports."
+  ],
+  "followups": [
+   {
+    "if_missing": "socket as ip plus port",
+    "question": "What uniquely identifies a TCP connection?"
+   },
+   {
+    "if_missing": "port purpose multiplexing",
+    "question": "Why do clients use ephemeral ports?"
+   }
+  ],
+  "edge_prompt": "How can many clients connect to port 443 on the same server simultaneously?"
+ },
+ {
+  "id": "net-013",
+  "types": [
+   "technical"
+  ],
+  "topic": "Latency, bandwidth and throughput",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 1,
+  "question": "Explain the difference between latency, bandwidth and throughput. Why can a high-bandwidth link still feel slow?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "latency delay",
+    "weight": 2,
+    "keywords": [
+     "latency",
+     "delay",
+     "round trip",
+     "rtt",
+     "propagation"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "bandwidth capacity",
+    "weight": 2,
+    "keywords": [
+     "bandwidth",
+     "capacity",
+     "maximum rate",
+     "pipe"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "throughput actual",
+    "weight": 2,
+    "keywords": [
+     "throughput",
+     "actual",
+     "achieved",
+     "goodput"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "causes of slowness",
+    "weight": 2,
+    "keywords": [
+     "rtt",
+     "handshake",
+     "packet loss",
+     "congestion",
+     "many round trips",
+     "queueing"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Latency is time for a message to travel; bandwidth is maximum capacity; throughput is the rate actually achieved.",
+   "High RTT hurts chatty protocols with many sequential round trips.",
+   "Loss and congestion cut TCP throughput below the link capacity.",
+   "Fixes include caching, CDNs, connection reuse, batching and HTTP/2 or HTTP/3.",
+   "Bandwidth-delay product describes data in flight."
+  ],
+  "followups": [
+   {
+    "if_missing": "causes of slowness",
+    "question": "Why does a distant server feel slow even on a gigabit link?"
+   },
+   {
+    "if_missing": "latency delay",
+    "question": "What contributes to latency besides distance?"
+   }
+  ],
+  "edge_prompt": "What is the bandwidth-delay product and why does it matter for TCP?"
+ },
+ {
+  "id": "net-014",
+  "types": [
+   "technical"
+  ],
+  "topic": "Firewalls and common attacks",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 3,
+  "question": "What does a firewall do? Describe one network attack like SYN flood or ARP spoofing and its mitigation.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "firewall filters by rules",
+    "weight": 2,
+    "keywords": [
+     "rule",
+     "filter",
+     "allow",
+     "deny",
+     "stateful",
+     "packet filtering"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "stateful vs stateless",
+    "weight": 2,
+    "keywords": [
+     "stateful",
+     "stateless",
+     "connection state",
+     "track"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "attack description",
+    "weight": 3,
+    "keywords": [
+     "syn flood",
+     "arp spoof",
+     "ddos",
+     "half-open",
+     "poison",
+     "man in the middle",
+     "spoof"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "mitigation",
+    "weight": 3,
+    "keywords": [
+     "syn cookies",
+     "rate limit",
+     "dynamic arp inspection",
+     "static arp",
+     "scrubbing",
+     "timeout",
+     "blacklist"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A firewall enforces allow/deny rules on traffic by address, port and protocol.",
+   "Stateful firewalls track connections; stateless ones judge each packet independently.",
+   "SYN flood exhausts the server's half-open connection table.",
+   "Mitigate with SYN cookies, rate limiting, upstream scrubbing.",
+   "ARP spoofing is mitigated with dynamic ARP inspection."
+  ],
+  "followups": [
+   {
+    "if_missing": "attack description",
+    "question": "Explain how your chosen attack actually works."
+   },
+   {
+    "if_missing": "mitigation",
+    "question": "How does that mitigation work in practice?"
+   }
+  ],
+  "edge_prompt": "Where should firewalls sit in a layered defense?"
+ },
+ {
+  "id": "net-015",
+  "types": [
+   "technical"
+  ],
+  "topic": "HTTP evolution",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 3,
+  "question": "What problems did HTTP/2 and HTTP/3 solve compared with HTTP/1.1?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "head-of-line blocking",
+    "weight": 3,
+    "keywords": [
+     "head-of-line",
+     "hol blocking",
+     "blocked behind",
+     "one request at a time"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "multiplexing over one connection",
+    "weight": 3,
+    "keywords": [
+     "multiplex",
+     "single connection",
+     "streams",
+     "parallel requests"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "header compression",
+    "weight": 1,
+    "keywords": [
+     "hpack",
+     "header compression",
+     "binary"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "QUIC over UDP",
+    "weight": 3,
+    "keywords": [
+     "quic",
+     "udp",
+     "tcp-level",
+     "0-rtt",
+     "connection migration"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "HTTP/1.1 needs many connections or pipelining, with head-of-line blocking per connection.",
+   "HTTP/2 multiplexes streams over one TCP connection and compresses headers.",
+   "TCP loss still stalls all streams at transport level.",
+   "HTTP/3 uses QUIC over UDP with per-stream loss recovery, faster handshakes and connection migration.",
+   "Trade-off: more complex deployment and CPU cost."
+  ],
+  "followups": [
+   {
+    "if_missing": "head-of-line blocking",
+    "question": "Why does HTTP/2 still suffer head-of-line blocking at the TCP level?"
+   },
+   {
+    "if_missing": "QUIC over UDP",
+    "question": "Why is QUIC built on UDP rather than a new protocol?"
+   }
+  ],
+  "edge_prompt": "What would you check before enabling HTTP/3 in production?"
+ },
+ {
+  "id": "net-016",
+  "types": [
+   "technical"
+  ],
+  "topic": "ARP and DHCP",
+  "skill_ids": [
+   "networks"
+  ],
+  "difficulty": 1,
+  "question": "What do ARP and DHCP do when a laptop joins a network?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "DHCP assigns configuration",
+    "weight": 3,
+    "keywords": [
+     "dhcp",
+     "assign ip",
+     "lease",
+     "gateway",
+     "dns server"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "DHCP DORA",
+    "weight": 1,
+    "keywords": [
+     "discover",
+     "offer",
+     "request",
+     "acknowledge",
+     "dora"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "ARP maps IP to MAC",
+    "weight": 3,
+    "keywords": [
+     "arp",
+     "ip to mac",
+     "mac address",
+     "resolve"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "broadcast and local scope",
+    "weight": 1,
+    "keywords": [
+     "broadcast",
+     "local network",
+     "same subnet",
+     "cache"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "DHCP gives the host an IP, mask, default gateway and DNS server on a lease, via discover/offer/request/ack.",
+   "To send on the local link the host needs the destination MAC, so it ARPs for it.",
+   "ARP requests are broadcast and replies are cached.",
+   "For off-subnet destinations the host ARPs for the default gateway.",
+   "ARP has no authentication, so it can be spoofed."
+  ],
+  "followups": [
+   {
+    "if_missing": "ARP maps IP to MAC",
+    "question": "If the destination is on another subnet, whose MAC does the host resolve?"
+   },
+   {
+    "if_missing": "DHCP assigns configuration",
+    "question": "What happens when the DHCP lease expires?"
+   }
+  ],
+  "edge_prompt": "What happens if two devices end up with the same IP address?"
+ }
+]

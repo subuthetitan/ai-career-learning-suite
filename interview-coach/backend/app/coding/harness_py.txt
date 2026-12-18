@@ -1,0 +1,232 @@
+# Generated test harness (Python). Runs inside the sandbox subprocess, NOT in the API process.
+import sys, os, json, time, io, traceback
+_cfg = json.load(open("config.json", encoding="utf-8"))
+_tests = json.load(open("tests.json", encoding="utf-8"))
+_src = open("solution.py", encoding="utf-8").read()
+_workdir = os.path.realpath(os.getcwd())
+_stdlib_roots = [os.path.realpath(p) for p in {sys.base_prefix, sys.prefix}]
+_out_fd = os.dup(1)
+_OUT_CAP = int(_cfg["stdout_cap"])
+_RES_CAP = int(_cfg["result_cap"])
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def _build_list(vals):
+    head = None
+    for v in reversed(vals):
+        head = ListNode(v, head)
+    return head
+
+def _list_to_arr(node, limit=100000):
+    out = []
+    while node is not None and len(out) < limit:
+        out.append(node.val)
+        node = node.next
+    return out
+
+def _build_tree(arr):
+    if not arr or arr[0] is None:
+        return None
+    root = TreeNode(arr[0])
+    q = [root]
+    i = 1
+    qi = 0
+    while qi < len(q) and i < len(arr):
+        n = q[qi]; qi += 1
+        if i < len(arr) and arr[i] is not None:
+            n.left = TreeNode(arr[i]); q.append(n.left)
+        i += 1
+        if i < len(arr) and arr[i] is not None:
+            n.right = TreeNode(arr[i]); q.append(n.right)
+        i += 1
+    return root
+
+def _tree_to_arr(root):
+    if root is None:
+        return []
+    out = []
+    q = [root]
+    qi = 0
+    while qi < len(q) and len(out) < 100000:
+        n = q[qi]; qi += 1
+        if n is None:
+            out.append(None)
+        else:
+            out.append(n.val); q.append(n.left); q.append(n.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+_cycle_nodes = []
+def _build_cycle(spec):
+    vals, pos = spec["values"], spec["pos"]
+    nodes = [ListNode(v) for v in vals]
+    for i in range(len(nodes) - 1):
+        nodes[i].next = nodes[i + 1]
+    if nodes and 0 <= pos < len(nodes):
+        nodes[-1].next = nodes[pos]
+    _cycle_nodes[:] = nodes
+    return nodes[0] if nodes else None
+
+def _conv_in(t, v):
+    if t == "ListNode": return _build_list(v)
+    if t == "TreeNode": return _build_tree(v)
+    if t == "ListCycle": return _build_cycle(v)
+    return v
+
+def _conv_out(t, v):
+    if t == "ListNode": return _list_to_arr(v)
+    if t == "TreeNode": return _tree_to_arr(v)
+    if t == "NodeIndex":
+        if v is None: return -1
+        for i, n in enumerate(_cycle_nodes):
+            if n is v: return i
+        return -2
+    return v
+
+class _Cap(io.TextIOBase):
+    def __init__(self): self.parts = []; self.n = 0; self.trunc = False
+    def writable(self): return True
+    def write(self, s):
+        s = str(s)
+        if self.n < _OUT_CAP:
+            take = s[: _OUT_CAP - self.n]
+            self.parts.append(take); self.n += len(take)
+            if len(take) < len(s): self.trunc = True
+        else:
+            self.trunc = True
+        return len(s)
+    def flush(self): pass
+    def value(self): return "".join(self.parts) + ("\n...[output truncated]" if self.trunc else "")
+
+def _emit(token, obj):
+    data = (token + json.dumps(obj, separators=(",", ":")) + "\n").encode("utf-8")
+    os.write(_out_fd, data)
+
+def _install_audit():
+    import sys as _s
+    deny_prefix = ("socket.", "subprocess.", "ctypes.", "winreg.", "shutil.", "multiprocessing.", "webbrowser.", "pty.")
+    deny_exact = {"os.system", "os.exec", "os.spawn", "os.posix_spawn", "os.fork", "os.forkpty", "os.kill", "os.killpg",
+                  "os.remove", "os.rename", "os.rmdir", "os.mkdir", "os.chmod", "os.chown", "os.link", "os.symlink",
+                  "os.truncate", "os.utime", "os.putenv", "os.unsetenv", "os.startfile", "os.add_dll_directory",
+                  "msvcrt.locking", "_thread.start_new_thread_blocked"}
+    blocked_imports = {"socket", "subprocess", "ctypes", "multiprocessing", "_winapi", "urllib", "http", "ftplib", "smtplib",
+                       "telnetlib", "shutil", "webbrowser", "pty", "winreg", "_socket", "asyncio", "ssl", "selectors",
+                       "xmlrpc", "imaplib", "poplib", "socketserver", "tempfile", "pickle", "marshal", "sqlite3", "_ctypes"}
+    roots = _stdlib_roots + [_workdir]
+    def under(p):
+        try:
+            if isinstance(p, int): return True
+            if isinstance(p, bytes): p = os.fsdecode(p)
+            rp = os.path.realpath(os.fspath(p))
+        except Exception:
+            return False
+        rp = os.path.normcase(rp)
+        for r in roots:
+            r = os.path.normcase(r)
+            if rp == r or rp.startswith(r + os.sep):
+                return True
+        return False
+    def hook(event, args):
+        if event == "open":
+            path, mode, flags = args[0], args[1], args[2]
+            writing = False
+            if isinstance(mode, str) and any(c in mode for c in "wax+"):
+                writing = True
+            if isinstance(flags, int) and (flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND | os.O_TRUNC)):
+                writing = True
+            if writing or not under(path):
+                raise PermissionError("sandbox: file access is not allowed")
+            return
+        if event in ("os.listdir", "os.scandir"):
+            if args and args[0] is not None and not under(args[0]):
+                raise PermissionError("sandbox: directory access is not allowed")
+            return
+        if event == "import":
+            name = str(args[0]).split(".")[0]
+            if name in blocked_imports:
+                raise ImportError("sandbox: import of '%s' is not allowed" % name)
+            return
+        if event in deny_exact or event.startswith(deny_prefix) or event.startswith("os.exec") or event.startswith("os.spawn"):
+            raise PermissionError("sandbox: operation '%s' is not allowed" % event)
+    _s.addaudithook(hook)
+
+def _main():
+    # handshake: parent puts us in a Job Object / applies limits, then sends GO <token>
+    sys.stdout.write("READY\n"); sys.stdout.flush()
+    line = sys.stdin.readline()
+    if not line.startswith("GO "):
+        return
+    token = line.split(" ", 1)[1].strip()
+    sys.setrecursionlimit(int(_cfg.get("recursion", 6000)))
+    ns = {"__name__": "solution", "ListNode": ListNode, "TreeNode": TreeNode}
+    fn = None
+    fatal = None
+    try:
+        code = compile(_src, "solution.py", "exec")
+    except SyntaxError as e:
+        fatal = "SyntaxError: %s (line %s)" % (e.msg, e.lineno)
+        code = None
+    _install_audit()
+    sys.stdin = io.StringIO("")
+    if code is not None:
+        cap = _Cap(); real_out, real_err = sys.stdout, sys.stderr
+        sys.stdout = cap; sys.stderr = cap
+        try:
+            exec(code, ns)
+            fn = ns.get(_cfg["fn"])
+            if not callable(fn):
+                fatal = "NameError: function '%s' is not defined. Keep the function name from the starter code." % _cfg["fn"]
+        except BaseException as e:
+            fatal = "".join(traceback.format_exception_only(type(e), e)).strip()
+        finally:
+            sys.stdout, sys.stderr = real_out, real_err
+    types = _cfg["param_types"]; rtype = _cfg["ret_type"]
+    for i, t in enumerate(_tests):
+        _emit(token, {"t": "start", "i": i})
+        if fatal:
+            _emit(token, {"t": "res", "i": i, "status": "error", "error": fatal, "stdout": "", "ms": 0})
+            continue
+        cap = _Cap(); real_out, real_err = sys.stdout, sys.stderr
+        sys.stdout = cap; sys.stderr = cap
+        res = {"t": "res", "i": i}
+        try:
+            args = [_conv_in(types[k], a) for k, a in enumerate(t)]
+            t0 = time.perf_counter()
+            r = fn(*args)
+            dt = (time.perf_counter() - t0) * 1000.0
+            r = _conv_out(rtype, r)
+            s = json.dumps(r, allow_nan=False)
+            if len(s) > _RES_CAP:
+                res.update(status="error", error="Returned value is too large (%d chars)" % len(s))
+            else:
+                res.update(status="ok", actual=r)
+            res["ms"] = round(dt, 3)
+        except RecursionError:
+            res.update(status="error", error="RecursionError: maximum recursion depth exceeded", ms=0)
+        except BaseException as e:
+            tb = traceback.extract_tb(e.__traceback__)
+            line = ""
+            for fr in tb:
+                if fr.filename.endswith("solution.py"):
+                    line = " (line %s)" % fr.lineno
+            msg = "".join(traceback.format_exception_only(type(e), e)).strip() + line
+            if isinstance(e, (TypeError, ValueError)) and "JSON" in msg:
+                msg += " - the returned value must be plain lists/numbers/strings/bools"
+            res.update(status="error", error=msg, ms=0)
+        finally:
+            sys.stdout, sys.stderr = real_out, real_err
+        res["stdout"] = cap.value()
+        _emit(token, res)
+    _emit(token, {"t": "done"})
+
+_main()

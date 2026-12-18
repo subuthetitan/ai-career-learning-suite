@@ -1,0 +1,964 @@
+[
+ {
+  "id": "oop-001",
+  "types": [
+   "technical"
+  ],
+  "topic": "Four pillars of OOP",
+  "skill_ids": [
+   "oop"
+  ],
+  "difficulty": 1,
+  "question": "What are the four pillars of object-oriented programming? Explain each briefly with an example.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "encapsulation",
+    "weight": 2,
+    "keywords": [
+     "encapsulation",
+     "hide",
+     "private",
+     "getter"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "abstraction",
+    "weight": 2,
+    "keywords": [
+     "abstraction",
+     "interface",
+     "essential",
+     "hide complexity"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "inheritance",
+    "weight": 2,
+    "keywords": [
+     "inheritance",
+     "extends",
+     "subclass",
+     "reuse",
+     "is-a"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "polymorphism",
+    "weight": 2,
+    "keywords": [
+     "polymorphism",
+     "override",
+     "many forms",
+     "dynamic dispatch",
+     "same interface"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Encapsulation bundles data with methods and hides internal state behind a public interface.",
+   "Abstraction exposes only what is essential, via interfaces or abstract classes.",
+   "Inheritance lets a subclass reuse and extend a base class (is-a).",
+   "Polymorphism lets code call the same method on different types, resolved at runtime.",
+   "Illustrate with a concrete example such as Shape.area()."
+  ],
+  "followups": [
+   {
+    "if_missing": "encapsulation",
+    "question": "How does encapsulation differ from abstraction?"
+   },
+   {
+    "if_missing": "polymorphism",
+    "question": "How is the right method chosen at runtime?"
+   }
+  ],
+  "edge_prompt": "Which pillar is most often misused, and how?"
+ },
+ {
+  "id": "oop-002",
+  "types": [
+   "technical"
+  ],
+  "topic": "Overloading vs overriding",
+  "skill_ids": [
+   "oop"
+  ],
+  "difficulty": 1,
+  "question": "Explain method overloading vs method overriding.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "overloading same name different params compile time",
+    "weight": 3,
+    "keywords": [
+     "overload",
+     "same name",
+     "different parameters",
+     "compile time",
+     "static"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "overriding subclass redefines",
+    "weight": 3,
+    "keywords": [
+     "override",
+     "subclass",
+     "same signature",
+     "runtime",
+     "dynamic"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "virtual dispatch",
+    "weight": 2,
+    "keywords": [
+     "virtual",
+     "dynamic dispatch",
+     "vtable",
+     "base reference"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "rules",
+    "weight": 1,
+    "keywords": [
+     "return type",
+     "access",
+     "final",
+     "@override",
+     "annotation"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Overloading: same method name with different parameter lists in one class, resolved at compile time.",
+   "Overriding: a subclass supplies its own implementation with the same signature, resolved at runtime.",
+   "Dispatch uses the actual object type, usually via a vtable.",
+   "Overriding can't reduce visibility, and final methods can't be overridden.",
+   "Return type alone doesn't distinguish overloads."
+  ],
+  "followups": [
+   {
+    "if_missing": "overriding subclass redefines",
+    "question": "Which of the two uses runtime polymorphism?"
+   },
+   {
+    "if_missing": "rules",
+    "question": "Can you overload by changing only the return type?"
+   }
+  ],
+  "edge_prompt": "What happens if a base-class pointer calls a non-virtual function in C++?"
+ },
+ {
+  "id": "oop-003",
+  "types": [
+   "technical"
+  ],
+  "topic": "Abstract class vs interface",
+  "skill_ids": [
+   "oop"
+  ],
+  "difficulty": 2,
+  "question": "What is the difference between an abstract class and an interface, and when would you choose one?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "abstract class partial implementation and state",
+    "weight": 3,
+    "keywords": [
+     "abstract class",
+     "partial implementation",
+     "fields",
+     "state",
+     "constructor"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "interface contract",
+    "weight": 3,
+    "keywords": [
+     "interface",
+     "contract",
+     "capability",
+     "no state",
+     "can-do"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "multiple inheritance of type",
+    "weight": 2,
+    "keywords": [
+     "multiple",
+     "implement several",
+     "single inheritance"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "selection criteria",
+    "weight": 2,
+    "keywords": [
+     "is-a",
+     "shared code",
+     "unrelated classes",
+     "default method"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "An interface declares a contract that unrelated classes can implement; a class can implement many.",
+   "An abstract class can hold state, constructors and shared implementation, but a class extends only one.",
+   "Use an interface for capabilities (Comparable), an abstract class for a family sharing code.",
+   "Modern languages allow default methods in interfaces, blurring the line.",
+   "Prefer interfaces to depend on abstractions."
+  ],
+  "followups": [
+   {
+    "if_missing": "multiple inheritance of type",
+    "question": "Why can a class implement many interfaces but extend one class?"
+   },
+   {
+    "if_missing": "selection criteria",
+    "question": "Give an example where you'd pick an abstract class."
+   }
+  ],
+  "edge_prompt": "How do default methods in interfaces create the diamond problem, and how is it resolved?"
+ },
+ {
+  "id": "oop-004",
+  "types": [
+   "technical",
+   "role-specific"
+  ],
+  "topic": "SOLID principles",
+  "skill_ids": [
+   "oop"
+  ],
+  "difficulty": 2,
+  "question": "Walk me through the SOLID principles and give an example of violating one.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "single responsibility",
+    "weight": 2,
+    "keywords": [
+     "single responsibility",
+     "one reason to change"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "open closed",
+    "weight": 2,
+    "keywords": [
+     "open/closed",
+     "open closed",
+     "extension",
+     "modification"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "liskov substitution",
+    "weight": 3,
+    "keywords": [
+     "liskov",
+     "substitut",
+     "subtype"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "interface segregation and dependency inversion",
+    "weight": 2,
+    "keywords": [
+     "interface segregation",
+     "dependency inversion",
+     "abstractions",
+     "fat interface"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "violation example",
+    "weight": 2,
+    "keywords": [
+     "violation",
+     "god class",
+     "switch on type",
+     "square rectangle",
+     "example"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "SRP: a class has one reason to change.",
+   "OCP: extend behavior without modifying existing code, via polymorphism.",
+   "LSP: subtypes must be usable wherever the base type is, without breaking expectations.",
+   "ISP: prefer small client-specific interfaces; DIP: depend on abstractions, not concretions.",
+   "Example violation: a Square subclass of Rectangle that breaks width/height expectations (LSP)."
+  ],
+  "followups": [
+   {
+    "if_missing": "liskov substitution",
+    "question": "Explain the Square-Rectangle problem."
+   },
+   {
+    "if_missing": "interface segregation and dependency inversion",
+    "question": "How does dependency injection relate to dependency inversion?"
+   }
+  ],
+  "edge_prompt": "Can following SOLID too rigidly hurt a codebase?"
+ },
+ {
+  "id": "oop-005",
+  "types": [
+   "technical"
+  ],
+  "topic": "Composition vs inheritance",
+  "skill_ids": [
+   "oop"
+  ],
+  "difficulty": 2,
+  "question": "What does 'favor composition over inheritance' mean, and why?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "is-a vs has-a",
+    "weight": 3,
+    "keywords": [
+     "is-a",
+     "has-a",
+     "composition",
+     "inheritance"
+    ],
+    "min_match": 3
+   },
+   {
+    "name": "inheritance coupling fragile base class",
+    "weight": 3,
+    "keywords": [
+     "tight coupling",
+     "fragile base",
+     "breaks subclasses",
+     "implementation inheritance"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "composition flexibility",
+    "weight": 2,
+    "keywords": [
+     "runtime",
+     "swap",
+     "delegation",
+     "strategy",
+     "flexible"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "when inheritance fits",
+    "weight": 1,
+    "keywords": [
+     "true subtype",
+     "genuine is-a",
+     "liskov"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Inheritance couples a subclass to the base implementation; changes in the base can break subclasses.",
+   "Composition builds behavior by holding collaborators and delegating, so parts can be swapped at runtime.",
+   "It avoids deep hierarchies and combinatorial subclass explosion.",
+   "Use inheritance only for a true is-a that honors substitutability.",
+   "Strategy and decorator patterns rely on composition."
+  ],
+  "followups": [
+   {
+    "if_missing": "inheritance coupling fragile base class",
+    "question": "What is the fragile base class problem?"
+   },
+   {
+    "if_missing": "composition flexibility",
+    "question": "Show how you'd replace a subclass hierarchy with delegation."
+   }
+  ],
+  "edge_prompt": "Is there a case where inheritance is clearly better?"
+ },
+ {
+  "id": "oop-006",
+  "types": [
+   "technical"
+  ],
+  "topic": "Design patterns",
+  "skill_ids": [
+   "oop"
+  ],
+  "difficulty": 2,
+  "question": "Describe the Singleton, Factory and Observer patterns and a problem each solves.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "singleton one instance",
+    "weight": 2,
+    "keywords": [
+     "singleton",
+     "one instance",
+     "global access",
+     "private constructor"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "factory creation decoupling",
+    "weight": 2,
+    "keywords": [
+     "factory",
+     "create objects",
+     "decouple",
+     "without specifying class"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "observer publish subscribe",
+    "weight": 2,
+    "keywords": [
+     "observer",
+     "subscribe",
+     "notify",
+     "listeners",
+     "publish"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "singleton drawbacks",
+    "weight": 2,
+    "keywords": [
+     "global state",
+     "testing",
+     "thread safe",
+     "hidden dependency",
+     "double-checked"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Singleton ensures one instance with global access, but acts as global state and complicates testing.",
+   "Factory centralizes object creation so callers depend on an interface, not concrete classes.",
+   "Observer lets subjects notify many dependents of changes without tight coupling.",
+   "Singletons need thread-safe initialization.",
+   "Know each pattern's cost, not just its definition."
+  ],
+  "followups": [
+   {
+    "if_missing": "singleton drawbacks",
+    "question": "Why are singletons considered problematic for tests?"
+   },
+   {
+    "if_missing": "observer publish subscribe",
+    "question": "Where have you seen the observer pattern used?"
+   }
+  ],
+  "edge_prompt": "What alternatives to a singleton would you use?"
+ },
+ {
+  "id": "oop-007",
+  "types": [
+   "technical"
+  ],
+  "topic": "Constructors and object lifecycle",
+  "skill_ids": [
+   "oop"
+  ],
+  "difficulty": 1,
+  "question": "What is a constructor? How do copy constructors, destructors or garbage collection fit into an object's lifecycle?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "constructor initializes object",
+    "weight": 2,
+    "keywords": [
+     "constructor",
+     "initialize",
+     "same name as class",
+     "no return type"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "copy semantics",
+    "weight": 2,
+    "keywords": [
+     "copy constructor",
+     "shallow copy",
+     "deep copy",
+     "clone"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "destruction",
+    "weight": 2,
+    "keywords": [
+     "destructor",
+     "garbage collect",
+     "finalize",
+     "raii",
+     "release"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "shallow vs deep problem",
+    "weight": 2,
+    "keywords": [
+     "shared reference",
+     "pointer",
+     "double free",
+     "aliasing",
+     "dangling"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A constructor initializes a new object's state and has no return type.",
+   "A copy constructor builds an object from another; shallow copies share references, deep copies duplicate owned data.",
+   "In C++ destructors release resources deterministically (RAII); in Java/Python a GC reclaims memory later.",
+   "Shallow copies of owning pointers can cause double frees.",
+   "Constructors should leave the object in a valid state."
+  ],
+  "followups": [
+   {
+    "if_missing": "copy semantics",
+    "question": "What goes wrong with a shallow copy of an object holding a pointer?"
+   },
+   {
+    "if_missing": "destruction",
+    "question": "How does RAII differ from garbage collection?"
+   }
+  ],
+  "edge_prompt": "Why shouldn't constructors call overridable methods?"
+ },
+ {
+  "id": "oop-008",
+  "types": [
+   "technical"
+  ],
+  "topic": "Access modifiers and static",
+  "skill_ids": [
+   "oop"
+  ],
+  "difficulty": 1,
+  "question": "Explain access modifiers (public, private, protected) and what static means for fields and methods.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "public private protected",
+    "weight": 2,
+    "keywords": [
+     "public",
+     "private",
+     "protected"
+    ],
+    "min_match": 3
+   },
+   {
+    "name": "encapsulation purpose",
+    "weight": 1,
+    "keywords": [
+     "encapsulation",
+     "hide",
+     "invariant"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "static belongs to class",
+    "weight": 3,
+    "keywords": [
+     "class level",
+     "shared across instances",
+     "no instance",
+     "belongs to the class",
+     "without object"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "static caveats",
+    "weight": 2,
+    "keywords": [
+     "cannot access instance",
+     "global state",
+     "thread",
+     "this"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Public is visible everywhere, private only within the class, protected to subclasses (and package in some languages).",
+   "Restricting access protects invariants and permits internal change.",
+   "Static members belong to the class, shared by all instances, callable without an object.",
+   "Static methods have no this reference and cannot use instance state directly.",
+   "Mutable statics are shared global state and risky in multithreaded code."
+  ],
+  "followups": [
+   {
+    "if_missing": "static belongs to class",
+    "question": "Can a static method access instance fields? Why or why not?"
+   },
+   {
+    "if_missing": "static caveats",
+    "question": "What problems can mutable static fields cause?"
+   }
+  ],
+  "edge_prompt": "How would you restrict who can subclass a class?"
+ },
+ {
+  "id": "oop-009",
+  "types": [
+   "technical"
+  ],
+  "topic": "Polymorphism implementation",
+  "skill_ids": [
+   "oop"
+  ],
+  "difficulty": 3,
+  "question": "How is runtime polymorphism implemented under the hood, for example via vtables?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "base reference derived object",
+    "weight": 2,
+    "keywords": [
+     "base class pointer",
+     "base reference",
+     "derived object"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "vtable",
+    "weight": 3,
+    "keywords": [
+     "vtable",
+     "virtual table",
+     "function pointer table",
+     "vptr"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "lookup at runtime",
+    "weight": 2,
+    "keywords": [
+     "indirect call",
+     "lookup",
+     "runtime",
+     "late binding",
+     "dynamic binding"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "cost",
+    "weight": 1,
+    "keywords": [
+     "overhead",
+     "inlining",
+     "indirect",
+     "cache"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Each class with virtual methods has a table of function pointers (vtable).",
+   "Each object stores a hidden pointer (vptr) to its class's vtable.",
+   "A virtual call loads the vptr, indexes the table and jumps, binding late to the actual type.",
+   "Cost: one indirection and fewer inlining opportunities.",
+   "Static (early) binding is used for non-virtual and overloaded calls."
+  ],
+  "followups": [
+   {
+    "if_missing": "vtable",
+    "question": "What does an object store to enable virtual calls?"
+   },
+   {
+    "if_missing": "cost",
+    "question": "Why can virtual calls hinder inlining?"
+   }
+  ],
+  "edge_prompt": "What happens when a virtual function is called from a base-class constructor?"
+ },
+ {
+  "id": "oop-010",
+  "types": [
+   "technical"
+  ],
+  "topic": "Exceptions and error handling",
+  "skill_ids": [
+   "oop"
+  ],
+  "difficulty": 2,
+  "question": "How should exceptions be used in an OO design? Discuss checked vs unchecked and what makes good error handling.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "exceptions for exceptional conditions",
+    "weight": 2,
+    "keywords": [
+     "exceptional",
+     "error path",
+     "not control flow",
+     "recoverable"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "checked vs unchecked",
+    "weight": 2,
+    "keywords": [
+     "checked",
+     "unchecked",
+     "runtime exception",
+     "declared",
+     "throws"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "cleanup and finally",
+    "weight": 2,
+    "keywords": [
+     "finally",
+     "try-with-resources",
+     "with statement",
+     "cleanup",
+     "raii",
+     "close"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "meaningful handling",
+    "weight": 2,
+    "keywords": [
+     "context",
+     "log",
+     "wrap",
+     "rethrow",
+     "swallow",
+     "custom exception"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Use exceptions for abnormal conditions, not normal control flow.",
+   "Checked exceptions must be declared or handled; unchecked ones signal programming errors.",
+   "Always release resources with finally, try-with-resources or context managers.",
+   "Add context when wrapping, never swallow silently, and catch specific types.",
+   "Define domain-specific exceptions where callers can act on them."
+  ],
+  "followups": [
+   {
+    "if_missing": "cleanup and finally",
+    "question": "How do you guarantee a file is closed if an exception occurs?"
+   },
+   {
+    "if_missing": "meaningful handling",
+    "question": "Why is an empty catch block dangerous?"
+   }
+  ],
+  "edge_prompt": "Where should exceptions be caught: low in the stack or high?"
+ },
+ {
+  "id": "oop-011",
+  "types": [
+   "technical"
+  ],
+  "topic": "Immutability and equality",
+  "skill_ids": [
+   "oop"
+  ],
+  "difficulty": 3,
+  "question": "What are the benefits of immutable objects, and how do equals and hashCode relate to hash-based collections?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "immutability benefits",
+    "weight": 2,
+    "keywords": [
+     "immutable",
+     "thread safe",
+     "no side effects",
+     "safe sharing",
+     "cache"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "equals vs identity",
+    "weight": 2,
+    "keywords": [
+     "equals",
+     "identity",
+     "reference equality",
+     "==",
+     "value equality"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "hashCode contract",
+    "weight": 3,
+    "keywords": [
+     "hashcode",
+     "equal objects must",
+     "same hash",
+     "contract"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "mutable key breakage",
+    "weight": 3,
+    "keywords": [
+     "mutable key",
+     "lost in hashmap",
+     "changes hash",
+     "bucket"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Immutable objects are inherently thread-safe, easy to reason about and safe to share or cache.",
+   "== compares references while equals compares logical value.",
+   "If two objects are equal they must have equal hash codes, or hash maps misbehave.",
+   "Mutating a field used in hashCode after inserting into a HashSet loses the entry.",
+   "Defensive copies and final fields help build immutable classes."
+  ],
+  "followups": [
+   {
+    "if_missing": "hashCode contract",
+    "question": "What breaks if you override equals but not hashCode?"
+   },
+   {
+    "if_missing": "immutability benefits",
+    "question": "How do you design an immutable class?"
+   }
+  ],
+  "edge_prompt": "What is the cost of immutability in performance-sensitive code?"
+ },
+ {
+  "id": "oop-012",
+  "types": [
+   "technical"
+  ],
+  "topic": "Coupling and cohesion",
+  "skill_ids": [
+   "oop"
+  ],
+  "difficulty": 2,
+  "question": "What are coupling and cohesion, and what does good design aim for?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "cohesion",
+    "weight": 3,
+    "keywords": [
+     "cohesion",
+     "related responsibilities",
+     "focused",
+     "single purpose"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "coupling",
+    "weight": 3,
+    "keywords": [
+     "coupling",
+     "dependencies",
+     "depend on",
+     "interdependence"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "high cohesion low coupling",
+    "weight": 2,
+    "keywords": [
+     "high cohesion",
+     "low coupling",
+     "loose"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "techniques",
+    "weight": 2,
+    "keywords": [
+     "interface",
+     "dependency injection",
+     "encapsulation",
+     "law of demeter",
+     "abstraction"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Cohesion measures how closely a module's elements belong together; aim for high.",
+   "Coupling measures dependence on other modules; aim for low.",
+   "Low coupling lets you change or test parts independently.",
+   "Techniques: interfaces, dependency injection, encapsulation, the Law of Demeter.",
+   "A class that does everything shows low cohesion; one that knows too much of others shows high coupling."
+  ],
+  "followups": [
+   {
+    "if_missing": "high cohesion low coupling",
+    "question": "What symptoms in code suggest high coupling?"
+   },
+   {
+    "if_missing": "techniques",
+    "question": "How does dependency injection reduce coupling?"
+   }
+  ],
+  "edge_prompt": "Can reducing coupling ever hurt readability?"
+ }
+]

@@ -1,0 +1,1191 @@
+[
+ {
+  "id": "sd-001",
+  "types": [
+   "system-design"
+  ],
+  "topic": "URL shortener",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 2,
+  "question": "Design a URL shortening service like bit.ly. Walk me through your approach.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "requirements and scale",
+    "weight": 2,
+    "keywords": [
+     "requirements",
+     "read heavy",
+     "qps",
+     "scale",
+     "redirect",
+     "estimate"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "ID generation",
+    "weight": 3,
+    "keywords": [
+     "base62",
+     "counter",
+     "hash",
+     "unique id",
+     "collision",
+     "snowflake"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "storage schema",
+    "weight": 2,
+    "keywords": [
+     "key-value",
+     "database",
+     "short code",
+     "mapping",
+     "nosql",
+     "index"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "caching and redirect",
+    "weight": 2,
+    "keywords": [
+     "cache",
+     "redis",
+     "301",
+     "302",
+     "cdn"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "scaling/availability",
+    "weight": 2,
+    "keywords": [
+     "replicat",
+     "shard",
+     "partition",
+     "load balancer",
+     "availability"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Clarify requirements: create short link, redirect fast, read-heavy (say 100:1), expiry, optional analytics.",
+   "Generate unique 6-8 char codes: base62 of a counter/distributed ID, or hash with collision check.",
+   "Store code->URL in a key-value or sharded DB, indexed by code.",
+   "Cache hot codes; use 301/302 deliberately depending on analytics needs.",
+   "Scale with stateless app servers behind a load balancer, replicated and sharded storage."
+  ],
+  "followups": [
+   {
+    "if_missing": "ID generation",
+    "question": "How do you guarantee unique short codes across multiple servers?"
+   },
+   {
+    "if_missing": "caching and redirect",
+    "question": "Should the redirect be 301 or 302, and what does it affect?"
+   }
+  ],
+  "edge_prompt": "How would you prevent abuse and handle expired links?"
+ },
+ {
+  "id": "sd-002",
+  "types": [
+   "system-design",
+   "role-specific"
+  ],
+  "topic": "Rate limiter",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 3,
+  "question": "Design a rate limiter for an API. Which algorithm would you use and where does it live?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "algorithm choice",
+    "weight": 3,
+    "keywords": [
+     "token bucket",
+     "leaky bucket",
+     "sliding window",
+     "fixed window",
+     "counter"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "identify clients",
+    "weight": 1,
+    "keywords": [
+     "api key",
+     "ip",
+     "user id",
+     "per client"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "distributed state",
+    "weight": 3,
+    "keywords": [
+     "redis",
+     "atomic",
+     "distributed",
+     "shared store",
+     "lua",
+     "incr"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "response behavior",
+    "weight": 2,
+    "keywords": [
+     "429",
+     "retry-after",
+     "headers",
+     "reject"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "placement",
+    "weight": 2,
+    "keywords": [
+     "api gateway",
+     "middleware",
+     "edge",
+     "load balancer"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Choose an algorithm: token bucket allows bursts at a steady rate; sliding window gives smoother accuracy; fixed window is simple but allows boundary bursts.",
+   "Key limits by user, API key or IP.",
+   "In a multi-node setup, keep counters in a shared store like Redis with atomic operations.",
+   "Return HTTP 429 with Retry-After and rate-limit headers.",
+   "Enforce at the gateway or middleware, failing open or closed deliberately."
+  ],
+  "followups": [
+   {
+    "if_missing": "distributed state",
+    "question": "How do you keep counts correct across several servers?"
+   },
+   {
+    "if_missing": "algorithm choice",
+    "question": "What's the burst problem of fixed windows?"
+   }
+  ],
+  "edge_prompt": "What happens to API availability if the rate-limit store goes down?"
+ },
+ {
+  "id": "sd-003",
+  "types": [
+   "system-design"
+  ],
+  "topic": "Caching strategies",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 2,
+  "question": "Explain caching strategies such as cache-aside, write-through and write-back, plus eviction and invalidation challenges.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "cache-aside",
+    "weight": 2,
+    "keywords": [
+     "cache-aside",
+     "lazy",
+     "read through",
+     "on miss"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "write-through and write-back",
+    "weight": 3,
+    "keywords": [
+     "write-through",
+     "write-back",
+     "write-behind",
+     "write around"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "eviction",
+    "weight": 2,
+    "keywords": [
+     "lru",
+     "lfu",
+     "ttl",
+     "eviction",
+     "fifo"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "invalidation and staleness",
+    "weight": 3,
+    "keywords": [
+     "invalidation",
+     "stale",
+     "consistency",
+     "ttl",
+     "hard problem"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "stampede",
+    "weight": 1,
+    "keywords": [
+     "stampede",
+     "thundering herd",
+     "request coalescing",
+     "lock"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Cache-aside: app checks cache, on miss loads from the DB and populates the cache.",
+   "Write-through writes both synchronously for consistency; write-back buffers writes for speed but risks loss.",
+   "Eviction policies: LRU, LFU, TTL.",
+   "Invalidation is hard: stale data after writes, so use TTLs, explicit invalidation or versioned keys.",
+   "Prevent cache stampedes with request coalescing or jittered TTLs."
+  ],
+  "followups": [
+   {
+    "if_missing": "invalidation and staleness",
+    "question": "How do you keep a cache consistent with the database after updates?"
+   },
+   {
+    "if_missing": "stampede",
+    "question": "What is a cache stampede?"
+   }
+  ],
+  "edge_prompt": "What data should you not cache?"
+ },
+ {
+  "id": "sd-004",
+  "types": [
+   "system-design"
+  ],
+  "topic": "Load balancing and scaling",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 2,
+  "question": "How do you scale a web application from one server to millions of users? Discuss horizontal vs vertical scaling.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "vertical vs horizontal",
+    "weight": 2,
+    "keywords": [
+     "vertical",
+     "horizontal",
+     "scale up",
+     "scale out"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "stateless servers",
+    "weight": 3,
+    "keywords": [
+     "stateless",
+     "session",
+     "sticky",
+     "external session store"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "load balancer",
+    "weight": 2,
+    "keywords": [
+     "load balancer",
+     "round robin",
+     "health check"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "database scaling",
+    "weight": 3,
+    "keywords": [
+     "replica",
+     "read replica",
+     "shard",
+     "cache",
+     "partition"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "async and CDN",
+    "weight": 2,
+    "keywords": [
+     "queue",
+     "cdn",
+     "async",
+     "background job",
+     "static content"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Vertical scaling is simple but capped; horizontal scaling adds nodes behind a load balancer.",
+   "Make app servers stateless by externalizing sessions so any node serves any request.",
+   "Scale the data tier with caching, read replicas then sharding.",
+   "Offload static content to a CDN and slow work to queues.",
+   "Add monitoring and autoscaling."
+  ],
+  "followups": [
+   {
+    "if_missing": "stateless servers",
+    "question": "What stops a server from being added behind a load balancer easily?"
+   },
+   {
+    "if_missing": "database scaling",
+    "question": "When do you need sharding rather than replicas?"
+   }
+  ],
+  "edge_prompt": "Where will the first bottleneck likely appear?"
+ },
+ {
+  "id": "sd-005",
+  "types": [
+   "system-design"
+  ],
+  "topic": "Message queues",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 2,
+  "question": "What is a message queue and when would you introduce one into a system?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "decouple producers consumers",
+    "weight": 3,
+    "keywords": [
+     "decouple",
+     "asynchronous",
+     "producer",
+     "consumer"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "buffering / smoothing spikes",
+    "weight": 2,
+    "keywords": [
+     "buffer",
+     "spike",
+     "backpressure",
+     "load leveling"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "delivery semantics",
+    "weight": 3,
+    "keywords": [
+     "at least once",
+     "at most once",
+     "exactly once",
+     "idempotent",
+     "ack"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "failure handling",
+    "weight": 2,
+    "keywords": [
+     "retry",
+     "dead letter",
+     "dlq",
+     "ordering",
+     "poison"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "examples",
+    "weight": 1,
+    "keywords": [
+     "kafka",
+     "rabbitmq",
+     "sqs"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A queue decouples producers from consumers so they scale and fail independently.",
+   "It absorbs traffic spikes and provides load leveling.",
+   "Delivery is usually at-least-once, so consumers must be idempotent.",
+   "Handle failures with retries and dead-letter queues; ordering is limited per partition.",
+   "Examples: Kafka, RabbitMQ, SQS."
+  ],
+  "followups": [
+   {
+    "if_missing": "delivery semantics",
+    "question": "Why does at-least-once delivery require idempotent consumers?"
+   },
+   {
+    "if_missing": "failure handling",
+    "question": "What do you do with a message that keeps failing?"
+   }
+  ],
+  "edge_prompt": "What changes if you need strict ordering?"
+ },
+ {
+  "id": "sd-006",
+  "types": [
+   "system-design"
+  ],
+  "topic": "Design a chat system",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 3,
+  "question": "Design a one-to-one and group chat system like WhatsApp at a high level.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "persistent connections",
+    "weight": 3,
+    "keywords": [
+     "websocket",
+     "long polling",
+     "persistent connection",
+     "push"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "message flow and storage",
+    "weight": 2,
+    "keywords": [
+     "message store",
+     "queue",
+     "database",
+     "history",
+     "ordering"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "delivery status",
+    "weight": 2,
+    "keywords": [
+     "delivered",
+     "read receipt",
+     "ack",
+     "offline",
+     "sync"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "scaling connections",
+    "weight": 3,
+    "keywords": [
+     "connection server",
+     "gateway",
+     "presence",
+     "shard",
+     "routing",
+     "user to server"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "group fan-out",
+    "weight": 2,
+    "keywords": [
+     "fan-out",
+     "group",
+     "broadcast",
+     "membership"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Clients hold WebSocket connections to gateway servers; a session service maps users to servers.",
+   "Messages go through a queue, are stored durably, and routed to the recipient's server or to push notifications if offline.",
+   "Use per-conversation sequence numbers for ordering and acks for sent/delivered/read.",
+   "Scale gateways horizontally and shard message storage by conversation.",
+   "Group messages fan out to members; large groups need batching."
+  ],
+  "followups": [
+   {
+    "if_missing": "scaling connections",
+    "question": "How does a message reach a user connected to a different server?"
+   },
+   {
+    "if_missing": "delivery status",
+    "question": "How do you handle a recipient who is offline?"
+   }
+  ],
+  "edge_prompt": "How would you add end-to-end encryption?"
+ },
+ {
+  "id": "sd-007",
+  "types": [
+   "system-design"
+  ],
+  "topic": "Consistent hashing",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 3,
+  "question": "What is consistent hashing and why is it used in distributed caches or databases?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "problem with mod N",
+    "weight": 3,
+    "keywords": [
+     "mod n",
+     "remap",
+     "most keys move",
+     "rehash everything"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "hash ring",
+    "weight": 3,
+    "keywords": [
+     "ring",
+     "clockwise",
+     "next node",
+     "circle"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "virtual nodes",
+    "weight": 3,
+    "keywords": [
+     "virtual node",
+     "vnode",
+     "balance",
+     "uneven"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "only K/N keys move",
+    "weight": 2,
+    "keywords": [
+     "k/n",
+     "few keys",
+     "minimal movement",
+     "add or remove node"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Mod-N hashing remaps almost every key when N changes.",
+   "Consistent hashing places nodes and keys on a ring; a key belongs to the next node clockwise.",
+   "Adding or removing a node moves only about K/N keys.",
+   "Virtual nodes spread each server over many ring positions to balance load and handle heterogeneity.",
+   "Used in Dynamo-style stores and cache clusters."
+  ],
+  "followups": [
+   {
+    "if_missing": "virtual nodes",
+    "question": "What problem do virtual nodes solve?"
+   },
+   {
+    "if_missing": "problem with mod N",
+    "question": "What happens to the cache hit rate with mod-N when you add a node?"
+   }
+  ],
+  "edge_prompt": "How does replication fit onto the ring?"
+ },
+ {
+  "id": "sd-008",
+  "types": [
+   "system-design",
+   "role-specific"
+  ],
+  "topic": "API design",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 1,
+  "question": "What makes a good REST API? Discuss resource naming, status codes, pagination and versioning.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "resources and verbs",
+    "weight": 2,
+    "keywords": [
+     "resource",
+     "noun",
+     "get",
+     "post",
+     "put",
+     "delete"
+    ],
+    "min_match": 3
+   },
+   {
+    "name": "status codes",
+    "weight": 2,
+    "keywords": [
+     "status code",
+     "200",
+     "201",
+     "400",
+     "404",
+     "409"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "pagination",
+    "weight": 2,
+    "keywords": [
+     "pagination",
+     "cursor",
+     "offset",
+     "limit",
+     "page size"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "versioning and errors",
+    "weight": 2,
+    "keywords": [
+     "version",
+     "v1",
+     "backward compatible",
+     "error format",
+     "deprecat"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "idempotency and auth",
+    "weight": 1,
+    "keywords": [
+     "idempotent",
+     "idempotency key",
+     "authentication",
+     "token",
+     "rate limit"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Model resources as nouns with HTTP verbs for actions, e.g. GET /users/42.",
+   "Use meaningful status codes (201 created, 400 bad input, 404, 409 conflict).",
+   "Paginate lists with cursors for stability or offset/limit for simplicity.",
+   "Version the API and keep changes backward compatible; use consistent error bodies.",
+   "Make unsafe operations retryable via idempotency keys, and secure with auth and rate limits."
+  ],
+  "followups": [
+   {
+    "if_missing": "versioning and errors",
+    "question": "How would you introduce a breaking change safely?"
+   },
+   {
+    "if_missing": "pagination",
+    "question": "Why can offset pagination be problematic on large tables?"
+   }
+  ],
+  "edge_prompt": "REST versus gRPC or GraphQL: when would you choose each?"
+ },
+ {
+  "id": "sd-009",
+  "types": [
+   "system-design"
+  ],
+  "topic": "Database choice for a feed",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 3,
+  "question": "Design the news feed for a social network. Discuss fan-out on write versus fan-out on read.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "fan-out on write",
+    "weight": 3,
+    "keywords": [
+     "fan-out on write",
+     "push model",
+     "precompute",
+     "timeline cache"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "fan-out on read",
+    "weight": 2,
+    "keywords": [
+     "fan-out on read",
+     "pull model",
+     "on demand",
+     "merge"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "celebrity problem and hybrid",
+    "weight": 3,
+    "keywords": [
+     "celebrity",
+     "hybrid",
+     "many followers",
+     "hot user"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "storage and ranking",
+    "weight": 2,
+    "keywords": [
+     "ranking",
+     "cache",
+     "redis",
+     "sorted",
+     "timeline"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "pagination",
+    "weight": 1,
+    "keywords": [
+     "cursor",
+     "pagination",
+     "infinite scroll"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Push (fan-out on write) precomputes each follower's feed on post, giving fast reads but expensive writes for popular users.",
+   "Pull (fan-out on read) merges followees' posts at read time: cheap writes, slow reads.",
+   "A hybrid pushes for normal users and pulls for celebrities.",
+   "Store feeds as sorted lists in an in-memory cache; rank before serving.",
+   "Use cursor-based pagination."
+  ],
+  "followups": [
+   {
+    "if_missing": "celebrity problem and hybrid",
+    "question": "Why does fan-out on write break for accounts with 50M followers?"
+   },
+   {
+    "if_missing": "fan-out on read",
+    "question": "What are the latency implications of pull?"
+   }
+  ],
+  "edge_prompt": "How would you keep deleted posts from showing in already built feeds?"
+ },
+ {
+  "id": "sd-010",
+  "types": [
+   "system-design"
+  ],
+  "topic": "Availability and fault tolerance",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 2,
+  "question": "How do you design a system to be highly available? Discuss redundancy, failover and the cost of nines.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "eliminate single points of failure",
+    "weight": 3,
+    "keywords": [
+     "single point of failure",
+     "spof",
+     "redundan"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "failover and health checks",
+    "weight": 2,
+    "keywords": [
+     "failover",
+     "health check",
+     "heartbeat",
+     "standby",
+     "active-active"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "replication across zones",
+    "weight": 2,
+    "keywords": [
+     "availability zone",
+     "multi-region",
+     "replicat",
+     "geo"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "graceful degradation and retries",
+    "weight": 2,
+    "keywords": [
+     "graceful degradation",
+     "circuit breaker",
+     "retry",
+     "backoff",
+     "timeout"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "measuring availability",
+    "weight": 1,
+    "keywords": [
+     "sla",
+     "nines",
+     "99.9",
+     "slo",
+     "uptime"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Remove single points of failure by running redundant instances across zones.",
+   "Detect failures via health checks and heartbeats; fail over automatically (active-passive or active-active).",
+   "Replicate data, balancing consistency and latency.",
+   "Use timeouts, retries with backoff, circuit breakers and graceful degradation.",
+   "Each extra nine costs disproportionately more; define SLOs."
+  ],
+  "followups": [
+   {
+    "if_missing": "graceful degradation and retries",
+    "question": "What does a circuit breaker do?"
+   },
+   {
+    "if_missing": "measuring availability",
+    "question": "What does 99.9% availability allow per month?"
+   }
+  ],
+  "edge_prompt": "How would you test that your failover actually works?"
+ },
+ {
+  "id": "sd-011",
+  "types": [
+   "system-design"
+  ],
+  "topic": "Design a notification system",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 2,
+  "question": "Design a system that sends millions of notifications (email, SMS, push). What are the key components?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "producers and API",
+    "weight": 1,
+    "keywords": [
+     "api",
+     "trigger",
+     "event",
+     "service"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "queue per channel",
+    "weight": 3,
+    "keywords": [
+     "queue",
+     "kafka",
+     "per channel",
+     "worker",
+     "async"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "third-party providers and retries",
+    "weight": 3,
+    "keywords": [
+     "provider",
+     "retry",
+     "backoff",
+     "dead letter",
+     "rate limit"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "deduplication / idempotency",
+    "weight": 2,
+    "keywords": [
+     "dedupe",
+     "idempotent",
+     "duplicate",
+     "idempotency key"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "user preferences and templates",
+    "weight": 2,
+    "keywords": [
+     "preference",
+     "opt-out",
+     "template",
+     "priority",
+     "unsubscribe"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Services publish notification events to an API or bus.",
+   "Workers consume from per-channel queues and call providers (APNs, SMS gateways), isolating failures.",
+   "Apply retries with backoff, dead-letter queues and provider rate limiting.",
+   "Deduplicate with idempotency keys to avoid sending twice.",
+   "Respect user preferences and priorities, render templates, and track delivery."
+  ],
+  "followups": [
+   {
+    "if_missing": "deduplication / idempotency",
+    "question": "How do you avoid sending the same notification twice?"
+   },
+   {
+    "if_missing": "third-party providers and retries",
+    "question": "What if the SMS provider is down?"
+   }
+  ],
+  "edge_prompt": "How would you prioritize an OTP over a marketing email?"
+ },
+ {
+  "id": "sd-012",
+  "types": [
+   "system-design"
+  ],
+  "topic": "Search and indexing",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 3,
+  "question": "How would you design a simple full-text search over millions of documents?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "inverted index",
+    "weight": 3,
+    "keywords": [
+     "inverted index",
+     "term to document",
+     "posting list",
+     "postings"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "tokenization and normalization",
+    "weight": 2,
+    "keywords": [
+     "tokeniz",
+     "stemming",
+     "lowercase",
+     "stop words",
+     "analyzer"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "ranking",
+    "weight": 2,
+    "keywords": [
+     "tf-idf",
+     "bm25",
+     "relevance",
+     "score",
+     "ranking"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "sharding and replicas",
+    "weight": 2,
+    "keywords": [
+     "shard",
+     "replica",
+     "elasticsearch",
+     "lucene",
+     "distributed"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "index updates",
+    "weight": 1,
+    "keywords": [
+     "near real-time",
+     "segment",
+     "refresh",
+     "batch",
+     "update"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Build an inverted index mapping each term to the list of documents containing it.",
+   "Tokenize, lowercase, stem and remove stop words consistently at index and query time.",
+   "Rank by relevance such as TF-IDF or BM25.",
+   "Shard the index across nodes and replicate; a coordinator merges shard results.",
+   "Updates arrive in segments and become searchable after a refresh interval."
+  ],
+  "followups": [
+   {
+    "if_missing": "inverted index",
+    "question": "Why is an inverted index faster than scanning documents?"
+   },
+   {
+    "if_missing": "sharding and replicas",
+    "question": "How does a query across shards get combined?"
+   }
+  ],
+  "edge_prompt": "How would you support typo tolerance?"
+ },
+ {
+  "id": "sd-013",
+  "types": [
+   "system-design"
+  ],
+  "topic": "Estimation and capacity planning",
+  "skill_ids": [
+   "system-design"
+  ],
+  "difficulty": 2,
+  "question": "Estimate the storage and bandwidth needs of a photo-sharing service with 10 million daily active users.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "state assumptions",
+    "weight": 3,
+    "keywords": [
+     "assume",
+     "assumption",
+     "per user",
+     "per day",
+     "uploads"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "compute QPS and storage",
+    "weight": 3,
+    "keywords": [
+     "qps",
+     "per second",
+     "tb",
+     "gb",
+     "storage per day",
+     "multiply"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "replication and growth",
+    "weight": 2,
+    "keywords": [
+     "replication",
+     "3x",
+     "growth",
+     "years",
+     "retention"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "peak vs average",
+    "weight": 2,
+    "keywords": [
+     "peak",
+     "average",
+     "burst",
+     "read write ratio",
+     "headroom"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "optimizations",
+    "weight": 1,
+    "keywords": [
+     "cdn",
+     "compress",
+     "thumbnail",
+     "cold storage",
+     "tier"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Declare assumptions, e.g. 10% of users upload one 2 MB photo per day.",
+   "Compute daily storage (1M x 2 MB = 2 TB/day) and QPS (about 12/s average uploads).",
+   "Multiply by replication (e.g. 3x) and retention years.",
+   "Plan for peak (2-5x average) and the read:write ratio, which drives bandwidth.",
+   "Reduce cost with CDNs, multiple resolutions and cold storage tiers."
+  ],
+  "followups": [
+   {
+    "if_missing": "compute QPS and storage",
+    "question": "Walk me through the arithmetic for storage per year."
+   },
+   {
+    "if_missing": "peak vs average",
+    "question": "How do you move from average to peak load?"
+   }
+  ],
+  "edge_prompt": "Which number most affects your design decisions?"
+ }
+]

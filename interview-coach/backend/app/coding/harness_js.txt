@@ -1,0 +1,101 @@
+// Generated test harness (JavaScript). Runs inside the sandbox subprocess.
+'use strict';
+const _fs = require('fs'), _vm = require('vm'), _Module = require('module');
+const _cfg = JSON.parse(_fs.readFileSync('config.json', 'utf8'));
+const _tests = JSON.parse(_fs.readFileSync('tests.json', 'utf8'));
+const _src = _fs.readFileSync('solution.js', 'utf8');
+const _OUT_CAP = _cfg.stdout_cap, _RES_CAP = _cfg.result_cap;
+const _write = (s) => _fs.writeSync(1, s);
+const _readline = require('readline');
+
+class ListNode { constructor(val = 0, next = null) { this.val = val; this.next = next; } }
+class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right; } }
+globalThis.ListNode = ListNode; globalThis.TreeNode = TreeNode;
+let _cycleNodes = [];
+function buildList(a) { let h = null; for (let i = a.length - 1; i >= 0; i--) h = new ListNode(a[i], h); return h; }
+function listToArr(n) { const o = []; while (n && o.length < 100000) { o.push(n.val); n = n.next; } return o; }
+function buildTree(a) {
+  if (!a.length || a[0] === null) return null;
+  const root = new TreeNode(a[0]); const q = [root]; let i = 1, qi = 0;
+  while (qi < q.length && i < a.length) {
+    const n = q[qi++];
+    if (i < a.length && a[i] !== null) { n.left = new TreeNode(a[i]); q.push(n.left); } i++;
+    if (i < a.length && a[i] !== null) { n.right = new TreeNode(a[i]); q.push(n.right); } i++;
+  }
+  return root;
+}
+function treeToArr(root) {
+  if (!root) return []; const out = []; const q = [root]; let qi = 0;
+  while (qi < q.length && out.length < 100000) {
+    const n = q[qi++];
+    if (n === null || n === undefined) out.push(null); else { out.push(n.val); q.push(n.left === undefined ? null : n.left); q.push(n.right === undefined ? null : n.right); }
+  }
+  while (out.length && out[out.length - 1] === null) out.pop();
+  return out;
+}
+function buildCycle(spec) {
+  const nodes = spec.values.map(v => new ListNode(v));
+  for (let i = 0; i < nodes.length - 1; i++) nodes[i].next = nodes[i + 1];
+  if (nodes.length && spec.pos >= 0 && spec.pos < nodes.length) nodes[nodes.length - 1].next = nodes[spec.pos];
+  _cycleNodes = nodes; return nodes.length ? nodes[0] : null;
+}
+const convIn = (t, v) => t === 'ListNode' ? buildList(v) : t === 'TreeNode' ? buildTree(v) : t === 'ListCycle' ? buildCycle(v) : v;
+const convOut = (t, v) => {
+  if (t === 'ListNode') return listToArr(v);
+  if (t === 'TreeNode') return treeToArr(v);
+  if (t === 'NodeIndex') { if (v === null || v === undefined) return -1; const i = _cycleNodes.indexOf(v); return i < 0 ? -2 : i; }
+  return v;
+};
+
+// best-effort restrictions (the real fences are the permission model + job object set by the parent)
+for (const k of ['fetch', 'WebSocket', 'XMLHttpRequest', 'EventSource']) { try { delete globalThis[k]; } catch (e) {} }
+const _blocked = new Set(['child_process', 'net', 'http', 'https', 'http2', 'dgram', 'dns', 'tls', 'cluster', 'worker_threads', 'fs', 'fs/promises', 'inspector', 'vm', 'os', 'repl']);
+const _origLoad = _Module._load;
+_Module._load = function (request, parent, isMain) {
+  const bare = String(request).replace(/^node:/, '');
+  if (_blocked.has(bare) && parent && parent.filename && parent.filename.endsWith('solution.js')) throw new Error("sandbox: module '" + bare + "' is not allowed");
+  return _origLoad.apply(this, arguments);
+};
+
+function main(token) {
+  let out = '', trunc = false;
+  const sink = (...a) => {
+    const s = a.map(x => typeof x === 'string' ? x : (() => { try { return JSON.stringify(x); } catch (e) { return String(x); } })()).join(' ') + '\n';
+    if (out.length < _OUT_CAP) { out += s.slice(0, _OUT_CAP - out.length); if (s.length > _OUT_CAP) trunc = true; } else trunc = true;
+  };
+  for (const m of ['log', 'info', 'warn', 'error', 'debug']) console[m] = sink;
+  const emit = (o) => _write(token + JSON.stringify(o) + '\n');
+  let fn = null, fatal = null;
+  try {
+    const script = new _vm.Script(_src + '\n;typeof ' + _cfg.fn + " === 'function' ? " + _cfg.fn + ' : undefined', { filename: 'solution.js' });
+    fn = script.runInThisContext();
+    if (typeof fn !== 'function') fatal = "ReferenceError: function '" + _cfg.fn + "' is not defined. Keep the function name from the starter code.";
+  } catch (e) { fatal = (e && e.name ? e.name + ': ' : '') + (e && e.message ? e.message : String(e)); }
+  for (let i = 0; i < _tests.length; i++) {
+    emit({ t: 'start', i });
+    if (fatal) { emit({ t: 'res', i, status: 'error', error: fatal, stdout: '', ms: 0 }); continue; }
+    out = ''; trunc = false;
+    const res = { t: 'res', i };
+    try {
+      const args = _tests[i].map((a, k) => convIn(_cfg.param_types[k], a));
+      const t0 = process.hrtime.bigint();
+      let r = fn(...args);
+      const dt = Number(process.hrtime.bigint() - t0) / 1e6;
+      r = convOut(_cfg.ret_type, r);
+      if (r === undefined) r = null;
+      const s = JSON.stringify(r);
+      if (s === undefined || (typeof r === 'number' && !Number.isFinite(r))) { res.status = 'error'; res.error = 'Returned value is not JSON-serializable'; }
+      else if (s.length > _RES_CAP) { res.status = 'error'; res.error = 'Returned value is too large (' + s.length + ' chars)'; }
+      else { res.status = 'ok'; res.actual = JSON.parse(s); }
+      res.ms = Math.round(dt * 1000) / 1000;
+    } catch (e) {
+      res.status = 'error'; res.error = (e && e.name ? e.name + ': ' : '') + (e && e.message ? e.message : String(e)); res.ms = 0;
+    }
+    res.stdout = out + (trunc ? '\n...[output truncated]' : '');
+    emit(res);
+  }
+  emit({ t: 'done' });
+}
+_write('READY\n');
+const rl = _readline.createInterface({ input: process.stdin });
+rl.once('line', (line) => { rl.close(); if (line.startsWith('GO ')) main(line.slice(3).trim()); });

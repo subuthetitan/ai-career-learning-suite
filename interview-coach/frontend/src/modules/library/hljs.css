@@ -1,0 +1,22 @@
+﻿.md-body { line-height: 1.85; }
+.md-body > p:first-child { font-size: 1.1em; color: #C9D3E6; }
+.md-body p, .md-body li { color: #B6C1D6; }
+.md-body h2 { font-family: 'Space Grotesk Variable', Inter, sans-serif; font-size: 1.5rem; letter-spacing: -0.02em; margin-top: 2.4rem; padding-bottom: .45rem; border-bottom: 1px solid #1E2738; scroll-margin-top: 5.5rem; color: #EEF2FA; }
+.md-body h3 { font-family: 'Space Grotesk Variable', Inter, sans-serif; font-size: 1.15rem; letter-spacing: -0.01em; margin-top: 1.8rem; color: #EEF2FA; }
+.md-body strong { color: #EEF2FA; font-weight: 600; }
+.md-body ol { list-style: decimal; padding-left: 1.4rem; } .md-body ul { padding-left: 1.4rem; } .md-body li::marker { color: #5B9BFF; }
+.md-body blockquote { border-left: 3px solid #5B9BFF; background: rgba(91,155,255,0.06); border-radius: 0 .75rem .75rem 0; padding: .6rem 1rem; margin: 1.2rem 0; color: #C9D3E6; }
+.md-body code { color: #9ED0FF; }
+.md-body pre { background: #080B14; border: 1px solid #1E2738; border-radius: 1rem; padding: 1rem 1.2rem; box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset; line-height: 1.65; }
+.md-body pre code { background: transparent; padding: 0; color: inherit; font-size: 0.86em; }
+.md-body .hljs { background: transparent; color: #D7DEEB; }
+.md-body .hljs-keyword, .md-body .hljs-selector-tag, .md-body .hljs-built_in { color: #7AA7FF; }
+.md-body .hljs-string, .md-body .hljs-attr, .md-body .hljs-template-variable { color: #34D3A0; }
+.md-body .hljs-number, .md-body .hljs-literal { color: #F2B84B; }
+.md-body .hljs-comment, .md-body .hljs-quote { color: #6A7A98; font-style: italic; }
+.md-body .hljs-title, .md-body .hljs-function, .md-body .hljs-type { color: #B58CFF; }
+.md-body .hljs-meta, .md-body .hljs-variable { color: #F0A0A8; }
+.md-body table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 0.85rem; display: block; overflow-x: auto; border: 1px solid #1E2738; border-radius: .75rem; }
+.md-body th, .md-body td { border: 0; border-bottom: 1px solid #1A2336; padding: 0.5rem 0.8rem; text-align: left; color: #B6C1D6; }
+.md-body th { background: #0F1527; color: #EEF2FA; font-weight: 600; }
+.md-body > h2:first-child { margin-top: 0; }

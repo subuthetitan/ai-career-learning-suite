@@ -1,0 +1,917 @@
+[
+ {
+  "id": "hr-001",
+  "types": [
+   "hr"
+  ],
+  "topic": "Tell me about yourself",
+  "skill_ids": [
+   "communication"
+  ],
+  "difficulty": 1,
+  "question": "Tell me about yourself.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "education and background",
+    "weight": 1,
+    "keywords": [
+     "i study",
+     "degree",
+     "student",
+     "graduat",
+     "background",
+     "computer science",
+     "btech",
+     "b.tech",
+     "engineering"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "skills and strengths",
+    "weight": 2,
+    "keywords": [
+     "skills",
+     "strength",
+     "experience with",
+     "i know",
+     "proficient",
+     "python",
+     "java",
+     "javascript"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "specific example or evidence",
+    "weight": 2,
+    "keywords": [
+     "for example",
+     "for instance",
+     "when i",
+     "in my project",
+     "i built",
+     "i worked",
+     "experience"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "link to the role or company",
+    "weight": 2,
+    "keywords": [
+     "this role",
+     "your company",
+     "team",
+     "the position",
+     "contribute",
+     "fit",
+     "mission",
+     "product"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Open with a present-tense one-line identity (who you are, what you do).",
+   "Summarize relevant background and two or three concrete achievements.",
+   "Connect your skills to what the role needs.",
+   "Close with why you are interested in this opportunity.",
+   "Keep it to about a minute and a half."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific example or evidence",
+    "question": "Which one achievement would you highlight from that?"
+   },
+   {
+    "if_missing": "link to the role or company",
+    "question": "How does this prepare you for this role specifically?"
+   }
+  ],
+  "edge_prompt": "What is something on your resume you are less confident about?"
+ },
+ {
+  "id": "hr-002",
+  "types": [
+   "hr"
+  ],
+  "topic": "Why this company or role",
+  "skill_ids": [
+   "communication"
+  ],
+  "difficulty": 1,
+  "question": "Why do you want to work for us, and why this role?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "knowledge of the company",
+    "weight": 3,
+    "keywords": [
+     "product",
+     "mission",
+     "values",
+     "i read",
+     "i researched",
+     "your recent",
+     "customers",
+     "technology stack"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "personal motivation",
+    "weight": 2,
+    "keywords": [
+     "excited",
+     "interested",
+     "motivated",
+     "passion",
+     "growth",
+     "learn"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "specific example or evidence",
+    "weight": 2,
+    "keywords": [
+     "for example",
+     "for instance",
+     "when i",
+     "in my project",
+     "i built",
+     "i worked",
+     "experience"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "link to the role or company",
+    "weight": 2,
+    "keywords": [
+     "this role",
+     "your company",
+     "team",
+     "the position",
+     "contribute",
+     "fit",
+     "mission",
+     "product"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Show specific research: product, mission, tech or recent news.",
+   "Link your skills and interests to the work in the role.",
+   "Explain what you want to learn and contribute.",
+   "Avoid generic praise or salary-first reasons.",
+   "Be honest and enthusiastic."
+  ],
+  "followups": [
+   {
+    "if_missing": "personal motivation",
+    "question": "What specifically about our product interests you?"
+   },
+   {
+    "if_missing": "link to the role or company",
+    "question": "What can you contribute in the first six months?"
+   }
+  ],
+  "edge_prompt": "What would make you decline an offer from us?"
+ },
+ {
+  "id": "hr-003",
+  "types": [
+   "hr"
+  ],
+  "topic": "Strengths and weaknesses",
+  "skill_ids": [
+   "communication"
+  ],
+  "difficulty": 1,
+  "question": "What are your greatest strengths and a real weakness?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "strength with evidence",
+    "weight": 2,
+    "keywords": [
+     "strength",
+     "good at",
+     "strong",
+     "my strength",
+     "consistently"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "genuine weakness and mitigation",
+    "weight": 3,
+    "keywords": [
+     "weakness",
+     "working on",
+     "improve",
+     "used to",
+     "i am learning",
+     "i now",
+     "mitigat",
+     "course",
+     "habit"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific example or evidence",
+    "weight": 2,
+    "keywords": [
+     "for example",
+     "for instance",
+     "when i",
+     "in my project",
+     "i built",
+     "i worked",
+     "experience"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "link to the role or company",
+    "weight": 2,
+    "keywords": [
+     "this role",
+     "your company",
+     "team",
+     "the position",
+     "contribute",
+     "fit",
+     "mission",
+     "product"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Pick strengths relevant to the role and back each with an example.",
+   "Name a real, non-critical weakness.",
+   "Show concrete steps you've taken to improve it, and progress made.",
+   "Avoid disguised strengths like 'I work too hard'.",
+   "Be concise."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific example or evidence",
+    "question": "Can you give an example where that strength made a difference?"
+   },
+   {
+    "if_missing": "genuine weakness and mitigation",
+    "question": "What concrete step have you taken about your weakness?"
+   }
+  ],
+  "edge_prompt": "How would your teammates describe your weakness?"
+ },
+ {
+  "id": "hr-004",
+  "types": [
+   "hr"
+  ],
+  "topic": "Career goals",
+  "skill_ids": [
+   "communication"
+  ],
+  "difficulty": 1,
+  "question": "Where do you see yourself in five years?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "realistic goal",
+    "weight": 2,
+    "keywords": [
+     "in five years",
+     "senior",
+     "expert",
+     "lead",
+     "grow",
+     "specialize",
+     "technical depth",
+     "architect"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "plan to get there",
+    "weight": 2,
+    "keywords": [
+     "learn",
+     "projects",
+     "certification",
+     "mentor",
+     "contribute",
+     "steps",
+     "plan"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "specific example or evidence",
+    "weight": 2,
+    "keywords": [
+     "for example",
+     "for instance",
+     "when i",
+     "in my project",
+     "i built",
+     "i worked",
+     "experience"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "link to the role or company",
+    "weight": 2,
+    "keywords": [
+     "this role",
+     "your company",
+     "team",
+     "the position",
+     "contribute",
+     "fit",
+     "mission",
+     "product"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "State a realistic, growth-oriented path (deepening skills, taking ownership).",
+   "Show how the role is a step toward it.",
+   "Name concrete things you'd do to get there.",
+   "Avoid naming the interviewer's job or leaving the field.",
+   "Stay flexible."
+  ],
+  "followups": [
+   {
+    "if_missing": "plan to get there",
+    "question": "What are you doing now to move toward that?"
+   },
+   {
+    "if_missing": "link to the role or company",
+    "question": "How does this job help you get there?"
+   }
+  ],
+  "edge_prompt": "What if the role evolves differently from your plan?"
+ },
+ {
+  "id": "hr-005",
+  "types": [
+   "hr",
+   "role-specific"
+  ],
+  "topic": "Why should we hire you",
+  "skill_ids": [
+   "communication"
+  ],
+  "difficulty": 2,
+  "question": "Why should we hire you over other candidates?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "differentiated strengths",
+    "weight": 3,
+    "keywords": [
+     "unique",
+     "combination",
+     "bring",
+     "strength",
+     "stand out",
+     "track record"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "evidence of impact",
+    "weight": 3,
+    "keywords": [
+     "built",
+     "delivered",
+     "achieved",
+     "result",
+     "won",
+     "improved",
+     "project",
+     "hackathon",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "specific example or evidence",
+    "weight": 2,
+    "keywords": [
+     "for example",
+     "for instance",
+     "when i",
+     "in my project",
+     "i built",
+     "i worked",
+     "experience"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "link to the role or company",
+    "weight": 2,
+    "keywords": [
+     "this role",
+     "your company",
+     "team",
+     "the position",
+     "contribute",
+     "fit",
+     "mission",
+     "product"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Match two or three of your strengths to the job's needs.",
+   "Support each with evidence (project, result).",
+   "Mention fast learning and reliability if true, backed by examples.",
+   "Stay respectful of other candidates.",
+   "End by reiterating your enthusiasm."
+  ],
+  "followups": [
+   {
+    "if_missing": "evidence of impact",
+    "question": "What is the strongest piece of evidence you'd point to?"
+   },
+   {
+    "if_missing": "link to the role or company",
+    "question": "How would you add value in your first month?"
+   }
+  ],
+  "edge_prompt": "What do you think the biggest gap in your profile is?"
+ },
+ {
+  "id": "hr-006",
+  "types": [
+   "hr"
+  ],
+  "topic": "Salary expectations",
+  "skill_ids": [
+   "communication"
+  ],
+  "difficulty": 3,
+  "question": "What are your salary expectations?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "research and range",
+    "weight": 3,
+    "keywords": [
+     "research",
+     "market",
+     "range",
+     "benchmark",
+     "glassdoor",
+     "levels",
+     "industry standard"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "flexibility and total compensation",
+    "weight": 2,
+    "keywords": [
+     "flexible",
+     "negotiable",
+     "total compensation",
+     "learning",
+     "benefits",
+     "open to discuss"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "specific example or evidence",
+    "weight": 2,
+    "keywords": [
+     "for example",
+     "for instance",
+     "when i",
+     "in my project",
+     "i built",
+     "i worked",
+     "experience"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "link to the role or company",
+    "weight": 2,
+    "keywords": [
+     "this role",
+     "your company",
+     "team",
+     "the position",
+     "contribute",
+     "fit",
+     "mission",
+     "product"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Research market ranges for the role, location and your level.",
+   "Give a range anchored in that research, not a single figure.",
+   "Emphasize flexibility and total compensation (learning, growth, benefits).",
+   "Ask what range the company has budgeted if the situation allows.",
+   "Stay honest and professional."
+  ],
+  "followups": [
+   {
+    "if_missing": "research and range",
+    "question": "Where did you get that range?"
+   },
+   {
+    "if_missing": "flexibility and total compensation",
+    "question": "What non-salary factors matter most to you?"
+   }
+  ],
+  "edge_prompt": "What would you do if the offer is below your range?"
+ },
+ {
+  "id": "hr-007",
+  "types": [
+   "hr"
+  ],
+  "topic": "Handling stress and work-life balance",
+  "skill_ids": [
+   "communication"
+  ],
+  "difficulty": 2,
+  "question": "How do you manage stress, and how do you think about work-life balance?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "coping strategies",
+    "weight": 2,
+    "keywords": [
+     "exercise",
+     "plan",
+     "break",
+     "prioritize",
+     "sleep",
+     "hobby",
+     "walk",
+     "time management"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "boundaries and communication",
+    "weight": 2,
+    "keywords": [
+     "boundaries",
+     "communicate",
+     "ask for help",
+     "realistic",
+     "deadline",
+     "workload",
+     "transparent"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "specific example or evidence",
+    "weight": 2,
+    "keywords": [
+     "for example",
+     "for instance",
+     "when i",
+     "in my project",
+     "i built",
+     "i worked",
+     "experience"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "link to the role or company",
+    "weight": 2,
+    "keywords": [
+     "this role",
+     "your company",
+     "team",
+     "the position",
+     "contribute",
+     "fit",
+     "mission",
+     "product"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Name practical strategies such as planning, breaks and exercise.",
+   "Show you communicate early when workload is unrealistic.",
+   "Be honest that crunch periods happen, and how you recover.",
+   "Give a short example.",
+   "Avoid claiming you never feel stress."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific example or evidence",
+    "question": "Can you give a specific time when your strategy worked?"
+   },
+   {
+    "if_missing": "link to the role or company",
+    "question": "How would you raise a workload concern with a manager?"
+   }
+  ],
+  "edge_prompt": "Would you be comfortable working extra hours before a major release?"
+ },
+ {
+  "id": "hr-008",
+  "types": [
+   "hr"
+  ],
+  "topic": "Why leaving or gap",
+  "skill_ids": [
+   "communication"
+  ],
+  "difficulty": 2,
+  "question": "Why are you looking to change jobs, or what did you do during a gap in your resume?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "positive framing",
+    "weight": 3,
+    "keywords": [
+     "looking for",
+     "opportunity",
+     "growth",
+     "learn more",
+     "new challenge",
+     "scope",
+     "skills"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "honest explanation",
+    "weight": 2,
+    "keywords": [
+     "honestly",
+     "because",
+     "upskilling",
+     "studied",
+     "preparing",
+     "family",
+     "freelance",
+     "project"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "specific example or evidence",
+    "weight": 2,
+    "keywords": [
+     "for example",
+     "for instance",
+     "when i",
+     "in my project",
+     "i built",
+     "i worked",
+     "experience"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "link to the role or company",
+    "weight": 2,
+    "keywords": [
+     "this role",
+     "your company",
+     "team",
+     "the position",
+     "contribute",
+     "fit",
+     "mission",
+     "product"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Be honest and concise about the reason.",
+   "Frame it around what you are moving toward, not criticizing past employers.",
+   "For gaps, explain what you did: study, projects, certifications.",
+   "Show how it makes you stronger for this role.",
+   "Don't over-explain or get defensive."
+  ],
+  "followups": [
+   {
+    "if_missing": "honest explanation",
+    "question": "What specifically did you do to stay current?"
+   },
+   {
+    "if_missing": "link to the role or company",
+    "question": "How does that connect to this role?"
+   }
+  ],
+  "edge_prompt": "What would make you stay longer than your last job?"
+ },
+ {
+  "id": "hr-009",
+  "types": [
+   "hr"
+  ],
+  "topic": "Questions for the interviewer",
+  "skill_ids": [
+   "communication"
+  ],
+  "difficulty": 1,
+  "question": "Do you have any questions for us?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "thoughtful questions about the role",
+    "weight": 3,
+    "keywords": [
+     "what does success look like",
+     "day to day",
+     "team",
+     "tech stack",
+     "onboarding",
+     "challenges",
+     "growth",
+     "mentorship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "avoids trivial questions",
+    "weight": 1,
+    "keywords": [
+     "culture",
+     "next steps",
+     "how do you",
+     "what is the biggest",
+     "career path"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "specific example or evidence",
+    "weight": 2,
+    "keywords": [
+     "for example",
+     "for instance",
+     "when i",
+     "in my project",
+     "i built",
+     "i worked",
+     "experience"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "link to the role or company",
+    "weight": 2,
+    "keywords": [
+     "this role",
+     "your company",
+     "team",
+     "the position",
+     "contribute",
+     "fit",
+     "mission",
+     "product"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Prepare 3-4 genuine questions about the team, expectations and growth.",
+   "Ask what success looks like in the first 90 days.",
+   "Ask about challenges the team faces now.",
+   "Avoid questions answered on the website or only about pay and leave.",
+   "Close by asking about next steps."
+  ],
+  "followups": [
+   {
+    "if_missing": "avoids trivial questions",
+    "question": "Which question would help you decide whether to accept?"
+   },
+   {
+    "if_missing": "link to the role or company",
+    "question": "What would you like to know about how the team works?"
+   }
+  ],
+  "edge_prompt": "What would you ask if the interviewer is an engineer vs an HR manager?"
+ },
+ {
+  "id": "hr-010",
+  "types": [
+   "hr"
+  ],
+  "topic": "Teamwork preference and working style",
+  "skill_ids": [
+   "communication"
+  ],
+  "difficulty": 1,
+  "question": "Do you prefer working alone or in a team? Describe your working style.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "working style description",
+    "weight": 2,
+    "keywords": [
+     "i prefer",
+     "i like to",
+     "plan first",
+     "collaborat",
+     "independent",
+     "pair",
+     "communicat"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "adaptability",
+    "weight": 2,
+    "keywords": [
+     "adapt",
+     "depends",
+     "both",
+     "flexible",
+     "depending on the task",
+     "can work"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "specific example or evidence",
+    "weight": 2,
+    "keywords": [
+     "for example",
+     "for instance",
+     "when i",
+     "in my project",
+     "i built",
+     "i worked",
+     "experience"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "link to the role or company",
+    "weight": 2,
+    "keywords": [
+     "this role",
+     "your company",
+     "team",
+     "the position",
+     "contribute",
+     "fit",
+     "mission",
+     "product"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Be honest but show adaptability: both modes have value.",
+   "Describe how you work with others (communication, code reviews, pairing).",
+   "Describe how you manage independent work (planning, check-ins).",
+   "Support with an example.",
+   "Tie it to the team's way of working."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific example or evidence",
+    "question": "Give an example of a time collaboration improved your work."
+   },
+   {
+    "if_missing": "link to the role or company",
+    "question": "How would you fit into a remote or hybrid team?"
+   }
+  ],
+  "edge_prompt": "How do you handle a teammate whose style differs sharply from yours?"
+ }
+]

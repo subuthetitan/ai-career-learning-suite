@@ -1,0 +1,1429 @@
+[
+ {
+  "id": "dbms-001",
+  "types": [
+   "technical"
+  ],
+  "topic": "ACID properties",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 1,
+  "question": "Explain the ACID properties of database transactions with a simple example.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "atomicity",
+    "weight": 2,
+    "keywords": [
+     "atomic",
+     "all or nothing",
+     "rollback"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "consistency",
+    "weight": 2,
+    "keywords": [
+     "consistency",
+     "constraints",
+     "valid state",
+     "invariant"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "isolation",
+    "weight": 2,
+    "keywords": [
+     "isolation",
+     "concurrent",
+     "not see",
+     "intermediate"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "durability",
+    "weight": 2,
+    "keywords": [
+     "durab",
+     "committed",
+     "persist",
+     "crash",
+     "write-ahead",
+     "wal"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "example",
+    "weight": 1,
+    "keywords": [
+     "transfer",
+     "bank",
+     "debit",
+     "credit"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Atomicity: a transaction applies fully or not at all, e.g. debit and credit in a transfer.",
+   "Consistency: transactions move the database between valid states respecting constraints.",
+   "Isolation: concurrent transactions don't see each other's partial work.",
+   "Durability: once committed, changes survive crashes, typically via a write-ahead log.",
+   "Each property is enforced by mechanisms such as logging and locking or MVCC."
+  ],
+  "followups": [
+   {
+    "if_missing": "atomicity",
+    "question": "What would happen to a money transfer if atomicity were missing?"
+   },
+   {
+    "if_missing": "durability",
+    "question": "How does a write-ahead log provide durability?"
+   }
+  ],
+  "edge_prompt": "Which ACID property is relaxed most often in distributed databases, and why?"
+ },
+ {
+  "id": "dbms-002",
+  "types": [
+   "technical",
+   "role-specific"
+  ],
+  "topic": "Normalization",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 2,
+  "question": "What is normalization? Explain 1NF, 2NF and 3NF and why you might denormalize.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "purpose reduce redundancy and anomalies",
+    "weight": 2,
+    "keywords": [
+     "redundancy",
+     "anomaly",
+     "update anomaly",
+     "insert anomaly",
+     "delete anomaly"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "1NF atomic values",
+    "weight": 1,
+    "keywords": [
+     "1nf",
+     "atomic",
+     "no repeating",
+     "single value"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "2NF no partial dependency",
+    "weight": 2,
+    "keywords": [
+     "2nf",
+     "partial dependency",
+     "composite key"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "3NF no transitive dependency",
+    "weight": 2,
+    "keywords": [
+     "3nf",
+     "transitive",
+     "non-key"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "denormalization trade-off",
+    "weight": 2,
+    "keywords": [
+     "denormalize",
+     "read performance",
+     "joins",
+     "reporting",
+     "trade-off"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Normalization organizes tables to remove redundancy and update/insert/delete anomalies.",
+   "1NF: atomic column values, no repeating groups.",
+   "2NF: every non-key attribute depends on the whole key (no partial dependency).",
+   "3NF: non-key attributes depend only on the key, not on other non-key attributes.",
+   "Denormalize deliberately for read-heavy workloads to avoid costly joins, accepting redundancy."
+  ],
+  "followups": [
+   {
+    "if_missing": "2NF no partial dependency",
+    "question": "Give an example of a partial dependency."
+   },
+   {
+    "if_missing": "denormalization trade-off",
+    "question": "When would you intentionally denormalize?"
+   }
+  ],
+  "edge_prompt": "What is BCNF and how does it differ from 3NF?"
+ },
+ {
+  "id": "dbms-003",
+  "types": [
+   "technical"
+  ],
+  "topic": "Primary, foreign and candidate keys",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 1,
+  "question": "Differentiate primary key, candidate key, foreign key and unique key.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "candidate keys",
+    "weight": 2,
+    "keywords": [
+     "candidate key",
+     "minimal",
+     "uniquely identify"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "primary key unique not null",
+    "weight": 2,
+    "keywords": [
+     "primary key",
+     "not null",
+     "one per table"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "foreign key referential integrity",
+    "weight": 3,
+    "keywords": [
+     "foreign key",
+     "references",
+     "referential integrity",
+     "parent table"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "unique key allows null",
+    "weight": 1,
+    "keywords": [
+     "unique",
+     "null"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "super key",
+    "weight": 1,
+    "keywords": [
+     "super key",
+     "superset"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A candidate key is a minimal attribute set that uniquely identifies rows.",
+   "The primary key is the chosen candidate key: unique and not null, one per table.",
+   "A foreign key references a key in another table and enforces referential integrity.",
+   "A unique constraint prevents duplicates but can allow NULL, and a table may have several.",
+   "Super keys are any attribute sets containing a candidate key."
+  ],
+  "followups": [
+   {
+    "if_missing": "foreign key referential integrity",
+    "question": "What happens when you delete a parent row that has child rows?"
+   },
+   {
+    "if_missing": "candidate keys",
+    "question": "Can a table have more than one candidate key?"
+   }
+  ],
+  "edge_prompt": "Would you prefer a natural or a surrogate key, and why?"
+ },
+ {
+  "id": "dbms-004",
+  "types": [
+   "technical"
+  ],
+  "topic": "Joins",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 1,
+  "question": "Explain INNER, LEFT, RIGHT and FULL OUTER joins with an example.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "inner only matches",
+    "weight": 2,
+    "keywords": [
+     "inner join",
+     "matching rows",
+     "only matching"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "left keeps all left",
+    "weight": 2,
+    "keywords": [
+     "left join",
+     "all rows from left",
+     "left outer",
+     "nulls for"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "right and full",
+    "weight": 2,
+    "keywords": [
+     "right join",
+     "full outer",
+     "all rows from both",
+     "union of"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "example",
+    "weight": 1,
+    "keywords": [
+     "customers",
+     "orders",
+     "employees",
+     "department"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "null padding",
+    "weight": 1,
+    "keywords": [
+     "null"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "INNER JOIN returns only rows with matches on both sides.",
+   "LEFT JOIN keeps every left row, filling NULLs where no right match exists.",
+   "RIGHT JOIN mirrors it; FULL OUTER keeps unmatched rows from both.",
+   "Example: customers LEFT JOIN orders shows customers with no orders.",
+   "The join condition and filters placed in WHERE vs ON change the result for outer joins."
+  ],
+  "followups": [
+   {
+    "if_missing": "left keeps all left",
+    "question": "How would you find customers with no orders?"
+   },
+   {
+    "if_missing": "right and full",
+    "question": "What does a FULL OUTER JOIN return for unmatched rows?"
+   }
+  ],
+  "edge_prompt": "What is the difference between putting a filter in ON versus WHERE in a left join?"
+ },
+ {
+  "id": "dbms-005",
+  "types": [
+   "technical",
+   "role-specific"
+  ],
+  "topic": "Indexes",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 2,
+  "question": "What is a database index, how does it speed up queries, and what does it cost?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "structure B+ tree",
+    "weight": 3,
+    "keywords": [
+     "b-tree",
+     "b+ tree",
+     "balanced tree",
+     "hash index"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "speeds lookups avoids full scan",
+    "weight": 2,
+    "keywords": [
+     "full table scan",
+     "faster lookup",
+     "log n",
+     "seek",
+     "avoid scan"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "write and space cost",
+    "weight": 3,
+    "keywords": [
+     "slower write",
+     "insert",
+     "update overhead",
+     "extra space",
+     "maintenance"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "composite and selectivity",
+    "weight": 2,
+    "keywords": [
+     "composite",
+     "leftmost",
+     "selectivity",
+     "cardinality",
+     "covering"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "An index is a separate sorted structure, usually a B+ tree, mapping key values to row locations.",
+   "Lookups and range scans become O(log n) instead of a full scan.",
+   "Every insert, update or delete must also maintain the indexes, and they consume space.",
+   "Composite indexes follow the leftmost-prefix rule; low-selectivity columns benefit little.",
+   "Covering indexes answer a query without touching the table."
+  ],
+  "followups": [
+   {
+    "if_missing": "write and space cost",
+    "question": "Why can too many indexes hurt a write-heavy table?"
+   },
+   {
+    "if_missing": "composite and selectivity",
+    "question": "Given an index on (a, b), which of these queries can use it: WHERE b = 1?"
+   }
+  ],
+  "edge_prompt": "When would the optimizer ignore an existing index?"
+ },
+ {
+  "id": "dbms-006",
+  "types": [
+   "technical"
+  ],
+  "topic": "Clustered vs non-clustered index",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 3,
+  "question": "What is the difference between a clustered and a non-clustered index?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "clustered defines physical order",
+    "weight": 3,
+    "keywords": [
+     "physical order",
+     "data stored in",
+     "leaf nodes contain rows",
+     "sorted by key"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "one per table",
+    "weight": 2,
+    "keywords": [
+     "only one",
+     "one per table",
+     "single"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "non-clustered stores pointer",
+    "weight": 3,
+    "keywords": [
+     "pointer",
+     "row locator",
+     "separate structure",
+     "key lookup",
+     "bookmark"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "trade-offs",
+    "weight": 2,
+    "keywords": [
+     "range query",
+     "extra lookup",
+     "insert order",
+     "page split",
+     "fragmentation"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A clustered index stores the table rows in key order in the leaf level, so there can be only one.",
+   "A non-clustered index is a separate structure whose leaves hold keys plus a pointer to the row or the clustered key.",
+   "Range scans on the clustered key are fast; non-clustered lookups may need an extra hop unless covering.",
+   "Random clustered keys cause page splits and fragmentation.",
+   "Secondary indexes in InnoDB point to the primary key."
+  ],
+  "followups": [
+   {
+    "if_missing": "one per table",
+    "question": "Why can a table have only one clustered index?"
+   },
+   {
+    "if_missing": "non-clustered stores pointer",
+    "question": "What extra work does a non-clustered lookup do?"
+   }
+  ],
+  "edge_prompt": "How does choosing a random UUID as the clustered key affect performance?"
+ },
+ {
+  "id": "dbms-007",
+  "types": [
+   "technical"
+  ],
+  "topic": "Transaction isolation levels",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 3,
+  "question": "Describe the SQL isolation levels and the anomalies each prevents.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "dirty read",
+    "weight": 2,
+    "keywords": [
+     "dirty read",
+     "uncommitted"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "non-repeatable read",
+    "weight": 2,
+    "keywords": [
+     "non-repeatable",
+     "same row twice"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "phantom read",
+    "weight": 2,
+    "keywords": [
+     "phantom",
+     "new rows",
+     "range"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "levels list",
+    "weight": 3,
+    "keywords": [
+     "read uncommitted",
+     "read committed",
+     "repeatable read",
+     "serializable"
+    ],
+    "min_match": 3
+   },
+   {
+    "name": "cost trade-off",
+    "weight": 1,
+    "keywords": [
+     "concurrency",
+     "performance",
+     "locking",
+     "mvcc",
+     "snapshot"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Read uncommitted allows dirty reads; read committed prevents them.",
+   "Repeatable read also prevents non-repeatable reads of the same row.",
+   "Serializable also prevents phantoms by making transactions behave as if run one at a time.",
+   "Stronger isolation reduces concurrency via locks or conflicts.",
+   "Many engines use MVCC snapshots to give consistent reads without blocking writers."
+  ],
+  "followups": [
+   {
+    "if_missing": "phantom read",
+    "question": "Give an example of a phantom read."
+   },
+   {
+    "if_missing": "cost trade-off",
+    "question": "How does MVCC let readers avoid blocking writers?"
+   }
+  ],
+  "edge_prompt": "Which isolation level would you pick for a payments ledger and why?"
+ },
+ {
+  "id": "dbms-008",
+  "types": [
+   "technical"
+  ],
+  "topic": "Locking and deadlocks in databases",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 3,
+  "question": "How do databases handle concurrent writes with locks, and how can a database deadlock arise and be resolved?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "shared vs exclusive locks",
+    "weight": 2,
+    "keywords": [
+     "shared lock",
+     "exclusive lock",
+     "read lock",
+     "write lock"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "two-phase locking",
+    "weight": 2,
+    "keywords": [
+     "two-phase",
+     "2pl",
+     "growing",
+     "shrinking"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "deadlock cause",
+    "weight": 3,
+    "keywords": [
+     "circular",
+     "wait for each other",
+     "two transactions",
+     "opposite order"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "resolution",
+    "weight": 3,
+    "keywords": [
+     "victim",
+     "rollback",
+     "timeout",
+     "wait-for graph",
+     "detect",
+     "consistent order"
+    ],
+    "min_match": 2
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Shared locks allow concurrent reads; exclusive locks give a writer sole access.",
+   "Two-phase locking acquires all locks before releasing any, ensuring serializability.",
+   "Deadlock: T1 holds A wants B while T2 holds B wants A.",
+   "The engine detects the cycle and aborts a victim, or times out.",
+   "Applications reduce them by accessing rows in a consistent order and keeping transactions short."
+  ],
+  "followups": [
+   {
+    "if_missing": "deadlock cause",
+    "question": "Construct a two-transaction deadlock on two rows."
+   },
+   {
+    "if_missing": "resolution",
+    "question": "How can application code avoid database deadlocks?"
+   }
+  ],
+  "edge_prompt": "What should the application do when it is chosen as the deadlock victim?"
+ },
+ {
+  "id": "dbms-009",
+  "types": [
+   "technical"
+  ],
+  "topic": "SQL query execution order",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 2,
+  "question": "In what logical order is a SELECT query evaluated, and what is the difference between WHERE and HAVING?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "logical order",
+    "weight": 3,
+    "keywords": [
+     "from",
+     "where",
+     "group by",
+     "having",
+     "select",
+     "order by"
+    ],
+    "min_match": 4
+   },
+   {
+    "name": "WHERE filters rows before grouping",
+    "weight": 2,
+    "keywords": [
+     "before grouping",
+     "rows",
+     "filter rows"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "HAVING filters groups",
+    "weight": 3,
+    "keywords": [
+     "after grouping",
+     "aggregate",
+     "filter groups",
+     "having"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "alias scope",
+    "weight": 1,
+    "keywords": [
+     "alias",
+     "cannot use alias",
+     "limit"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Logical order: FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.",
+   "WHERE filters individual rows before grouping and cannot use aggregates.",
+   "HAVING filters groups after aggregation.",
+   "Select aliases are not visible in WHERE because SELECT runs later.",
+   "Move row filters to WHERE for efficiency."
+  ],
+  "followups": [
+   {
+    "if_missing": "HAVING filters groups",
+    "question": "Write a condition that needs HAVING rather than WHERE."
+   },
+   {
+    "if_missing": "logical order",
+    "question": "Why can't a WHERE clause reference a select alias?"
+   }
+  ],
+  "edge_prompt": "How does the optimizer's physical plan differ from this logical order?"
+ },
+ {
+  "id": "dbms-010",
+  "types": [
+   "technical"
+  ],
+  "topic": "SQL vs NoSQL",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 2,
+  "question": "When would you choose a NoSQL database over a relational one? Explain the trade-offs.",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "relational strengths",
+    "weight": 2,
+    "keywords": [
+     "schema",
+     "joins",
+     "transactions",
+     "acid",
+     "relational"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "NoSQL types",
+    "weight": 2,
+    "keywords": [
+     "document",
+     "key-value",
+     "column",
+     "graph",
+     "wide-column"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "horizontal scaling",
+    "weight": 3,
+    "keywords": [
+     "horizontal",
+     "sharding",
+     "scale out",
+     "partition",
+     "distributed"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "consistency trade-off",
+    "weight": 3,
+    "keywords": [
+     "eventual consistency",
+     "cap",
+     "base",
+     "flexible schema",
+     "tunable"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [
+   {
+    "keywords": [
+     "nosql",
+     "no transactions"
+    ],
+    "text": "Many NoSQL stores support transactions in limited scope; the difference is in scope and guarantees, not absolute absence."
+   }
+  ],
+  "model_outline": [
+   "Relational databases give strong schemas, joins and ACID transactions.",
+   "NoSQL families: document, key-value, wide-column and graph.",
+   "Many NoSQL systems scale horizontally via sharding and trade strict consistency for availability.",
+   "Flexible schemas suit evolving data; relational suits complex queries and integrity.",
+   "Choose from access patterns, consistency needs and scale, not fashion."
+  ],
+  "followups": [
+   {
+    "if_missing": "horizontal scaling",
+    "question": "Why is sharding harder for relational databases?"
+   },
+   {
+    "if_missing": "consistency trade-off",
+    "question": "What does eventual consistency mean for a user reading just after a write?"
+   }
+  ],
+  "edge_prompt": "Can you give a case where you'd use both in one system?"
+ },
+ {
+  "id": "dbms-011",
+  "types": [
+   "technical"
+  ],
+  "topic": "CAP theorem",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 3,
+  "question": "Explain the CAP theorem. What does it really say about distributed databases?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "three properties",
+    "weight": 3,
+    "keywords": [
+     "consistency",
+     "availability",
+     "partition tolerance"
+    ],
+    "min_match": 3
+   },
+   {
+    "name": "partition forces choice",
+    "weight": 3,
+    "keywords": [
+     "during a partition",
+     "network partition",
+     "choose between",
+     "cp",
+     "ap"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "not pick two always",
+    "weight": 2,
+    "keywords": [
+     "partitions are unavoidable",
+     "not a free choice",
+     "only during partition",
+     "tunable"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "examples",
+    "weight": 1,
+    "keywords": [
+     "dynamo",
+     "cassandra",
+     "zookeeper",
+     "hbase",
+     "spanner",
+     "mongodb"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [
+   {
+    "keywords": [
+     "cap",
+     "pick any two"
+    ],
+    "text": "You cannot give up partition tolerance in a distributed system; the real choice is C vs A when a partition occurs."
+   }
+  ],
+  "model_outline": [
+   "CAP: consistency (linearizable reads), availability (every request answered), partition tolerance.",
+   "Partitions will happen, so during a partition you must choose consistency (refuse some requests) or availability (serve possibly stale data).",
+   "Without a partition a system can offer both.",
+   "CP examples: ZooKeeper; AP examples: Dynamo-style stores.",
+   "PACELC adds the latency vs consistency trade-off during normal operation."
+  ],
+  "followups": [
+   {
+    "if_missing": "partition forces choice",
+    "question": "What does a CP system do when a partition occurs?"
+   },
+   {
+    "if_missing": "not pick two always",
+    "question": "Why is 'pick any two' misleading?"
+   }
+  ],
+  "edge_prompt": "Where does latency fit in, and what does PACELC add?"
+ },
+ {
+  "id": "dbms-012",
+  "types": [
+   "technical"
+  ],
+  "topic": "Stored procedures, views and triggers",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 1,
+  "question": "What are views, stored procedures and triggers, and when would you use each?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "view virtual table",
+    "weight": 2,
+    "keywords": [
+     "view",
+     "virtual table",
+     "saved query",
+     "abstraction"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "stored procedure",
+    "weight": 2,
+    "keywords": [
+     "stored procedure",
+     "precompiled",
+     "server side",
+     "parameters",
+     "reuse"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "trigger automatic",
+    "weight": 2,
+    "keywords": [
+     "trigger",
+     "automatically",
+     "on insert",
+     "on update",
+     "event"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "caveats",
+    "weight": 2,
+    "keywords": [
+     "hidden logic",
+     "performance",
+     "debug",
+     "materialized view",
+     "maintainability"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "A view is a named query presented as a virtual table; it simplifies access and restricts columns.",
+   "A stored procedure is server-side reusable logic that can reduce round trips.",
+   "A trigger runs automatically on insert/update/delete, useful for auditing.",
+   "Caveats: hidden side effects, harder debugging, and logic split between app and DB.",
+   "Materialized views store results for speed but need refreshing."
+  ],
+  "followups": [
+   {
+    "if_missing": "caveats",
+    "question": "What are the risks of putting business logic in triggers?"
+   },
+   {
+    "if_missing": "view virtual table",
+    "question": "How does a materialized view differ from a view?"
+   }
+  ],
+  "edge_prompt": "How would you audit changes to a table without triggers?"
+ },
+ {
+  "id": "dbms-013",
+  "types": [
+   "technical"
+  ],
+  "topic": "DELETE vs TRUNCATE vs DROP",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 1,
+  "question": "What is the difference between DELETE, TRUNCATE and DROP?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "DELETE row-level with where",
+    "weight": 2,
+    "keywords": [
+     "delete",
+     "where clause",
+     "row by row",
+     "logged",
+     "rollback"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "TRUNCATE removes all rows quickly",
+    "weight": 2,
+    "keywords": [
+     "truncate",
+     "all rows",
+     "faster",
+     "resets",
+     "minimal logging"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "DROP removes structure",
+    "weight": 2,
+    "keywords": [
+     "drop",
+     "table definition",
+     "schema",
+     "structure"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "DML vs DDL",
+    "weight": 1,
+    "keywords": [
+     "dml",
+     "ddl"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "DELETE removes selected rows, fires triggers and is fully logged.",
+   "TRUNCATE removes all rows quickly with minimal logging and resets identity counters.",
+   "DROP removes the table itself, including structure and indexes.",
+   "DELETE is DML; TRUNCATE and DROP are DDL, often with limited rollback ability depending on the engine.",
+   "Choose by whether you need a filter, triggers and recoverability."
+  ],
+  "followups": [
+   {
+    "if_missing": "DELETE row-level with where",
+    "question": "Can you roll back a DELETE?"
+   },
+   {
+    "if_missing": "TRUNCATE removes all rows quickly",
+    "question": "Why is TRUNCATE faster?"
+   }
+  ],
+  "edge_prompt": "What would you do before running any of these on production?"
+ },
+ {
+  "id": "dbms-014",
+  "types": [
+   "technical",
+   "role-specific"
+  ],
+  "topic": "Query optimization",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 3,
+  "question": "A query is running slowly. How would you diagnose and improve it?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "explain plan",
+    "weight": 3,
+    "keywords": [
+     "explain",
+     "execution plan",
+     "query plan",
+     "analyze"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "indexes and scans",
+    "weight": 2,
+    "keywords": [
+     "index",
+     "full scan",
+     "seq scan",
+     "missing index"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "query rewrite",
+    "weight": 2,
+    "keywords": [
+     "rewrite",
+     "select *",
+     "subquery",
+     "join order",
+     "avoid function on column",
+     "sargable"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "statistics and data volume",
+    "weight": 1,
+    "keywords": [
+     "statistics",
+     "cardinality",
+     "vacuum",
+     "analyze table",
+     "partition"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "measure before and after",
+    "weight": 2,
+    "keywords": [
+     "measure",
+     "benchmark",
+     "before and after",
+     "monitor",
+     "slow query log"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Start from the execution plan (EXPLAIN) to find scans, bad join order or row-estimate errors.",
+   "Add or fix indexes matching filter, join and sort columns.",
+   "Rewrite: avoid functions on indexed columns, select only needed columns, fix N+1 patterns.",
+   "Refresh optimizer statistics and consider partitioning or caching.",
+   "Measure before and after; confirm with realistic data."
+  ],
+  "followups": [
+   {
+    "if_missing": "explain plan",
+    "question": "What would you look for in the EXPLAIN output?"
+   },
+   {
+    "if_missing": "query rewrite",
+    "question": "Why does WHERE LOWER(email) = ... defeat an index?"
+   }
+  ],
+  "edge_prompt": "How could an index make a query slower?"
+ },
+ {
+  "id": "dbms-015",
+  "types": [
+   "technical"
+  ],
+  "topic": "Sharding and replication",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 3,
+  "question": "Explain replication and sharding. How do they differ and what problems does each solve?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "replication copies data",
+    "weight": 3,
+    "keywords": [
+     "replica",
+     "copy",
+     "leader",
+     "follower",
+     "master",
+     "slave"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "replication benefits and lag",
+    "weight": 2,
+    "keywords": [
+     "availability",
+     "read scaling",
+     "replication lag",
+     "failover",
+     "stale"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "sharding partitions data",
+    "weight": 3,
+    "keywords": [
+     "shard",
+     "partition",
+     "split data",
+     "shard key",
+     "horizontal"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "sharding problems",
+    "weight": 2,
+    "keywords": [
+     "hot shard",
+     "cross-shard",
+     "rebalancing",
+     "joins",
+     "resharding",
+     "skew"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Replication keeps copies on several nodes for availability and read scaling, with lag between leader and followers.",
+   "Sharding splits data across nodes by a shard key to scale writes and storage.",
+   "Poor shard keys cause hot spots; cross-shard joins and transactions are costly.",
+   "Resharding requires data movement; consistent hashing eases it.",
+   "Production systems combine both: shards, each replicated."
+  ],
+  "followups": [
+   {
+    "if_missing": "sharding problems",
+    "question": "What makes a good shard key?"
+   },
+   {
+    "if_missing": "replication benefits and lag",
+    "question": "What anomaly can a user see if they read from a lagging replica?"
+   }
+  ],
+  "edge_prompt": "How would you add a new shard with minimal downtime?"
+ },
+ {
+  "id": "dbms-016",
+  "types": [
+   "technical"
+  ],
+  "topic": "Entity-relationship modeling",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 1,
+  "question": "How do you model one-to-many and many-to-many relationships in a relational schema?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "one-to-many foreign key on many side",
+    "weight": 3,
+    "keywords": [
+     "foreign key",
+     "many side",
+     "child table",
+     "one-to-many"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "many-to-many junction table",
+    "weight": 3,
+    "keywords": [
+     "junction",
+     "join table",
+     "bridge",
+     "associative",
+     "many-to-many"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "composite key in junction",
+    "weight": 1,
+    "keywords": [
+     "composite",
+     "two foreign keys",
+     "combined key"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "example",
+    "weight": 1,
+    "keywords": [
+     "student",
+     "course",
+     "author",
+     "book",
+     "order",
+     "product"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "One-to-many: the foreign key lives on the many side referencing the one side.",
+   "Many-to-many needs a junction table with two foreign keys, optionally extra attributes.",
+   "The junction's primary key is typically the composite of both foreign keys.",
+   "Example: students, courses and an enrollments table.",
+   "One-to-one is often a unique foreign key or a merged table."
+  ],
+  "followups": [
+   {
+    "if_missing": "many-to-many junction table",
+    "question": "Where would you store the enrollment date for a student in a course?"
+   },
+   {
+    "if_missing": "one-to-many foreign key on many side",
+    "question": "Which table holds the foreign key in one-to-many?"
+   }
+  ],
+  "edge_prompt": "How would you represent a hierarchy such as categories and subcategories?"
+ },
+ {
+  "id": "dbms-017",
+  "types": [
+   "technical"
+  ],
+  "topic": "Optimistic vs pessimistic concurrency",
+  "skill_ids": [
+   "dbms"
+  ],
+  "difficulty": 3,
+  "question": "Compare optimistic and pessimistic concurrency control. When would you use each?",
+  "star": false,
+  "concept_groups": [
+   {
+    "name": "pessimistic locks upfront",
+    "weight": 2,
+    "keywords": [
+     "pessimistic",
+     "lock",
+     "select for update",
+     "block"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "optimistic checks at commit",
+    "weight": 3,
+    "keywords": [
+     "optimistic",
+     "version",
+     "conflict at commit",
+     "retry",
+     "compare and swap",
+     "timestamp"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "contention determines choice",
+    "weight": 3,
+    "keywords": [
+     "low contention",
+     "high contention",
+     "conflict rate",
+     "read-mostly"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "cost of retries",
+    "weight": 1,
+    "keywords": [
+     "retry",
+     "wasted work",
+     "abort",
+     "lost update"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Pessimistic control locks rows before modifying, preventing conflicts but reducing concurrency.",
+   "Optimistic control reads a version, works without locks and validates at write; conflicts cause retry.",
+   "Optimistic wins when conflicts are rare and reads dominate; pessimistic wins under heavy contention.",
+   "Version columns or ETags prevent lost updates.",
+   "Retries must be idempotent and bounded."
+  ],
+  "followups": [
+   {
+    "if_missing": "optimistic checks at commit",
+    "question": "How would a version column prevent a lost update?"
+   },
+   {
+    "if_missing": "contention determines choice",
+    "question": "Which would you use for a hot inventory counter?"
+   }
+  ],
+  "edge_prompt": "What happens to user experience when optimistic conflicts are frequent?"
+ }
+]

@@ -1,0 +1,1996 @@
+[
+ {
+  "id": "beh-001",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Conflict with a teammate",
+  "skill_ids": [
+   "behavioral",
+   "communication"
+  ],
+  "difficulty": 2,
+  "question": "Tell me about a time you had a disagreement or conflict with a teammate. How did you handle it?",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "conflict and resolution approach",
+    "weight": 2,
+    "keywords": [
+     "disagree",
+     "conflict",
+     "listened",
+     "perspective",
+     "compromise",
+     "common ground",
+     "data",
+     "talked privately",
+     "understand"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: explain the disagreement and why it mattered to the outcome.",
+   "Action: describe how you listened, used data or a prototype, and reached a decision.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "What exactly did you say or do to resolve it?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "What was the measurable outcome for the project?"
+   }
+  ],
+  "edge_prompt": "What would you do if the teammate still refused to agree?"
+ },
+ {
+  "id": "beh-002",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Failure or mistake",
+  "skill_ids": [
+   "behavioral"
+  ],
+  "difficulty": 2,
+  "question": "Describe a time you made a significant mistake or failed at something. What happened?",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "owning the mistake",
+    "weight": 3,
+    "keywords": [
+     "my mistake",
+     "i was responsible",
+     "i failed",
+     "my fault",
+     "i missed",
+     "i underestimated",
+     "took responsibility",
+     "accountab"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: be honest about what went wrong and your part in it.",
+   "Action: show how you fixed it and informed affected people quickly.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "What did you personally do to fix it?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "What was the impact, and how did you prevent it recurring?"
+   }
+  ],
+  "edge_prompt": "How do you decide when to escalate a mistake?"
+ },
+ {
+  "id": "beh-003",
+  "types": [
+   "behavioral",
+   "role-specific"
+  ],
+  "topic": "Leadership without authority",
+  "skill_ids": [
+   "behavioral",
+   "communication"
+  ],
+  "difficulty": 3,
+  "question": "Tell me about a time you led a group or initiative without formal authority.",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "influence and leadership",
+    "weight": 2,
+    "keywords": [
+     "led",
+     "motivated",
+     "delegat",
+     "aligned",
+     "vision",
+     "convinced",
+     "coordinated",
+     "took initiative",
+     "ownership"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: explain why leadership was needed and who you needed to influence.",
+   "Action: describe how you set direction, split work and kept people engaged.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "How did you get people to follow without being their manager?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "How did you measure whether the group succeeded?"
+   }
+  ],
+  "edge_prompt": "What would you do if a key member stopped contributing?"
+ },
+ {
+  "id": "beh-004",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Tight deadline",
+  "skill_ids": [
+   "behavioral"
+  ],
+  "difficulty": 2,
+  "question": "Tell me about a time you had to deliver under a very tight deadline.",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "prioritization and trade-offs",
+    "weight": 3,
+    "keywords": [
+     "prioritize",
+     "scope",
+     "cut",
+     "must-have",
+     "mvp",
+     "trade-off",
+     "triage",
+     "time-box",
+     "plan"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: state the deadline, what was at stake and what you owned.",
+   "Action: describe how you prioritized, cut scope and communicated risk.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "What did you decide to cut and why?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "Did you meet the deadline, and what was the quality?"
+   }
+  ],
+  "edge_prompt": "How did you avoid burnout for yourself and the team?"
+ },
+ {
+  "id": "beh-005",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Learning something quickly",
+  "skill_ids": [
+   "behavioral",
+   "communication"
+  ],
+  "difficulty": 1,
+  "question": "Describe a time you had to learn a new technology or skill quickly to get something done.",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "learning approach",
+    "weight": 2,
+    "keywords": [
+     "tutorial",
+     "documentation",
+     "docs",
+     "practice",
+     "built a small",
+     "mentor",
+     "asked",
+     "experiment",
+     "course",
+     "prototype"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: say what you had to learn and by when.",
+   "Action: describe your learning plan and how you applied it right away.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "How exactly did you structure your learning?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "How did you verify that you had learned it well enough?"
+   }
+  ],
+  "edge_prompt": "How do you decide what to learn deeply versus skim?"
+ },
+ {
+  "id": "beh-006",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Handling ambiguity",
+  "skill_ids": [
+   "behavioral",
+   "communication"
+  ],
+  "difficulty": 3,
+  "question": "Tell me about a time you were given an unclear or ambiguous task. How did you proceed?",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "clarifying and scoping",
+    "weight": 3,
+    "keywords": [
+     "clarif",
+     "assumption",
+     "ambiguous",
+     "unclear",
+     "asked questions",
+     "requirements",
+     "defined",
+     "scope",
+     "break down"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: explain what was unclear and who could clarify.",
+   "Action: ask targeted questions, write down assumptions, ship a small first slice and get feedback.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "What questions did you ask and whom?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "How did you confirm you were building the right thing?"
+   }
+  ],
+  "edge_prompt": "What if the stakeholder could not clarify anything?"
+ },
+ {
+  "id": "beh-007",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Taking initiative",
+  "skill_ids": [
+   "behavioral"
+  ],
+  "difficulty": 2,
+  "question": "Give an example of when you went beyond your assigned responsibilities.",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "proactive initiative",
+    "weight": 2,
+    "keywords": [
+     "noticed",
+     "on my own",
+     "proactive",
+     "volunteer",
+     "initiative",
+     "extra",
+     "identified a problem",
+     "without being asked"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: explain the problem you noticed that nobody owned.",
+   "Action: describe what you started and how you got buy-in.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "Why did you pick that problem?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "What measurable benefit did your initiative bring?"
+   }
+  ],
+  "edge_prompt": "How do you avoid neglecting your main work while taking on extras?"
+ },
+ {
+  "id": "beh-008",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Receiving critical feedback",
+  "skill_ids": [
+   "behavioral",
+   "communication"
+  ],
+  "difficulty": 2,
+  "question": "Tell me about a time you received critical feedback. How did you respond?",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "response to feedback",
+    "weight": 3,
+    "keywords": [
+     "feedback",
+     "criticism",
+     "review",
+     "listened",
+     "asked for examples",
+     "changed",
+     "improved",
+     "accepted",
+     "not defensive"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: state what the feedback was and who gave it.",
+   "Action: show you clarified it, acted on it and followed up.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "What specifically did you change?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "How did you know it worked?"
+   }
+  ],
+  "edge_prompt": "What if you disagreed with the feedback?"
+ },
+ {
+  "id": "beh-009",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Teamwork on a group project",
+  "skill_ids": [
+   "behavioral",
+   "projects"
+  ],
+  "difficulty": 1,
+  "question": "Describe a group project you are proud of. What was your contribution?",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "your contribution within the team",
+    "weight": 3,
+    "keywords": [
+     "my part",
+     "i was responsible",
+     "i handled",
+     "division of work",
+     "module",
+     "my contribution",
+     "we split",
+     "tasks"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: define the project goal and your assigned part.",
+   "Action: describe your concrete contribution and how you coordinated with others.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "What part was specifically yours?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "How did you handle a teammate who was behind?"
+   }
+  ],
+  "edge_prompt": "What would you change about how that team worked?"
+ },
+ {
+  "id": "beh-010",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Handling pressure",
+  "skill_ids": [
+   "behavioral"
+  ],
+  "difficulty": 2,
+  "question": "Tell me about a high-pressure situation and how you stayed effective.",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "coping and staying effective",
+    "weight": 2,
+    "keywords": [
+     "stayed calm",
+     "prioritized",
+     "broke down",
+     "checklist",
+     "communicat",
+     "focused",
+     "breathing",
+     "delegated",
+     "one step"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: describe the pressure source and what depended on you.",
+   "Action: explain how you structured the work and kept stakeholders informed.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "What did you actually do first?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "What was the outcome?"
+   }
+  ],
+  "edge_prompt": "How do you recognize when pressure is hurting your work?"
+ },
+ {
+  "id": "beh-011",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Persuading others",
+  "skill_ids": [
+   "behavioral",
+   "communication"
+  ],
+  "difficulty": 3,
+  "question": "Tell me about a time you had to convince others to adopt your idea.",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "persuasion with evidence",
+    "weight": 3,
+    "keywords": [
+     "data",
+     "prototype",
+     "demo",
+     "evidence",
+     "benefit",
+     "presented",
+     "pitch",
+     "persuade",
+     "convinced",
+     "addressed concerns"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: explain the idea and who resisted.",
+   "Action: gather evidence, address concerns and compromise where useful.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "What evidence did you use?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "What if they had still said no?"
+   }
+  ],
+  "edge_prompt": "Describe a time your idea was rejected and how you reacted."
+ },
+ {
+  "id": "beh-012",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Prioritizing multiple tasks",
+  "skill_ids": [
+   "behavioral",
+   "communication"
+  ],
+  "difficulty": 1,
+  "question": "How have you managed multiple competing priorities at once?",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "prioritization method",
+    "weight": 3,
+    "keywords": [
+     "prioritize",
+     "urgent",
+     "important",
+     "deadline",
+     "list",
+     "kanban",
+     "impact",
+     "eisenhower",
+     "schedule"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: list the competing demands and their stakes.",
+   "Action: explain the method you used to rank and sequence them.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "How did you rank them?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "Did anything slip, and how did you communicate that?"
+   }
+  ],
+  "edge_prompt": "What do you do when two stakeholders both say theirs is urgent?"
+ },
+ {
+  "id": "beh-013",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Going against the group",
+  "skill_ids": [
+   "behavioral",
+   "communication"
+  ],
+  "difficulty": 3,
+  "question": "Tell me about a time you disagreed with a team decision or a manager. What did you do?",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "respectful dissent and commitment",
+    "weight": 3,
+    "keywords": [
+     "raised my concern",
+     "respectfully",
+     "committed",
+     "disagree and commit",
+     "presented alternative",
+     "private",
+     "data",
+     "supported the decision"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: explain the decision and why you disagreed.",
+   "Action: voice it with evidence and, if overruled, commit and help it succeed.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "How did you raise the concern?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "Who turned out to be right, and what did you learn?"
+   }
+  ],
+  "edge_prompt": "When would you refuse to go along with a decision?"
+ },
+ {
+  "id": "beh-014",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Helping a struggling teammate",
+  "skill_ids": [
+   "behavioral",
+   "communication"
+  ],
+  "difficulty": 1,
+  "question": "Tell me about a time you helped a teammate or classmate who was struggling.",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "supportive behavior",
+    "weight": 2,
+    "keywords": [
+     "helped",
+     "paired",
+     "explained",
+     "mentored",
+     "walked through",
+     "patient",
+     "shared notes",
+     "supported"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: describe what the teammate was struggling with and why it mattered.",
+   "Action: describe how you helped without doing their work for them.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "What exactly did you do to help?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "How did the teammate or team benefit?"
+   }
+  ],
+  "edge_prompt": "What do you do if someone doesn't want help?"
+ },
+ {
+  "id": "beh-015",
+  "types": [
+   "behavioral"
+  ],
+  "topic": "Making a decision with incomplete data",
+  "skill_ids": [
+   "behavioral"
+  ],
+  "difficulty": 3,
+  "question": "Describe a time you had to make a decision without all the information you wanted.",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "decision framework under uncertainty",
+    "weight": 3,
+    "keywords": [
+     "risk",
+     "assumption",
+     "reversible",
+     "trade-off",
+     "best guess",
+     "gathered",
+     "probability",
+     "decided to",
+     "fallback"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: say what was missing and the cost of waiting.",
+   "Action: explain how you reasoned about risk, picked a reversible option and set checkpoints.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "What information did you still gather before deciding?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "How did you limit the downside?"
+   }
+  ],
+  "edge_prompt": "How do you handle a decision that turns out wrong?"
+ },
+ {
+  "id": "beh-016",
+  "types": [
+   "behavioral",
+   "role-specific"
+  ],
+  "topic": "Customer or user focus",
+  "skill_ids": [
+   "behavioral",
+   "projects"
+  ],
+  "difficulty": 2,
+  "question": "Tell me about a time you improved something by focusing on the needs of its users.",
+  "star": true,
+  "concept_groups": [
+   {
+    "name": "situation and context",
+    "weight": 1,
+    "keywords": [
+     "when i was",
+     "at my",
+     "in my",
+     "during",
+     "the project",
+     "our team",
+     "context",
+     "the situation",
+     "last year",
+     "semester",
+     "internship"
+    ],
+    "min_match": 1
+   },
+   {
+    "name": "user insight",
+    "weight": 3,
+    "keywords": [
+     "user",
+     "customer",
+     "feedback",
+     "survey",
+     "interview",
+     "pain point",
+     "usability",
+     "requirement",
+     "tested with"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "specific personal action",
+    "weight": 3,
+    "keywords": [
+     "i decided",
+     "i implemented",
+     "i built",
+     "i wrote",
+     "i proposed",
+     "i organized",
+     "i talked",
+     "i set up",
+     "i led",
+     "i reached out",
+     "i created",
+     "i analyzed",
+     "i took",
+     "my role"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "measurable result",
+    "weight": 3,
+    "keywords": [
+     "result",
+     "reduced",
+     "improved",
+     "increased",
+     "saved",
+     "delivered",
+     "%",
+     "hours",
+     "shipped",
+     "outcome",
+     "as a result",
+     "grade",
+     "faster"
+    ],
+    "min_match": 2
+   },
+   {
+    "name": "reflection and lesson",
+    "weight": 2,
+    "keywords": [
+     "learned",
+     "lesson",
+     "next time",
+     "would do differently",
+     "realized",
+     "in hindsight",
+     "takeaway",
+     "since then"
+    ],
+    "min_match": 1
+   }
+  ],
+  "misconceptions": [],
+  "model_outline": [
+   "Situation: set a brief, specific context (project, stakes, your role).",
+   "Task: state who the users were and the problem they had.",
+   "Action: explain how you gathered input and changed the solution.",
+   "Result: quantify the outcome and say what changed.",
+   "Reflection: state what you learned and how you apply it now."
+  ],
+  "followups": [
+   {
+    "if_missing": "specific personal action",
+    "question": "How did you find out what users really needed?"
+   },
+   {
+    "if_missing": "measurable result",
+    "question": "What metric or feedback showed improvement?"
+   }
+  ],
+  "edge_prompt": "What if user requests conflict with technical constraints?"
+ }
+]
