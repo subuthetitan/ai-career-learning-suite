@@ -1,0 +1,16 @@
+.env
+.venv/
+node_modules/
+frontend/dist/
+data/
+.cache/
+.run/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+.chroma/
+uploads/
+.pytest_cache/
+tests/e2e_output/
