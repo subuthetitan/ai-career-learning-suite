@@ -4,6 +4,21 @@ An adaptive interview-preparation platform that combines a LangGraph mock-interv
 
 Ports: UI **http://127.0.0.1:3101**, API **http://127.0.0.1:8101** (the API also serves the built UI). Runs fully **offline**; add one API key to enable live LLM mode.
 
+![FORGE dashboard](../docs/screenshots/ic-01-dashboard.png)
+
+## Screenshots
+
+Captured from the real running application in offline demo mode.
+
+| | |
+|---|---|
+| ![Skill constellation](../docs/screenshots/ic-02-skill-visualization.png) | ![Mock interview](../docs/screenshots/ic-03-mock-interview.png) |
+| Skill visualization | Mock interview |
+| ![Coding arena](../docs/screenshots/ic-04-coding-arena.png) | ![System design studio](../docs/screenshots/ic-05-system-design-studio.png) |
+| Coding arena | System Design Studio |
+
+![Personalized recommendations](../docs/screenshots/ic-06-personalized-recommendations.png)
+
 ## Problem statement
 Candidates practise interviews in disconnected tools, get generic feedback, and cannot tell what to practise next. FORGE records evidence from every activity (interviews, code submissions, designs, quizzes), maintains a per-skill mastery estimate with uncertainty, and recommends the next action with a written reason ("Practice Dynamic Programming next: you succeeded on 0 of 6 attempts ... relevant to your software engineer target ...").
 

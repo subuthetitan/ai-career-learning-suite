@@ -6,6 +6,19 @@ Part of the [AI Career and Learning Suite](../README.md); this folder is also fu
 
 > Course project: Agentic AI, CMR Institute of Technology, Bengaluru (Section 5B, AY 2026-2027). Student details are in the app under *About*.
 
+![SYNAPSE learning interface](../docs/screenshots/la-01-learning-interface.png)
+
+## Screenshots
+
+Captured from the real running application in offline demo mode.
+
+| | |
+|---|---|
+| ![Knowledge map](../docs/screenshots/la-02-knowledge-map.png) | ![Document-grounded tutoring](../docs/screenshots/la-03-document-grounded-tutoring.png) |
+| Knowledge map | Document-grounded tutoring |
+
+![Quiz results](../docs/screenshots/la-04-quiz-assessment.png)
+
 ## Problem statement
 
 Students revise from scattered notes, cannot tell which topics are actually weak, and do not know what to study next. A generic chatbot answers confidently but without sources, is unreliable at arithmetic (subnetting, CRC), and does not remember what you got wrong. SYNAPSE addresses this with:
